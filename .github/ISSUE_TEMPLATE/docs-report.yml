@@ -1,0 +1,39 @@
+name: Report a problem on a documentation page
+description: Something is wrong, unclear or missing on a page of the Facthory documentation
+title: "Docs: "
+labels: [documentation]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: Filled in by the "Report an issue" link at the foot of each page.
+      placeholder: account/sign-up
+    validations:
+      required: true
+  - type: input
+    id: lang
+    attributes:
+      label: Language
+      placeholder: en
+  - type: input
+    id: release
+    attributes:
+      label: Release the page last changed for
+      placeholder: "2026-12-09"
+  - type: input
+    id: url
+    attributes:
+      label: Address
+      placeholder: https://facthory.com/documentation/account/sign-up/
+  - type: textarea
+    id: details
+    attributes:
+      label: What is wrong or unclear?
+      description: What you read, and what you found in the product instead. Do not paste secrets or customer data.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect the page to say?

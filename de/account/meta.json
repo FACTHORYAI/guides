@@ -1,0 +1,8 @@
+{
+  "title": "Konto",
+  "pages": [
+    "sign-up",
+    "sign-in",
+    "seats-and-billing"
+  ]
+}

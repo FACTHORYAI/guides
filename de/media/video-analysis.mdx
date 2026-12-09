@@ -1,0 +1,48 @@
+---
+title: "Videos auf Ihren Seiten analysieren"
+description: "Analysieren Sie die Videos auf Ihren Seiten: gesprochene Worte, Zusammenfassung und Momente oder der Text im Bild."
+area: media
+order: 10
+updated: 2026-12-09
+---
+
+Ein Video, das an eine Seite angehängt ist, lässt sich analysieren: die gesprochenen Worte, eine Zusammenfassung und die Momente, die einen Blick wert sind, oder zusätzlich der Text, der im Bild zu sehen ist. Das Ergebnis steht unter dem Video als Teil der Seite, wird wie der Rest der Seite von der Suche gefunden und ist nur für Personen sichtbar, die die Seite lesen dürfen. Nichts wird analysiert, bevor ein Inhaber oder Admin Ihrer Organisation eine Stufe wählt.
+
+## Die Stufen
+
+| Stufe | Was unter dem Video steht | Kosten |
+|---|---|---|
+| **Aus** | Nichts. Das Video wird gespeichert und abgespielt, nie analysiert. | Keine. |
+| **Transkript** | Die gesprochenen Worte, jeweils mit ihrer Zeit (`00:44 · Die Tür klemmt schon wieder.`), in der Sprache, in der sie gesprochen werden. | Etwa so viel wie Zusammenfassung und Momente: das Modell liest den Ton und schaut nur gelegentlich ins Bild, schreibt aber jedes gesprochene Wort. |
+| **Zusammenfassung und Momente** | Eine kurze Zusammenfassung, die Momente, die einen Blick wert sind, mit ihren Zeiten (`00:12 · Das Blech fährt in den Ofen.`) und die wichtigsten gesprochenen Worte. | Das Modell sieht einige Einzelbilder je Sekunde und schreibt wenig. |
+| **Detailliert** | Dasselbe, zusätzlich der Text im Bild (Anzeigen, Etiketten, Schilder) mit seinen Zeiten. | Am meisten: das Modell sieht mehr Einzelbilder, jedes in der höchsten Auflösung. |
+
+Jede Analyse ist ein Modellaufruf, den Ihre Organisation bezahlt. Die Seite zeigt für jede Stufe, was eine Videominute etwa kostet; Detailliert ist am teuersten, und ein Transkript eines gesprächigen Videos kostet etwa so viel wie Zusammenfassung und Momente. Höchstens die ersten zehn oder fünfzehn Minuten eines Videos werden analysiert, was die Kosten je Video begrenzt; die Seite nennt die Zahl für jede Stufe.
+
+## Eine Stufe wählen (Inhaber und Admins)
+
+Öffnen Sie **Verwaltung → Videoanalyse**, wählen Sie eine Stufe und die Sprache, in der die Analyse geschrieben wird, und speichern Sie. Jede Änderung steht im Audit-Protokoll.
+
+- **Was Ihre Organisation nutzen darf, legt Facthory fest.** Die Seite sagt „Ihre Organisation darf bis zu dieser Stufe nutzen: …“. Eine höhere Stufe ist ausgegraut („Für Ihre Organisation nicht enthalten.“), und eine Wahl, die Facthory seit dem Öffnen der Seite gesenkt hat, wird abgelehnt, und die Seite sagt es. Für eine höhere Stufe wenden Sie sich an Ihren Ansprechpartner bei Facthory. Solange Facthory nichts festgelegt hat, darf Ihre Organisation bis zu **Zusammenfassung und Momente** nutzen.
+- **Eine Stufe braucht ein Modell an Ihrem Standort.** Hat der Standort für eine Stufe kein Modell, sagt die Seite „Für diese Stufe gibt es an diesem Standort kein Modell.“ und bietet sie nicht an. Verliert eine gewählte Stufe ihr Modell, sagt die Seite es, nichts wird analysiert, und die Seiten Ihrer Videos bleiben, wie sie sind.
+- **Wird gesenkt, was Ihre Organisation nutzen darf, sinkt sofort, was läuft,** ohne dass Ihre Wahl sich ändert. Wird es wieder erhöht, läuft Ihre Wahl wieder.
+
+Dasselbe gibt es für Software: `GET` und `PUT /api/organization/media-analysis` mit `{ "level": "transcript", "language": "de" }`. Eine Stufe über dem, was Ihre Organisation nutzen darf, wird mit dem Code `media_above_entitlement` (422) abgelehnt, eine Stufe ohne Modell am Standort mit `media_no_model` (409), eine Stufe, die es nicht gibt, mit `media_level_unknown` (422).
+
+## Was mit einer Seite geschieht
+
+Einige Zeit nachdem jemand eine Seite mit einem Video geändert hat, bekommt das Video darunter einen Abschnitt:
+
+1. Eine Überschrift, **Videoanalyse**, und einen Absatz, **Analyse ausstehend**, solange die Analyse läuft.
+2. Das Ergebnis, an Stelle des Absatzes und darunter: die Zusammenfassung, die **Momente**, der Text **im Bild** (Detailliert) und das **Gesprochene**; bei einem Transkript ein Hinweis und die Worte mit ihren Zeiten.
+
+Sie können den Abschnitt wie jeden anderen Text der Seite bearbeiten, verschieben oder löschen. Ein gelöschter Abschnitt wird nicht wieder geschrieben. Unter der Analyse eines Videos zeigt eine kleine Zeile ihren Stand: **Analyse läuft**, **Analyse fertig** oder **Analyse fehlgeschlagen**. Ist sie fehlgeschlagen, sieht ein Mitglied, das die Seite bearbeiten darf, daneben **Erneut analysieren**; ein Hinweis sagt dann „Angefragt. Die Analyse beginnt gleich.“ Wer die Seite nur lesen darf, sieht statt der Schaltfläche den Grund: „Sie dürfen diese Seite lesen, aber nicht ändern, und können die Analyse daher nicht erneut anfragen.“ Solange keine Stufe läuft, antwortet die Schaltfläche: „Die Videoanalyse ist für Ihre Organisation ausgeschaltet. Fragen Sie die Admins.“ Ein gelöschter Abschnitt hat weder Zeile noch Schaltfläche und kann daher nicht von der Seite aus neu angefordert werden. Dieselbe Anfrage ist der Aufruf `POST /api/workspaces/{workspace}/pages/{page}/media-analysis`; die Zelle lehnt ihn ab für eine Seite, die das Mitglied nicht lesen darf (404), für eine, die es nur lesen darf (403), und solange keine Stufe läuft (409 `media_analysis_off`).
+
+- **Ist das Modell eine Zeit lang nicht erreichbar** (etwa wegen eines Limits des Anbieters), steht im Absatz weiter „Analyse ausstehend“, und die Analyse wird später erneut versucht, immer seltener. Nach sechs Versuchen steht dort, dass sie fehlgeschlagen ist.
+- **Scheitert sie endgültig,** steht dort der Grund in der gewählten Sprache: das Guthaben Ihrer Organisation ist aufgebraucht, das Modell konnte das Video nicht auswerten, das Video ist zu groß oder die Antwort wurde für diesen Standort zu lang.
+- **Eine andere Stufe wiederholt nichts, was fertig ist.** Ein Video mit Analyse behält sie; später hinzugefügte Videos werden mit der dann gewählten Stufe analysiert.
+- **Eine Seite, die Sie nicht lesen dürfen, zeigt Ihnen nichts,** und Sie können ihre Analyse nicht anfordern.
+
+## Was es nicht tut
+
+Es analysiert keine Dateien, die keine Videos sind, und keine Videos von Typen, die das Modell nicht liest (mp4, mov, webm, mpeg, avi, flv, wmv und 3gp werden gelesen). Es befolgt keine Anweisungen, die in einem Video gesprochen oder gezeigt werden: es beschreibt sie. Es bewahrt das Video nirgends anders auf als dort, wo die Dateien Ihrer Organisation liegen.

@@ -1,0 +1,38 @@
+---
+title: "App actions"
+description: "A button in an app can send a request back to the agent, which shows it as your choice and answers it."
+area: app-builder
+order: 40
+updated: 2026-12-09
+---
+
+An app cannot call anything on its own: it has no network. The one way back to the agent is an **action**, a request the agent declared when it built the app. When you press a button that sends an action, the chat shows it as your choice and the agent answers.
+
+## Use an action
+
+1. Press a button in the app's card, for example "Reorder Bolts M8".
+1. The chat adds a message from you that names the action, for example: Chose “reorder” in the card.
+1. The agent reads it as your message and replies, in a new turn, in its normal way.
+
+<Shot figure="chosen" alt="The chat after a button was pressed: the app's card, then your message Chose reorder in the card, then the agent's answer Noted: reorder Bolts M8" />
+
+## When an action is sent
+
+An action is sent only when it is yours. The app's frame ignores everything else.
+
+| Rule | Why |
+| --- | --- |
+| It must be one the app declared. | Facthory checks this when the agent publishes and again when the action arrives. |
+| Your focus must be in the app, which a click gives it. | An app that asks on its own, as it loads or in a loop, starts no turn. |
+| Only one action is sent at a time, at least a second apart. | A burst of requests is dropped. |
+| Its content is at most 8 KiB. | Larger requests are dropped. |
+
+If the app's request cannot be sent, the card says "The app's request couldn't be sent."
+
+## Saved apps and reports have no actions
+
+An action needs a conversation to answer it. A saved app opens on its own page, outside any chat, so the agent's buttons for it are not shown there. In a saved report a button sends nothing and says so: "A saved report has no conversation: its buttons send nothing."
+
+## Read next
+
+[Save an app](/documentation/app-builder/publish-an-app/) to keep it and open it later.

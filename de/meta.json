@@ -1,0 +1,12 @@
+{
+  "title": "Dokumentation",
+  "pages": [
+    "index",
+    "getting-started",
+    "app-builder",
+    "account",
+    "agent",
+    "workspace",
+    "media"
+  ]
+}

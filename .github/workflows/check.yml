@@ -1,0 +1,30 @@
+# The documentation's check on every pull request and every push to main. It runs the validator facthory.com's build runs
+# (scripts/closed, a copy of the site's validator whose three packages are pinned to the versions the site installs) over this
+# tree: names, sizes, front matter, images by their bytes, and every page compiled with the closed rules. Nothing private is
+# checked out. facthory.com compares scripts/closed with its own copy byte for byte when it builds this commit, so a page the
+# site would refuse is red here first, and the two copies cannot drift apart.
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run check
+      - run: npm test

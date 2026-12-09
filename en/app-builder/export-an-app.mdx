@@ -1,0 +1,40 @@
+---
+title: "Export an app"
+description: "Export a saved app as one page that opens offline, and see how every export is recorded."
+area: app-builder
+order: 70
+updated: 2026-12-09
+---
+
+**Export** on a saved app's page saves the app as a single page that opens from your disk in a browser, with no network. Use it to keep a copy or to hand the app to someone else.
+
+## Export an app
+
+1. Open the app's page from the Apps list.
+1. Choose **Export**. Its tooltip reads "Save this app as a page that opens offline".
+1. Your browser saves the file. Open it from the disk: the app draws itself, with its charts and formulas, and sends nothing anywhere.
+
+<Shot figure="page" alt="The bar of an app's page with the buttons Share, Copy link, Export and Delete" />
+
+<Shot figure="offline" alt="The exported file opened from the disk: the app with its title, a formula and a table of rows" />
+
+## What the file holds
+
+- The app itself, running as it does in Facthory: in a frame that cannot reach the network, with the libraries it needs carried inside the file.
+- The app's data, **only if you may read everything it was made from**. If you may not, the file holds the app without that data.
+- No actions: a saved app has no conversation to answer them.
+
+## Rules
+
+- **Any member who may open the app may export it.** Facthory's support staff export nothing.
+- **Every export is recorded before the file is made.** The administration's audit log shows it as "Exported an app or report", with ids and counts, never the app's title or content. If the export cannot be recorded, no file is made.
+- **If what you may see has changed since you opened the page**, nothing is saved and you read "What you may see of this app has changed. Open it again to export it."
+- **A failed export** says "The app could not be exported. Try again."
+
+## Reports and cards
+
+A report, and any card in the chat, is exported from the menu of the download icon under it: **HTML** or **Card JSON**. See [Reports](/documentation/app-builder/reports/).
+
+## Read next
+
+[Reports](/documentation/app-builder/reports/).

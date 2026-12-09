@@ -1,0 +1,41 @@
+---
+title: "Reports"
+description: "A report is a card of a table or chart that the agent draws in the chat, which you can save, share and export."
+area: app-builder
+order: 80
+updated: 2026-12-09
+---
+
+A report is a card the agent draws in an answer: a table, a chart or a dashboard, made from pages and data you may read. Unlike an app it has no code of its own. You can save it as a page of its own, share it and export it.
+
+## Ask for a report
+
+Ask for one in your own words, for example "Make a report on last month's downtime, with a chart" (one of the examples in [Create mode](/documentation/app-builder/create-mode/)), or "Show the turbines' status as a card". The agent answers with the card in the chat.
+
+## Save a report
+
+1. Under the card, open the export menu, the download icon.
+1. Choose **Save as artifact**. A note confirms "Saved to the workspace's artifacts."
+1. The report now appears in the Apps list with the kind **Report**; open it from there.
+
+<Shot figure="menu" alt="A saved report's page: the heading Turbine status, a table of two rows and, at the lower right, the export menu with HTML and Card JSON" />
+
+The menu's wording still says "artifact": it means the report as an item of the Apps list.
+
+## The report's page
+
+The page shows the report across the full width, with **Share**, **Copy link** and **Delete** in its bar. A saved report has no conversation, so its buttons send nothing and say so. Its export menu offers **HTML** and **Card JSON**, and each export is recorded in the audit log before the file is made.
+
+<Shot figure="page" alt="A saved report in its page: the heading Turbine status, a table with the columns Turbine and Status, and a Refresh button" />
+
+<Shot figure="tab" alt="The Apps list on its Reports tab, showing one saved report" />
+
+## Reports and the data behind them
+
+A report holds a snapshot of the data the agent used when it made it, not a live connection. Whoever opens it gets that data only if they may read every page and dataset the report was made from, checked each time it is opened. Anyone else sees the report's layout alone, with neutral placeholders and the line "Withheld: you can't read all of its sources. You see its layout alone; whoever can read every page it was made from sees its content." The title is withheld with the data.
+
+An owner of your organization can allow reports to be shared as snapshots with people who cannot read all their sources: see [Share an app](/documentation/app-builder/share-an-app/).
+
+## Read next
+
+[Solution apps](/documentation/app-builder/solution-apps/).

@@ -1,0 +1,58 @@
+---
+title: "Solution apps"
+description: "A solution is a ready-made, verified analysis from Facthory that you can run on its sample data and read as a page."
+area: app-builder
+order: 90
+updated: 2026-12-09
+---
+
+A solution is an analysis that Facthory has built and checked, delivered with the product. It is not something the agent invents: the agent can only run the solution's own verified queries. Today you can try one on the solution's sample data, without touching your own.
+
+## What you need
+
+- Your organization has the solution's **pack**. Without it the solution is not offered at all.
+- The data catalog is on for your organization.
+- Your seat lets you edit, and you may create a project in the workspace of the chat. Guests cannot run a solution.
+
+## Run a solution on its sample data
+
+<Steps>
+<Step>
+
+In a chat, ask the agent what the solution can do for you, for example "What can the Patient Cohort Engine do for me?".
+
+</Step>
+<Step>
+
+The agent offers to run it on sample data and shows one card, "Approval needed". Read it: it says that running creates a project for you, result tables, and a page, and that none of your own data is read. Nothing is made before you approve.
+
+<Shot figure="approval" alt="The card Approval needed: Run Patient Cohort Engine on its sample data, which creates a project, result tables and a page and reads none of your own data, with the buttons Reject, Approve and Approve all in this chat" />
+
+</Step>
+<Step>
+
+Choose **Approve**. If the sample data is not ready yet, nothing is created: ask again a little later.
+
+</Step>
+<Step>
+
+The agent answers with the page it wrote. It is in the new project and holds the solution's text, a line saying whose result it is (the solution, its version and commit, and the date it ran on sample data), charts drawn from the stored rows and a table of the first rows, each naming the stored table and its snapshot. A solution that touches health data also says "For research and analytics, not for clinical decisions."
+
+<Shot figure="page" alt="The page the solution wrote: the line naming the solution, its version and the date it ran on sample data, the heading Drug exposures recorded, a small table, a bar chart and the name of the stored table" />
+
+</Step>
+</Steps>
+
+## Where the results are
+
+The result tables are stored in the data catalog under **results**, each named with an id, and are readable only by you until you share them. The solution's own sample tables sit in a catalog called **samples**, and the data catalog marks it and its tables **Sample data**. The tables of your results carry no such mark.
+
+<Shot figure="catalog" alt="The data catalog: the catalog results with its stored tables, and the catalog samples and its tables, each marked Sample data" />
+
+## Solutions in the Apps list
+
+The **Solutions** tab of the [Apps list](/documentation/app-builder/publish-an-app/) is reserved for solutions. For now it shows "No solutions yet.": the page a solution writes is an ordinary page of its project, which you can share like any page.
+
+## Read next
+
+Back to the [overview](/documentation/app-builder/overview/).

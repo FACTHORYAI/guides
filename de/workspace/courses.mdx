@@ -1,0 +1,63 @@
+---
+title: "Kurse"
+description: "Kurse bringen Lektionen in eine Reihenfolge, werden Personen und Gruppen mit Fälligkeit zugewiesen und enden mit einem Zertifikat."
+area: workspace
+order: 20
+updated: 2026-12-09
+flag: courses
+status: preview
+---
+
+Kurse werden schrittweise freigegeben: Bis Ihrer Organisation Kurse angeboten werden, erscheinen sie nicht, und in der Vorschau tragen ihre Einträge ein **Vorschau**-Zeichen. Ein Kurs fasst Lektionen in einer Reihenfolge zusammen. Ihre Organisation weist ihn Ihnen oder einer Gruppe zu, in der Sie sind, mit einem Fälligkeitsdatum; Sie machen seine Lektionen, und wenn Sie jede bestanden haben, erhalten Sie ein Zertifikat. Kurse finden Sie unter **Kurse** in der Seitenleiste.
+
+## Einen Kurs machen
+
+Öffnen Sie **Kurse**. Unter **Ihnen zugewiesen** zeigt jeder Kurs sein Fälligkeitsdatum (und wie viele Tage noch bleiben oder seit wie vielen er überfällig ist), wie viele seiner Lektionen Sie bestanden haben und seinen Status: *Nicht begonnen*, *In Arbeit* oder *Abgeschlossen*. Ein Kurs, der sich wiederholt, etwa ein jährlicher Hygienekurs, sagt außerdem „Wiederholt sich jedes Jahr“.
+
+Öffnen Sie einen Kurs, um seine Lektionen in der Reihenfolge zu sehen, in der sie gemacht werden, und wo Sie in jeder stehen. **Beginnen** öffnet die Lektion neben ihrer Seite, wie jede Lektion sich öffnet (wie eine Lektion abläuft, steht auf ihrer eigenen Seite).
+
+- **Eine Lektion ist bestanden**, wenn Sie ihre Zusammenfassung erreicht und mindestens die **Bestehensgrenze** des Kurses ihrer Fragen beim ersten Mal richtig beantwortet haben. Ihre erste Antwort auf eine Frage zählt; ein weiterer Versuch wird bewertet, aber nicht behalten. Die Bestehensgrenze steht auf der Seite des Kurses („Bestehensgrenze 70 % der Fragen beim ersten Mal richtig“).
+- **Eine Lektion, die Sie nicht bestanden haben**, sagt „Noch nicht bestanden“ mit Ihrem Ergebnis. **Nochmal machen** beginnt sie von vorn: Ihr früherer Durchlauf wird gelöscht, und Ihre ersten Antworten zählen neu.
+- **Eine Lektion, die Sie nicht lesen dürfen, gehört nicht zu Ihrem Kurs.** Sie sehen sie nie, und sie wird nicht von Ihnen verlangt. Wenn Sie keine Lektion eines Kurses lesen dürfen, hat der Kurs nichts für Sie.
+- **Der Kurs ist abgeschlossen**, wenn jede Lektion, die Sie lesen dürfen, bestanden ist. Das wird sofort festgehalten: Der Kurs zeigt „Abgeschlossen“, und auf seiner Seite steht der Link zu Ihrem Zertifikat.
+
+## Sich wiederholende Kurse
+
+Ein Kurs, der mit Wiederholung zugewiesen wurde, kommt wieder. Der erste **Durchgang** läuft von der Zuweisung bis zum Fälligkeitsdatum. Der nächste beginnt am Tag danach und ist um die Wiederholung später fällig (etwa alle 12 Monate). In einem neuen Durchgang zählt eine Lektion nur, wenn Sie sie in diesem Durchgang beendet haben; Lektionen, die Sie davor beendet haben, zeigen „Vor diesem Durchgang gemacht“: **Nochmal machen** beginnt jede von vorn. Zertifikate aus früheren Durchgängen bleiben, jedes mit seinem Durchgang.
+
+## Ihr Zertifikat
+
+Wenn Sie einen Kurs abschließen, führt **Ihre Zertifikate** (auf der Seite Kurse und auf der Seite des Kurses) ihn auf. Ein Zertifikat nennt den Kurs, Ihren Namen, Ihre Organisation, das Datum, die Lektionen mit Ihrem Ergebnis in jeder, die Bestehensgrenze des Kurses und eine **Zertifikat-Nr.** Es ist eine Aufzeichnung, die die Zelle führt und nie ändert: Eine spätere Änderung am Kurs, an einer Lektion oder an Ihrem Namen ändert es nicht. Öffnen Sie es, um es zu lesen, zu drucken oder als **PDF herunterzuladen**; das PDF wird in der Zelle erstellt, in Ihrer Sprache. Das PDF druckt lateinische Buchstaben (deutsche Umlaute, Akzente, auch Š und Ž) und typografische Zeichen; hat ein Name Zeichen, die es nicht drucken kann, zeigt das PDF sie als „?“, und die Seite des Zertifikats sagt das neben dem Download und zeigt den Namen wie geschrieben.
+
+Mit der Nummer prüft Ihre Organisation es: Ein Inhaber oder Admin schlägt das Zertifikat anhand der Nummer nach (`GET /api/certificates/<Nr.>` oder die Seite `/courses/certificate/<Nr.>` in der Web-App) und sieht die Aufzeichnung. Jedes solche Nachschlagen steht im Audit-Protokoll.
+
+## Einen Kurs erstellen
+
+Wer einen Arbeitsbereich bearbeiten darf, erstellt darin Kurse. Unter **Kurse** wählen Sie **Neuer Kurs**: ein Titel, eine optionale Beschreibung, die Bestehensgrenze (70 %, wenn Sie sie nicht ändern) und die Lektionen, ausgewählt aus den Lektionen, die Sie lesen dürfen, in der Reihenfolge, in der sie gemacht werden. Sie können sie umsortieren, hinzufügen und entfernen und den Kurs später auf seiner Seite ändern (**Kurs bearbeiten**). Ein Kurs hat bis zu 24 Lektionen, jede einmal. Eine Lektion ist eine Seite, die mit dem Lektions-Skill des Agenten geschrieben wurde (In Lektion umwandeln); eine Seite, die keine Lektion ist, kann nicht in einen Kurs. **Aus dem Katalog nehmen** entfernt einen Kurs und beendet seine Zuweisungen; bereits erworbene Zertifikate bleiben.
+
+Auch der Agent kann einen erstellen: Bitten Sie ihn um einen Kurs aus Lektionen, die Sie nennen, und er bittet Sie zuerst, seine Karte zu bestätigen. Er nennt Lektionen über ihre Seiten. Zuweisen ist nie Sache des Agenten.
+
+## Einen Kurs zuweisen
+
+Inhaber und Admins der Organisation sowie die Inhaber des Arbeitsbereichs des Kurses sehen auf der Seite des Kurses **Zuweisungen**. **Kurs zuweisen** nimmt eine Gruppe oder eine Person, ein **Fälligkeitsdatum** (heute oder später) und eine optionale **Wiederholung** (jeden Monat, alle 3, 6, 12 oder 24 Monate). Alle, die es erreicht, werden in ihren Benachrichtigungen informiert; wer später einer Gruppe beitritt, erfährt, dass ihrer Gruppe ein Kurs zugewiesen wurde.
+
+- **Eine Gruppe erreicht alle in ihr und wer später dazukommt**: Sie werden beim Beitritt über den Kurs informiert, und er erscheint unter „Ihnen zugewiesen“. Wer aus einer Gruppe genommen wird, verliert die Zuweisungen der Gruppe.
+- **Gäste bekommen keine Kurse zugewiesen**, und Gruppen enthalten nie Gäste.
+- Ein Fälligkeitsdatum liegt heute oder später und höchstens zehn Jahre in der Zukunft; **Daten zählen in UTC**, und ein Kurs ist bis zum Ende dieses Tages fällig. Der Dialog sagt das.
+- **Die Zuweisung an eine Gruppe erreicht nur, wer den Kurs öffnen kann.** Nach dem Zuweisen sagt die Seite, wie viele der erreichten Personen keinen Zugriff auf den Arbeitsbereich des Kurses haben (sie werden nicht benachrichtigt, und der Kurs erscheint für sie nicht) und wie viele einige seiner Lektionen nicht lesen dürfen (diese Lektionen zählen für sie nicht).
+- Denselben Kurs derselben Gruppe oder Person zweimal zuzuweisen, wird abgelehnt. **Ändern** verschiebt Fälligkeit und Wiederholung, aber nur, bis das Fälligkeitsdatum des ersten Durchgangs vorbei ist: Danach sind Durchgänge geöffnet und gegen diese Daten festgehalten, und ein Verschieben ließe längst bestandene Lektionen wieder zählen oder einen abgeschlossenen Durchgang doppelt. Um einem Kurs dann neue Daten zu geben, **nehmen Sie die Zuweisung zurück** und weisen den Kurs neu zu. **Zurücknehmen** beendet eine Zuweisung; was Personen abgeschlossen haben, bleibt, und wer einen Kurs über eine Zuweisung abgeschlossen hat, erhält über eine andere nie ein zweites Zertifikat für denselben Durchgang.
+- Wem ein Kurs auf beiden Wegen zugewiesen ist, über eine Gruppe und namentlich, der hat ihn einmal, mit dem früheren Fälligkeitsdatum.
+
+## Wer was sieht
+
+Sie sehen die Kurse der Arbeitsbereiche, die Sie sehen, aus den Lektionen, die Sie lesen dürfen. Ihre eigenen Zuweisungen, Ihr Fortschritt und Ihre Zertifikate gehören Ihnen: Keine Seite zeigt die eines anderen Mitglieds. (Eine Übersicht über den Fortschritt der Organisation für Führungskräfte ist eine eigene Funktion, die je Organisation eingeschaltet wird.)
+
+## Was er nicht tut
+
+Er ruft kein Modell auf: Einen Kurs zu machen und abzuschließen kostet nichts. Er bewertet keine Antworten, die keine Auswahl sind. Er schickt keine E-Mail: Die Benachrichtigung ist die Liste des Editors. Wenn ein Inhaber ein Mitglied löscht, löscht er auch dessen Zuweisungen und Zertifikate.
+
+## Wenn etwas nicht funktioniert
+
+- *Ich sehe einen Kurs nicht, von dem man mir erzählt hat*: Sie dürfen keine seiner Lektionen oder seinen Arbeitsbereich lesen; bitten Sie die Person, die ihn zugewiesen hat, den Arbeitsbereich mit Ihnen zu teilen.
+- *Mein Zertifikat erscheint nicht*: Ein Kurs ist erst abgeschlossen, wenn jede Lektion, die Sie lesen dürfen, „Bestanden“ zeigt. Eine Lektion unter der Bestehensgrenze zeigt „Noch nicht bestanden“.
+- *Ein Kurs ist überfällig*: Schließen Sie ihn ab; das Zertifikat wird trotzdem ausgestellt, mit dem Datum Ihres Abschlusses.

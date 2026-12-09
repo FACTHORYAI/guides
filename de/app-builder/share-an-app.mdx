@@ -1,0 +1,49 @@
+---
+title: "Eine App teilen"
+description: "Teilen Sie eine gespeicherte App oder einen Bericht mit einem Projekt, einer Gruppe, einer Person oder der ganzen Organisation."
+area: app-builder
+order: 60
+updated: 2026-12-09
+---
+
+Eine gespeicherte App oder ein gespeicherter Bericht wird wie eine Seite geteilt: Sie bestimmen, wer sie öffnen darf, und wem sie nicht freigegeben ist, dem wird gesagt, dass sie nicht da ist. Öffnen Sie die Seite der App, wählen Sie **Teilen** und fügen Sie Personen hinzu.
+
+## Teilen
+
+<Steps>
+<Step>
+
+Öffnen Sie die App oder den Bericht aus der Liste der Apps und wählen Sie **Teilen**. Der Dialog „Diese App oder diesen Bericht teilen“ listet, wer Zugriff hat, zuerst, wer sie gespeichert hat.
+
+<Shot figure="dialog" alt="Der Dialog Diese App oder diesen Bericht teilen: Wer sie gespeichert hat als Inhaber, die Zeile Noch mit niemandem sonst geteilt, ein Menü Teilen mit, ein Zugriffsmenü auf Kann ansehen und die Schaltfläche Teilen" />
+
+</Step>
+<Step>
+
+Wählen Sie unter **Teilen mit** die Mitglieder eines Projekts, alle in der Organisation, eine Gruppe oder eine Person. Wählen Sie, was sie dürfen: **Kann ansehen** ist die Voreinstellung, und Mitglieder eines Projekts können nur ansehen.
+
+</Step>
+<Step>
+
+Wählen Sie **Teilen**. Mit **Link kopieren** senden Sie die Adresse: Sie öffnet sich für alle, denen die App freigegeben ist, und für niemanden sonst.
+
+</Step>
+</Steps>
+
+Teilen darf, wer sie gespeichert hat, ein Inhaber ihres Arbeitsbereichs, ein Inhaber oder Admin Ihrer Organisation oder jemand, dem sie als Inhaber freigegeben wurde. Jede Freigabe steht im Audit-Protokoll als „Teilte eine App oder einen Bericht“.
+
+## Was eine Freigabe ablehnen kann
+
+- **Die Person kann den Arbeitsbereich nicht öffnen.** Der Dialog sagt „Nicht geteilt: … kann diesen Arbeitsbereich nicht öffnen“ und nennt sie. Geben Sie ihr zuerst Zugriff auf den Arbeitsbereich oder eines seiner Projekte.
+- **Eine App wird nur mit Personen geteilt, die alles lesen dürfen, woraus sie entstand.** Ihr Code kann deren Daten enthalten; der Dialog sagt, wer welche Quelle nicht lesen darf.
+- **Ein Bericht darf über seine Quellen hinaus nur als Momentaufnahme geteilt werden.** Ein Inhaber Ihrer Organisation kann das in der Administration erlauben, unter **Organisation**, **Apps und Berichte**: „Berichte als Momentaufnahme auch mit Personen teilen lassen, die nicht alle ihre Quellen lesen dürfen“. Die Einstellung ist standardmäßig aus, und jede solche Freigabe steht im Audit-Protokoll.
+
+<Shot figure="policy" alt="Die Einstellung der Administration Berichte als Momentaufnahme auch mit Personen teilen lassen, die nicht alle ihre Quellen lesen dürfen, ausgeschaltet, mit ihrer Erklärung" />
+
+## Was die andere Person sieht
+
+Der Link oder die Liste der Apps zeigt ihr die App, mit **Link kopieren** und **Exportieren**, aber ohne Möglichkeit, sie zu teilen oder zu löschen. Wem sie nicht freigegeben ist, der sieht „Diese App oder dieser Bericht wurde gelöscht oder ist nicht mit Ihnen geteilt.“ Wer nicht alle Quellen eines Berichts lesen darf, sieht nur seinen Aufbau: siehe [Berichte](/de/documentation/app-builder/reports/).
+
+## Wie es weitergeht
+
+[Eine App exportieren](/de/documentation/app-builder/export-an-app/).

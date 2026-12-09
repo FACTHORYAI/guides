@@ -1,0 +1,65 @@
+---
+title: "Your first app"
+description: "Ask the agent in Create mode for an app, use it in the chat, open it full page and save it."
+area: app-builder
+order: 30
+updated: 2026-12-09
+---
+
+You describe an app in Create mode. The agent writes it, checks it and shows it in the chat as a card that you can use at once. Nothing is saved until you choose **Save**.
+
+<Steps>
+<Step>
+
+Start a new chat and choose **Create** in the mode picker, as in [Create mode](/documentation/app-builder/create-mode/).
+
+</Step>
+<Step>
+
+Describe the app in the message box, for example "Build me a stock list of our fasteners", and send it. Be specific about what it should show and which buttons it needs.
+
+</Step>
+<Step>
+
+Wait while the agent works. It may ask for your approval before it writes a page. When it has finished, the answer holds a card with the app inside.
+
+<Shot figure="chat" alt="The chat: the request, the card with the app (title, formula, a table of three rows and a button, with Save and Full page above it) and the agent's closing sentence" />
+
+</Step>
+<Step>
+
+Use the app in the card. **Full page** shows it over the whole window; **Close**, or Escape, brings you back to the chat.
+
+</Step>
+<Step>
+
+To change it, ask the agent in the same chat. Each time it publishes, you get a new card.
+
+</Step>
+<Step>
+
+Choose **Save** on the card you want to keep: see [Save an app](/documentation/app-builder/publish-an-app/).
+
+</Step>
+</Steps>
+
+## How the app runs
+
+The app is shown in a frame of its own, on an address of its own, inside your browser. It is a page of HTML, CSS and JavaScript that uses a fixed set of charts, formulas and diagrams that Facthory provides. It has no network access, no cookies and no stored credentials, and it reads only the data the agent passes in. Before the agent publishes, Facthory checks the app. It refuses, with the file and line, an app that tries to reach the network, to install packages, to read credentials or to store data in the browser, or whose page is larger than half a megabyte. The agent then fixes it and tries again.
+
+## What the card can say
+
+| The card says | What it means |
+| --- | --- |
+| This organization shows no apps here. | Your site does not show apps. Ask an administrator. |
+| The app couldn't be loaded. | The app did not start. Ask the agent to build it again. |
+| The app's frame refused one of its requests. | The app tried something its sandbox does not allow. |
+| This app is no longer kept: it was deleted, or nobody saved it within 30 days. | An app that is not saved is deleted 30 days after it was published. |
+
+<Callout type="info">
+Create needs a seat that includes apps and reports. Without one the picker offers to ask your administrator for it.
+</Callout>
+
+## Read next
+
+[App actions](/documentation/app-builder/app-actions/) explains what a button in the app can do.

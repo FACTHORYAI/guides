@@ -1,0 +1,14 @@
+{
+  "_": "What a documentation page may contain. The pinned guides commit is untrusted content: nothing outside this file is allowed in a page. The product's host is never written here (the site names it once, in wrangler.jsonc): `hostsFromEnv` names the public build variables whose host a page may link to. One source: scripts/docs/mdx-closed.mjs refuses everything else at build time, and src/lib/docs/components.tsx must implement exactly these components (a test compares the two). Changing it is a change to what a person who can push to guides may put on facthory.com.",
+  "components": {
+    "Callout": { "attributes": { "type": { "enum": ["info", "warn", "warning", "error", "success", "idea"] }, "title": { "max": 120 } }, "children": true },
+    "Steps": { "attributes": {}, "children": true },
+    "Step": { "attributes": {}, "children": true },
+    "Shot": { "attributes": { "figure": { "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "max": 64, "required": true }, "alt": { "max": 300, "required": true }, "caption": { "max": 300 } }, "children": false }
+  },
+  "hosts": [],
+  "hostsFromEnv": ["FACTHORY_ACCOUNT_URL"],
+  "sitePrefixes": ["/models/", "/brand/"],
+  "sitePathsRefused": ["/api/", "/media/", "/_next/", "/cdn-cgi/"],
+  "imageTypes": ["webp", "png"]
+}
