@@ -1,0 +1,49 @@
+---
+title: "Share an app"
+description: "Share a saved app or report with a project, a group, a person or everyone in the organization."
+area: app-builder
+order: 60
+updated: 2026-12-09
+---
+
+A saved app or report is shared like a page: you decide who may open it, and whoever it is not shared with is told it is not there. Open the app's page, choose **Share** and add people.
+
+## Share it
+
+<Steps>
+<Step>
+
+Open the app or report from the Apps list and choose **Share**. The dialog "Share this app or report" lists who has access, starting with whoever saved it.
+
+<Shot figure="dialog" alt="The dialog Share this app or report: Whoever saved it as owner, the line Shared with nobody else yet, a Share with menu, an access menu set to Can view and the Share button" />
+
+</Step>
+<Step>
+
+In **Share with**, choose members of a project, everyone in the organization, a group or a person. Choose what they may do: **Can view** is the default, and members of a project can only view.
+
+</Step>
+<Step>
+
+Choose **Share**. Use **Copy link** to send the address: it opens for whoever the app is shared with and for nobody else.
+
+</Step>
+</Steps>
+
+Whoever may share it can do so: whoever saved it, an owner of its workspace, an owner or admin of your organization, or someone it was shared with as owner. Each share is recorded in the audit log as "Shared an app or report".
+
+## What can refuse a share
+
+- **The person cannot open the workspace.** The dialog says "Not shared: … cannot open this workspace" and names them. Give them access to the workspace or to one of its projects first.
+- **An app is shared only with people who may read everything it was made from.** Its code may hold their data, so the dialog says who may not read which source.
+- **A report may be shared past its sources only as a snapshot.** An owner of your organization can allow this in the administration, under **Organization**, **Apps and reports**: "Let reports be shared as snapshots with people who cannot read all their sources". It is off by default, and every such share is recorded in the audit log.
+
+<Shot figure="policy" alt="The administration's setting Let reports be shared as snapshots with people who cannot read all their sources, switched off, with its explanation" />
+
+## What the other person sees
+
+Opening the link or the Apps list shows the app, with **Copy link** and **Export** but no way to share or delete it. Someone it is not shared with sees "This app or report is not here: it was deleted, or it is not shared with you." A member who may not read all of a report's sources sees its layout alone: see [Reports](/documentation/app-builder/reports/).
+
+## Read next
+
+[Export an app](/documentation/app-builder/export-an-app/).
