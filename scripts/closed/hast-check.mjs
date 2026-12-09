@@ -142,7 +142,7 @@ function propertyProblem(tag, name, value, hosts) {
  * Every problem of a tree (`{ type: 'root', children }`), as strings, or [] when it passes. `options.hosts`: the https hosts a
  * page may link to. It never throws on what a hostile file holds.
  */
-export function treeProblems(tree, { hosts = [] } = {}) {
+export function treeProblems(tree, /** @type {{ hosts?: string[] }} */ { hosts = /** @type {string[]} */ ([]) } = {}) {
   const problems = [];
   let nodes = 0;
   let text = 0;
