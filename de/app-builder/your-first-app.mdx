@@ -1,0 +1,65 @@
+---
+title: "Ihre erste App"
+description: "Bitten Sie den Agenten im Modus Erstellen um eine App, benutzen Sie sie im Chat, öffnen Sie sie als ganze Seite und speichern Sie sie."
+area: app-builder
+order: 30
+updated: 2026-12-09
+---
+
+Im Modus Erstellen beschreiben Sie eine App. Der Agent schreibt sie, prüft sie und zeigt sie im Chat als Karte, die Sie sofort benutzen können. Gespeichert wird erst, wenn Sie **Speichern** wählen.
+
+<Steps>
+<Step>
+
+Beginnen Sie einen neuen Chat und wählen Sie in der Modus-Auswahl **Erstellen**, wie unter [Der Modus Erstellen](/de/documentation/app-builder/create-mode/) beschrieben.
+
+</Step>
+<Step>
+
+Beschreiben Sie die App im Nachrichtenfeld, etwa „Baue mir eine Bestandsliste unserer Befestigungsteile“, und senden Sie die Nachricht. Sagen Sie genau, was sie zeigen soll und welche Schaltflächen sie braucht.
+
+</Step>
+<Step>
+
+Warten Sie, während der Agent arbeitet. Er fragt womöglich um Ihre Freigabe, bevor er eine Seite schreibt. Ist er fertig, enthält die Antwort eine Karte mit der App darin.
+
+<Shot figure="chat" alt="Der Chat: die Anfrage, die Karte mit der App (Titel, Formel, eine Tabelle mit drei Zeilen und eine Schaltfläche, darüber Speichern und Ganze Seite) und der abschließende Satz des Agenten" />
+
+</Step>
+<Step>
+
+Benutzen Sie die App in der Karte. **Ganze Seite** zeigt sie über dem ganzen Fenster; mit **Schließen** oder der Escape-Taste kehren Sie zum Chat zurück.
+
+</Step>
+<Step>
+
+Um sie zu ändern, bitten Sie den Agenten im selben Chat darum. Jedes Mal, wenn er veröffentlicht, erhalten Sie eine neue Karte.
+
+</Step>
+<Step>
+
+Wählen Sie **Speichern** auf der Karte, die Sie behalten möchten: siehe [Eine App speichern](/de/documentation/app-builder/publish-an-app/).
+
+</Step>
+</Steps>
+
+## Wie die App läuft
+
+Die App wird in Ihrem Browser in einem eigenen Rahmen unter einer eigenen Adresse gezeigt. Sie ist eine Seite aus HTML, CSS und JavaScript und nutzt einen festen Satz an Diagrammen, Formeln und Schaubildern, den Facthory bereitstellt. Sie hat keinen Netzwerkzugriff, keine Cookies und keine gespeicherten Zugangsdaten und liest nur die Daten, die der Agent ihr übergibt. Bevor der Agent veröffentlicht, prüft Facthory die App. Es lehnt sie mit Datei und Zeile ab, wenn sie das Netzwerk erreichen, Pakete installieren, Zugangsdaten lesen oder Daten im Browser ablegen will oder wenn ihre Seite größer als ein halbes Megabyte ist. Der Agent behebt das dann und versucht es erneut.
+
+## Was die Karte sagen kann
+
+| Die Karte sagt | Das bedeutet es |
+| --- | --- |
+| Diese Organisation zeigt hier keine Apps. | Ihr Standort zeigt keine Apps. Fragen Sie einen Administrator. |
+| Die App konnte nicht geladen werden. | Die App ist nicht gestartet. Bitten Sie den Agenten, sie neu zu bauen. |
+| Der Rahmen der App hat eine ihrer Anfragen abgelehnt. | Die App hat etwas versucht, das ihre Sandbox nicht erlaubt. |
+| Diese App wird nicht mehr aufbewahrt: Sie wurde gelöscht, oder niemand hat sie innerhalb von 30 Tagen gespeichert. | Eine App, die nicht gespeichert ist, wird 30 Tage nach der Veröffentlichung gelöscht. |
+
+<Callout type="info">
+Erstellen braucht einen Platz, der Apps und Berichte enthält. Ohne ihn bietet die Auswahl an, Ihren Administrator darum zu bitten.
+</Callout>
+
+## Wie es weitergeht
+
+[Aktionen einer App](/de/documentation/app-builder/app-actions/) erklärt, was eine Schaltfläche in der App tun kann.
