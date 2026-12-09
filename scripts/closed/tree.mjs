@@ -32,7 +32,11 @@ const isDate = (text) => {
   return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === text;
 };
 
-/** Every entry of a directory tree, never following a link: { rel, type, size }. Types other than file and directory are returned as such. */
+/**
+ * Every entry of a directory tree, never following a link: { rel, type, size }. Types other than file and directory are returned as such.
+ * `.git` and `node_modules` at the ROOT of a working checkout are skipped (they are never in an archive, which is what the site builds
+ * from); everything else is listed, in every folder.
+ */
 export function listEntries(root) {
   const out = [];
   const visit = (dir) => {
