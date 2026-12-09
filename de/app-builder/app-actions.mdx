@@ -1,0 +1,38 @@
+---
+title: "Aktionen einer App"
+description: "Eine Schaltfläche in einer App kann eine Anfrage an den Agenten senden, der sie als Ihre Wahl zeigt und beantwortet."
+area: app-builder
+order: 40
+updated: 2026-12-09
+---
+
+Eine App kann von sich aus nichts aufrufen: Sie hat kein Netzwerk. Der einzige Weg zurück zum Agenten ist eine **Aktion**, eine Anfrage, die der Agent beim Bau der App angemeldet hat. Drücken Sie eine Schaltfläche, die eine Aktion sendet, zeigt der Chat sie als Ihre Wahl, und der Agent antwortet.
+
+## Eine Aktion auslösen
+
+1. Drücken Sie eine Schaltfläche in der Karte der App, zum Beispiel „Reorder Bolts M8“.
+1. Der Chat fügt eine Nachricht von Ihnen hinzu, die die Aktion nennt, zum Beispiel: „reorder“ in der Karte gewählt.
+1. Der Agent liest sie als Ihre Nachricht und antwortet in einer neuen Runde wie gewohnt.
+
+<Shot figure="chosen" alt="Der Chat nach dem Druck auf eine Schaltfläche: die Karte der App, dann Ihre Nachricht reorder in der Karte gewählt, dann die Antwort des Agenten Noted: reorder Bolts M8" />
+
+## Wann eine Aktion gesendet wird
+
+Eine Aktion wird nur gesendet, wenn sie von Ihnen kommt. Der Rahmen der App ignoriert alles andere.
+
+| Regel | Warum |
+| --- | --- |
+| Sie muss zu den Aktionen gehören, die die App angemeldet hat. | Facthory prüft das bei der Veröffentlichung und noch einmal, wenn die Aktion eintrifft. |
+| Ihr Fokus muss in der App sein, was ein Klick bewirkt. | Eine App, die von sich aus fragt, etwa beim Laden oder in einer Schleife, startet keine Runde. |
+| Es wird immer nur eine Aktion gesendet, mit mindestens einer Sekunde Abstand. | Eine Flut von Anfragen wird verworfen. |
+| Ihr Inhalt umfasst höchstens 8 KiB. | Größere Anfragen werden verworfen. |
+
+Kann die Anfrage der App nicht gesendet werden, sagt die Karte „Die Anfrage der App konnte nicht gesendet werden.“
+
+## Gespeicherte Apps und Berichte haben keine Aktionen
+
+Eine Aktion braucht ein Gespräch, das sie beantwortet. Eine gespeicherte App öffnet sich auf einer eigenen Seite außerhalb jedes Chats, deshalb werden die Schaltflächen des Agenten dort nicht gezeigt. In einem gespeicherten Bericht sendet eine Schaltfläche nichts und sagt das auch: „Ein gespeicherter Bericht hat kein Gespräch: Seine Schaltflächen senden nichts.“
+
+## Wie es weitergeht
+
+[Eine App speichern](/de/documentation/app-builder/publish-an-app/), um sie zu behalten und später wieder zu öffnen.
