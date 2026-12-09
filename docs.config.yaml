@@ -16,6 +16,6 @@ areas:
   admin: { en: Administration, de: Administration }
   desktop: { en: Desktop app, de: Desktop-App }
 # Areas whose first pages are not written yet: the check allows them to have no folder.
-planned: [app-builder, knowledge, data, files-and-sources, office, admin, desktop]
+planned: [knowledge, data, files-and-sources, office, admin, desktop]
 # Pages (path under en/, without extension) that have no German twin yet. Empty is the goal.
 german_missing: []

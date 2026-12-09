@@ -6,6 +6,7 @@
     "account",
     "agent",
     "workspace",
-    "media"
+    "media",
+    "app-builder"
   ]
 }

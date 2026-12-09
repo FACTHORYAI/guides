@@ -1,0 +1,14 @@
+{
+  "title": "App builder",
+  "pages": [
+    "overview",
+    "create-mode",
+    "your-first-app",
+    "app-actions",
+    "publish-an-app",
+    "share-an-app",
+    "export-an-app",
+    "reports",
+    "solution-apps"
+  ]
+}
