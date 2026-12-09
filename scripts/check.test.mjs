@@ -85,10 +85,16 @@ test('a .gitattributes anywhere is refused: the archive would not be the commit 
   refuses(dir, 'en/.gitattributes: is a .gitattributes file');
 });
 
-test('a hidden character written as an entity, an anchor that is no heading, a code language that does not exist, nesting past 64 levels', () => {
+test('a hidden character written as an entity, an anchor that is no heading, a code language that does not exist', () => {
   const dir = copy();
-  edit(dir, 'en/getting-started.mdx', (s) => `${s}\nSome &#x202E; text, a [broken anchor](#nowhere).\n\n\`\`\`constructor\nx\n\`\`\`\n\n${'> '.repeat(70)}deep\n`);
-  refuses(dir, 'control or bidirectional character', 'links to #nowhere, which is no heading', 'names the language "constructor"', 'nested deeper than 64 levels');
+  edit(dir, 'en/getting-started.mdx', (s) => `${s}\nSome &#x202E; text, a [broken anchor](#nowhere).\n\n\`\`\`constructor\nx\n\`\`\`\n`);
+  refuses(dir, 'control or bidirectional character', 'links to #nowhere, which is no heading', 'names the language "constructor"');
+});
+
+test('Markdown nested past 64 levels is refused with its line, before it is parsed', () => {
+  const dir = copy();
+  edit(dir, 'en/getting-started.mdx', (s) => `${s}\n${'> '.repeat(70)}deep\n`);
+  refuses(dir, 'en/getting-started.mdx:\\d+: Markdown is nested deeper than 64 levels');
 });
 
 test('a footnote, a task list and a code block with more than a title', () => {
