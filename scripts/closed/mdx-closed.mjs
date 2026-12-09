@@ -119,13 +119,13 @@ export function linkText(node) {
   return (node.children ?? []).map(linkText).join('');
 }
 
-/** A text that begins as an address: a scheme, `www.`, or a host name (`account.facthory.com`, `account.facthory.com/x`). */
+/** A text that begins as an address: a scheme, `www.`, or a host name (`portal.example.org`, `portal.example.org/x`). */
 const ADDRESS_TEXT = /^(?:https?:\/\/|www\.)|^[a-z0-9.-]+\.[a-z]{2,}(?:\/|$)/i;
 
 /**
  * The problem with what a link says it is, or null. A link has text (a reader decides on it); a link whose text is itself an address or
- * a host name must lead to that same host and path (`[account.facthory.com](https://account.facthory.com/)` does,
- * `[account.facthory.com](https://other.example/)` does not: the words would be the lure). The query and the anchor are not compared.
+ * a host name must lead to that same host and path (`[portal.example.org](https://portal.example.org/)` does,
+ * `[portal.example.org](https://other.example/)` does not: the words would be the lure). The query and the anchor are not compared.
  * `url` is the destination as the author wrote it; a destination on this site has no host to show, so a text that is an address does not
  * fit it.
  */
