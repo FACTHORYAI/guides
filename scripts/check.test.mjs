@@ -87,8 +87,14 @@ test('a .gitattributes anywhere is refused: the archive would not be the commit 
 
 test('a hidden character written as an entity, an anchor that is no heading, a code language that does not exist', () => {
   const dir = copy();
-  edit(dir, 'en/getting-started.mdx', (s) => `${s}\nSome &#x202E; text, a [broken anchor](#nowhere).\n\n\`\`\`constructor\nx\n\`\`\`\n`);
-  refuses(dir, 'control or bidirectional character', 'links to #nowhere, which is no heading', 'names the language "constructor"');
+  edit(dir, 'en/getting-started.mdx', (s) => `${s}\nSome &#x202E; text, \n\n\`\`\`constructor\nx\n\`\`\`\n`);
+  refuses(dir, 'control or bidirectional character', 'names the language "constructor"');
+});
+
+test('an anchor that is no heading of the page it names', () => {
+  const dir = copy();
+  edit(dir, 'en/getting-started.mdx', (s) => `${s}\nA [broken anchor](#nowhere).\n`);
+  refuses(dir, 'links to #nowhere, which is no heading of /documentation/getting-started/');
 });
 
 test('Markdown nested past 64 levels is refused with its line, before it is parsed', () => {

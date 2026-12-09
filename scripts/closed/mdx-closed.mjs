@@ -253,6 +253,8 @@ export function remarkClosed(options) {
       for (const child of node.children ?? []) visit(child, inner);
     };
     visit(tree, 0);
+    // what the page has said wrong is all that is reported: the later plugins (the highlighter, a language it lacks) do not run on it
+    if (options.problems.length > 0) throw new Stop();
   };
 }
 
