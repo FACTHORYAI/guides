@@ -1,81 +1,114 @@
 /**
- * The closed MDX pipeline: how a page of the documentation is compiled. The pinned guides commit is untrusted content, so
- * a page may hold Markdown and the few components of `scripts/docs/allowlist.json` with string-literal attributes, and
- * nothing else. Anything else fails the build, naming the file and line:
+ * The closed pipeline: how a page of the documentation is read. The pinned guides commit is untrusted content, so a page may
+ * hold Markdown and the few components of `scripts/docs/allowlist.json` with string-literal attributes, and nothing else.
+ * Anything else fails the build, naming the file and line:
  *
  *   - ESM (`import`, `export`), expressions (`{…}`, in text, flow or an attribute's value), attribute spreads;
  *   - raw HTML, JSX fragments, any element that is not an allowed component (an intrinsic `<div>` is one), an attribute
  *     the component does not take, or one whose value is not a string that fits its rule;
  *   - a link that leaves the allowed places (the docs' own pages, this site's pages, https to the hosts of the allowlist);
- *     `mailto:`, `javascript:`, `data:`, `http:`, `//host` and everything else;
+ *     `mailto:`, `javascript:`, `data:`, `http:`, `//host` and everything else; an anchor that is no heading of the page it names;
  *   - an image that is not `images/<path>` of the tree (verified by its bytes, `tree.mjs`), or a reference-style image;
- *   - a custom heading id (`## Title [#id]`), and any node type this list does not know.
+ *   - a control or bidirectional character in any text, code, alt text or title, AFTER the Markdown is decoded (`&#x202E;`);
+ *   - a custom heading id (`## Title [#id]`), footnotes and task lists, a code block that names a language the highlighter does
+ *     not have or carries more than a title, Markdown nested deeper than 64 levels, and any node type this list does not know.
  *
- * A second check runs on the compiled code itself (`recmaClosed`): a fixed set of node types, of identifiers and of calls.
- * The compiled function may then be run, as it can only build the allowed components with literal props.
+ * A page is NOT compiled to code. The processor runs the Markdown and component plugins, the highlighter, and stops: the last
+ * plugin takes the hast tree, writes a clean copy of it (only the allowed node keys) and ends the run, so no JavaScript is ever
+ * made from a page and nothing is evaluated. The tree is checked by `hast-check.mjs` and rendered by `src/lib/docs/render.tsx`.
  */
 import { compile } from '@mdx-js/mdx';
 import { remarkHeading, remarkStructure, rehypeCode, remarkGfm } from 'fumadocs-core/mdx-plugins';
+import { bundledLanguages } from 'shiki';
 
-import { ALLOWLIST, FORBIDDEN_TEXT, LIMITS, SEGMENT } from './limits.mjs';
+import { ALLOWLIST, FORBIDDEN_TEXT, HEADING_PREFIX, LIMITS, PLAIN_LANGUAGES, SEGMENT } from './limits.mjs';
+import { ruleProblem, textOf, treeProblems } from './hast-check.mjs';
 
 const COMPONENTS = ALLOWLIST.components;
 const NODE_TYPES = new Set([
   'root', 'paragraph', 'heading', 'thematicBreak', 'blockquote', 'list', 'listItem', 'table', 'tableRow', 'tableCell',
   'text', 'emphasis', 'strong', 'delete', 'inlineCode', 'code', 'break', 'link', 'image', 'definition', 'linkReference',
-  'footnoteReference', 'footnoteDefinition', 'mdxJsxFlowElement', 'mdxJsxTextElement',
+  'mdxJsxFlowElement', 'mdxJsxTextElement',
 ]);
-const CUSTOM_HEADING_ID = /\s*\[#[^\]]+\]\s*$/;
-const FRAGMENT = /^#[\p{L}\p{N}_-]{1,100}$/u;
+const CONTAINERS = new Set(['blockquote', 'listItem', 'mdxJsxFlowElement', 'mdxJsxTextElement']);
+const NOT_ALLOWED = {
+  mdxjsEsm: 'import and export are not allowed in a page',
+  mdxFlowExpression: 'an expression {…} is not allowed in a page',
+  mdxTextExpression: 'an expression {…} is not allowed in a page',
+  html: 'raw HTML is not allowed in a page',
+  imageReference: 'a reference-style image is not allowed; write ![alt](images/…) inline',
+  yaml: 'front matter belongs at the top of the page only',
+  toml: 'front matter belongs at the top of the page only',
+  footnoteReference: 'footnotes are not allowed in a page',
+  footnoteDefinition: 'footnotes are not allowed in a page',
+};
+/** The anchor of a link as an author writes it: the heading's own words, `#some-heading`. The build adds the prefix. */
+const FRAGMENT = /^#[\p{L}\p{N}_-]{1,92}$/u;
 const SITE_PATH = /^\/[A-Za-z0-9_\-/]*$/;
 const NAMED = { '/documentation/': 'en', '/de/documentation/': 'de' };
+const CODE_TITLE = /^title="[^"\\\n\r]{1,120}"$/;
+const LANGUAGE = /^[A-Za-z0-9+#._-]{1,30}$/;
 
 const describe = (names) => names.map((name) => `<${name}>`).join(', ');
 
 /**
- * Whether a link may stand, and where it leads. `ctx`: { lang, pageUrl, pageUrls: Set of the docs' own addresses,
- * sitePaths: Set of this site's served paths (English, with the closing slash; null where the site is not at hand: a link is then checked for its shape, and the site's own build checks it exists), hosts: the https hosts a page may link to }. Returns an error message or null.
+ * Whether a link may stand, where it leads and what it becomes. `ctx`: { lang, pageUrl, pageUrls: Set of the docs' own
+ * addresses, sitePaths: Set of this site's served paths (English, with the closing slash; null where the site is not at hand:
+ * a link is then checked for its shape, and the site's own build checks it exists), hosts: the https hosts a page may link to }.
+ * Returns { problem } or { href, docs }, `href` as the page will carry it (a relative link made absolute, an anchor of the
+ * documentation given the heading prefix) and `docs` { path, id } for a link into the documentation with an anchor, else null.
  */
-export function linkProblem(url, ctx) {
-  if (typeof url !== 'string' || url === '') return 'a link has no address';
-  if (url.length > 500 || /[\s\\\u0000-\u001f\u007f]/u.test(url)) return `the address "${url.slice(0, 60)}" has a space, a backslash or a control character`;
-  if (url.startsWith('#')) return FRAGMENT.test(url) ? null : `the anchor "${url.slice(0, 60)}" is not a heading's id`;
-  if (url.startsWith('//')) return `"${url}" is a protocol-relative address`;
+export function resolveLink(url, ctx) {
+  const refuse = (problem) => ({ problem });
+  if (typeof url !== 'string' || url === '') return refuse('a link has no address');
+  if (url.length > 500 || /[\s\\\u0000-\u001f\u007f]/u.test(url)) return refuse(`the address "${url.slice(0, 60)}" has a space, a backslash or a control character`);
+  const anchor = (fragment) => ({ href: `#${HEADING_PREFIX}${fragment.slice(1)}`, docs: { path: ctx.pageUrl, id: `${HEADING_PREFIX}${fragment.slice(1)}` } });
+  if (url.startsWith('#')) return FRAGMENT.test(url) ? anchor(url) : refuse(`the anchor "${url.slice(0, 60)}" is not a heading's id`);
+  if (url.startsWith('//')) return refuse(`"${url}" is a protocol-relative address`);
   if (/^[A-Za-z][A-Za-z0-9+.-]*:/.test(url)) {
-    if (!url.startsWith('https://')) return `"${url.slice(0, 60)}" is not an https address (mailto:, javascript:, data:, http: and the rest are refused)`;
+    if (!url.startsWith('https://')) return refuse(`"${url.slice(0, 60)}" is not an https address (mailto:, javascript:, data:, http: and the rest are refused)`);
     let parsed;
     try {
       parsed = new URL(url);
     } catch {
-      return `"${url.slice(0, 60)}" is not an address`;
+      return refuse(`"${url.slice(0, 60)}" is not an address`);
     }
-    if (parsed.username || parsed.password || parsed.port) return `"${url.slice(0, 60)}" has a login or a port`;
-    if (!ctx.hosts.includes(parsed.hostname)) return `the host ${parsed.hostname} is not one the documentation may link to (${ctx.hosts.join(', ') || 'none'}; a host is added in the site's repository: scripts/docs/allowlist.json)`;
-    if (parsed.hash && !FRAGMENT.test(parsed.hash)) return `the anchor "${parsed.hash.slice(0, 60)}" is not a heading's id`;
-    return null;
+    if (parsed.username || parsed.password || parsed.port) return refuse(`"${url.slice(0, 60)}" has a login or a port`);
+    if (!ctx.hosts.includes(parsed.hostname)) return refuse(`the host ${parsed.hostname} is not one the documentation may link to (${ctx.hosts.join(', ') || 'none'}; a host is added in the site's repository: scripts/docs/allowlist.json)`);
+    if (parsed.hash && !/^#[\p{L}\p{N}_-]{1,100}$/u.test(parsed.hash)) return refuse(`the anchor "${parsed.hash.slice(0, 60)}" is not a heading's id`);
+    return { href: url, docs: null };
   }
   const hashAt = url.indexOf('#');
   const fragment = hashAt >= 0 ? url.slice(hashAt) : '';
   const beforeHash = hashAt >= 0 ? url.slice(0, hashAt) : url;
-  if (fragment && !FRAGMENT.test(fragment)) return `the anchor "${fragment.slice(0, 60)}" is not a heading's id`;
-  if (beforeHash.includes('?')) return `"${url.slice(0, 60)}" has a query; only links to the allowed hosts may`;
+  if (fragment && !FRAGMENT.test(fragment)) return refuse(`the anchor "${fragment.slice(0, 60)}" is not a heading's id`);
+  if (beforeHash.includes('?')) return refuse(`"${url.slice(0, 60)}" has a query; only links to the allowed hosts may`);
   const german = ctx.lang === 'de';
+  const docsTarget = (path) => {
+    if (!ctx.pageUrls.has(path)) return refuse(`${path} is no page of the documentation (an address ends in a slash)`);
+    return fragment ? { href: `${path}#${HEADING_PREFIX}${fragment.slice(1)}`, docs: { path, id: `${HEADING_PREFIX}${fragment.slice(1)}` } } : { href: path, docs: null };
+  };
   if (beforeHash.startsWith('/')) {
-    if (!SITE_PATH.test(beforeHash)) return `"${beforeHash.slice(0, 60)}" is not an address of this site`;
+    if (!SITE_PATH.test(beforeHash)) return refuse(`"${beforeHash.slice(0, 60)}" is not an address of this site`);
     const inDe = beforeHash === '/de' || beforeHash.startsWith('/de/');
-    if (german && !inDe) return `a German page links ${beforeHash}, which leaves /de/`;
-    if (!german && inDe) return `an English page links ${beforeHash}`;
-    const isDocs = Object.keys(NAMED).some((prefix) => beforeHash.startsWith(prefix) || beforeHash + '/' === prefix);
-    if (isDocs) return ctx.pageUrls.has(beforeHash) ? null : `${beforeHash} is no page of the documentation (an address ends in a slash)`;
+    if (german && !inDe) return refuse(`a German page links ${beforeHash}, which leaves /de/`);
+    if (!german && inDe) return refuse(`an English page links ${beforeHash}`);
+    if (Object.keys(NAMED).some((prefix) => beforeHash.startsWith(prefix) || beforeHash + '/' === prefix)) return docsTarget(beforeHash);
     const bare = beforeHash.replace(/^\/de(?=\/|$)/, '') || '/';
-    if (!bare.endsWith('/')) return `${beforeHash} lacks the closing slash`;
-    if (ctx.sitePaths === null || ctx.sitePaths.has(bare) || ALLOWLIST.sitePrefixes.some((prefix) => bare.startsWith(prefix))) return null;
-    return `${beforeHash} is no page of this site (the site's pages, and the prefixes ${ALLOWLIST.sitePrefixes.join(', ')}, are allowed)`;
+    if (!bare.endsWith('/')) return refuse(`${beforeHash} lacks the closing slash`);
+    if (ctx.sitePaths === null || ctx.sitePaths.has(bare) || ALLOWLIST.sitePrefixes.some((prefix) => bare.startsWith(prefix))) return { href: url, docs: null };
+    return refuse(`${beforeHash} is no page of this site (the site's pages, and the prefixes ${ALLOWLIST.sitePrefixes.join(', ')}, are allowed)`);
   }
-  // a relative link: it must resolve, from this page's own address, to another page of the documentation
-  if (beforeHash === '') return null;
+  // a relative link: it must resolve, from this page's own address, to a page of the documentation
+  if (beforeHash === '') return refuse('a link has no address');
   const resolved = new URL(beforeHash, `https://docs.invalid${ctx.pageUrl}`);
-  return ctx.pageUrls.has(resolved.pathname) ? null : `${beforeHash} leads to ${resolved.pathname}, which is no page of the documentation`;
+  if (!ctx.pageUrls.has(resolved.pathname)) return refuse(`${beforeHash} leads to ${resolved.pathname}, which is no page of the documentation`);
+  return docsTarget(resolved.pathname);
+}
+
+/** The problem with a link, or null (what `resolveLink` says, without where it leads). */
+export function linkProblem(url, ctx) {
+  return resolveLink(url, ctx).problem ?? null;
 }
 
 /** An image of Markdown: `images/<folders>/<name>` of the tree, which the build verified. Returns { problem } or { src }. */
@@ -106,41 +139,76 @@ function attributeProblems(element, spec) {
       problems.push(`the attribute ${name} must be a string in quotes, not ${value === null ? 'a bare attribute' : 'an expression'}`);
       continue;
     }
-    if (FORBIDDEN_TEXT.test(value)) problems.push(`the attribute ${name} has a control character`);
-    if (rule.enum && !rule.enum.includes(value)) problems.push(`${name} is one of ${rule.enum.join(', ')}`);
-    if (rule.max && value.length > rule.max) problems.push(`${name} is over ${rule.max} characters`);
-    if (rule.pattern && !new RegExp(rule.pattern).test(value)) problems.push(`${name} "${value.slice(0, 40)}" is not of the form ${rule.pattern}`);
-    if (rule.required && value.trim() === '') problems.push(`${name} is empty`);
+    const problem = ruleProblem(name, rule, value);
+    if (problem) problems.push(problem);
   }
   for (const [name, rule] of Object.entries(spec.attributes)) if (rule.required && !seen.has(name)) problems.push(`<${element.name}> needs ${name}="…"`);
   return problems;
 }
 
+/** Thrown to end a run that is already known to have failed; its problems are in the list. */
+class Stop extends Error {}
+/** Thrown by the last plugin once it has the tree: nothing after it (the conversion to code) runs. */
+class Done extends Error {}
+
 /**
- * The remark plugin. `options`: { problems: [], file: 'en/x.mdx', ctx, shots: Set of figures used } where each problem
- * is "file:line: message". It reports every violation it finds and changes nothing but image addresses.
+ * Lines that open more than `LIMITS.nesting` quotes or list items at once (`> > > …`, `- - - …`), as "line: message". Looked for in
+ * the text before it is parsed, because the parser itself runs out of stack on a few thousand of them. One pass, each step moves on.
+ */
+export function nestingProblems(body, firstLine, file) {
+  const problems = [];
+  const lines = body.split('\n');
+  for (let index = 0; index < lines.length; index += 1) {
+    const line = lines[index];
+    let depth = 0;
+    let at = 0;
+    while (at < line.length && depth <= LIMITS.nesting) {
+      while (line[at] === ' ' || line[at] === '\t') at += 1;
+      const rest = line.slice(at, at + 12);
+      const marker = rest[0] === '>' ? 1 : /^[-*+](\s|$)/.test(rest) ? 1 : /^\d{1,9}[.)](\s|$)/.exec(rest)?.[0].length ?? 0;
+      if (!marker) break;
+      depth += 1;
+      at += marker;
+    }
+    if (depth > LIMITS.nesting) problems.push(`${file}:${firstLine + index}: Markdown is nested deeper than ${LIMITS.nesting} levels`);
+  }
+  return problems;
+}
+
+/** A heading ends in `[#id]`: found by looking at the end of its text, never by a pattern that can backtrack. */
+export function endsWithCustomId(text) {
+  const end = text.trimEnd();
+  if (!end.endsWith(']')) return false;
+  const open = end.lastIndexOf('[#');
+  if (open < 0 || end.length - open < 4) return false;
+  return !end.slice(open + 1, -1).includes(']');
+}
+
+/**
+ * The remark plugin. `options`: { problems: [], file: 'en/x.mdx', ctx, shots: Set of figures used, links: [] } where each
+ * problem is "file:line: message". It reports every violation it finds and changes nothing but addresses (images, links).
  */
 export function remarkClosed(options) {
   return (tree) => {
     const report = (node, message) => options.problems.push(`${options.file}:${node?.position?.start?.line ?? 1}: ${message}`);
-    const visit = (node) => {
+    const text = (node, what, value) => {
+      if (typeof value === 'string' && FORBIDDEN_TEXT.test(value)) report(node, `${what} has a control or bidirectional character (checked after the Markdown is decoded)`);
+    };
+    // `depth` counts the containers a node is inside (quotes, list items, components), as the text prescan does
+    const visit = (node, depth) => {
+      if (depth > LIMITS.nesting) {
+        report(node, `Markdown is nested deeper than ${LIMITS.nesting} levels`);
+        throw new Stop();
+      }
       if (!NODE_TYPES.has(node.type)) {
-        const what = {
-          mdxjsEsm: 'import and export are not allowed in a page',
-          mdxFlowExpression: 'an expression {…} is not allowed in a page',
-          mdxTextExpression: 'an expression {…} is not allowed in a page',
-          html: 'raw HTML is not allowed in a page',
-          imageReference: 'a reference-style image is not allowed; write ![alt](images/…) inline',
-          yaml: 'front matter belongs at the top of the page only',
-          toml: 'front matter belongs at the top of the page only',
-        }[node.type];
-        report(node, what ?? `"${node.type}" is not something a page may contain`);
+        report(node, NOT_ALLOWED[node.type] ?? `"${node.type}" is not something a page may contain`);
         return;
       }
+      if (node.type === 'text' || node.type === 'inlineCode') text(node, 'the text', node.value);
       if (node.type === 'mdxJsxFlowElement' || node.type === 'mdxJsxTextElement') {
         const spec = node.name === null ? null : COMPONENTS[node.name];
         if (!Object.hasOwn(COMPONENTS, node.name ?? '')) {
-          report(node, node.name === null ? 'a fragment <>…</> is not allowed' : `<${node.name}> is not allowed (a page may use ${describe(Object.keys(COMPONENTS))}; HTML elements are never allowed)`);
+          report(node, node.name === null ? 'a fragment <>…</> is not allowed' : `<${String(node.name).slice(0, 40)}> is not allowed (a page may use ${describe(Object.keys(COMPONENTS))}; HTML elements are never allowed)`);
         } else {
           for (const message of attributeProblems(node, spec)) report(node, message);
           if (!spec.children && node.children.length > 0) report(node, `<${node.name}> takes no content: write it as <${node.name} … />`);
@@ -150,120 +218,134 @@ export function remarkClosed(options) {
           }
         }
       }
+      if (node.type === 'listItem' && node.checked !== null && node.checked !== undefined) report(node, 'a task list [ ] is not allowed in a page');
       if (node.type === 'heading') {
-        const text = (node.children ?? []).map((child) => child.value ?? '').join('');
-        if (CUSTOM_HEADING_ID.test(text)) report(node, 'a custom heading id [#…] is not allowed');
+        const heading = (node.children ?? []).map((child) => child.value ?? '').join('');
+        if (endsWithCustomId(heading)) report(node, 'a custom heading id [#…] is not allowed');
       }
       if (node.type === 'link' || node.type === 'definition') {
-        const problem = linkProblem(node.url, options.ctx);
-        if (problem) report(node, problem);
+        const found = resolveLink(node.url, options.ctx);
+        if (found.problem) report(node, found.problem);
+        else {
+          node.url = found.href;
+          if (found.docs) options.links.push({ line: node.position?.start?.line ?? 1, ...found.docs });
+        }
+        text(node, 'a link title', node.title);
       }
       if (node.type === 'image') {
         const found = imageSource(node.url, options.ctx);
         if (found.problem) report(node, found.problem);
         else node.url = found.src;
         if (typeof node.alt !== 'string' || !node.alt.trim() || node.alt.length > 300) report(node, 'an image needs alt text of at most 300 characters');
+        text(node, 'the alt text', node.alt);
+        text(node, 'an image title', node.title);
       }
       if (node.type === 'code') {
-        if (node.lang && !/^[A-Za-z0-9+#._-]{1,30}$/.test(node.lang)) report(node, 'the code block names a language that is not a language');
-        if (node.meta && node.meta.length > 200) report(node, 'the code block has a long meta string');
+        text(node, 'the code', node.value);
+        if (node.lang) {
+          if (!LANGUAGE.test(node.lang)) report(node, 'the code block names a language that is not a language');
+          else if (!PLAIN_LANGUAGES.includes(node.lang) && !Object.hasOwn(bundledLanguages, node.lang)) report(node, `the code block names the language "${node.lang}", which the highlighter does not have (use text for none)`);
+        }
+        if (node.meta && !CODE_TITLE.test(node.meta)) report(node, 'a code block may carry a title="…" and nothing else after its language');
+        text(node, 'the code block title', node.meta);
       }
-      for (const child of node.children ?? []) visit(child);
+      const inner = depth + (CONTAINERS.has(node.type) ? 1 : 0);
+      for (const child of node.children ?? []) visit(child, inner);
     };
-    visit(tree);
+    visit(tree, 0);
   };
 }
 
-const ALLOWED_ESTREE = new Set([
-  'Program', 'ExpressionStatement', 'Literal', 'ArrayExpression', 'ObjectExpression', 'Property', 'Identifier', 'CallExpression',
-  'MemberExpression', 'FunctionDeclaration', 'BlockStatement', 'ReturnStatement', 'VariableDeclaration', 'VariableDeclarator',
-  'ObjectPattern', 'AssignmentPattern', 'SpreadElement', 'IfStatement', 'ConditionalExpression', 'LogicalExpression',
-  'BinaryExpression', 'UnaryExpression', 'ThrowStatement', 'NewExpression',
-]);
-/** The names the compiled code may refer to: the runtime's, MDX's own, and the allowed components. */
-export const BOUND = ['arguments', '_Fragment', '_jsx', '_jsxs', '_components', '_createMdxContent', '_missingMdxReference', 'MDXContent', 'MDXLayout', 'props', 'Error', 'id', 'component', ...Object.keys(COMPONENTS)];
-const CALLEES = new Set(['_jsx', '_jsxs', '_createMdxContent', '_missingMdxReference']);
-const BAD_KEYS = new Set(['__proto__', 'constructor', 'prototype', 'dangerouslySetInnerHTML', 'ref', 'key']);
-
-/** Problems in compiled code (an estree): any node, name, call or property outside the fixed sets. */
-export function compiledProblems(program) {
-  const problems = [];
-  const bound = new Set(BOUND);
-  const keyName = (node) => (node.type === 'Identifier' ? node.name : String(node.value));
-  const walk = (node, parent, field) => {
-    if (!node || typeof node !== 'object') return;
-    if (Array.isArray(node)) {
-      for (const item of node) walk(item, parent, field);
-      return;
-    }
-    if (typeof node.type !== 'string') return;
-    if (!ALLOWED_ESTREE.has(node.type)) {
-      problems.push(`the compiled page contains a ${node.type}`);
-      return;
-    }
-    if (node.type === 'Literal' && (node.regex || node.bigint)) problems.push('the compiled page contains a regular expression or a bigint');
-    if (node.type === 'Identifier') {
-      const isKey = parent && ((parent.type === 'Property' && field === 'key' && !parent.computed) || (parent.type === 'MemberExpression' && field === 'property' && !parent.computed));
-      if (isKey) {
-        if (BAD_KEYS.has(node.name) || /^on[A-Z]/.test(node.name)) problems.push(`the compiled page uses the property ${node.name}`);
-      } else if (!bound.has(node.name)) problems.push(`the compiled page refers to ${node.name}`);
-    }
-    if (node.type === 'Property' && node.computed) problems.push('the compiled page has a computed property');
-    if (node.type === 'Property' && !node.computed && node.key && BAD_KEYS.has(keyName(node.key))) problems.push(`the compiled page uses the property ${keyName(node.key)}`);
-    if (node.type === 'MemberExpression' && node.computed && !(node.object.type === 'Identifier' && node.object.name === 'arguments' && node.property.type === 'Literal' && node.property.value === 0)) problems.push('the compiled page has a computed member');
-    if (node.type === 'CallExpression' && !(node.callee.type === 'Identifier' && CALLEES.has(node.callee.name))) problems.push('the compiled page calls something other than the JSX runtime');
-    if (node.type === 'NewExpression' && !(node.callee.type === 'Identifier' && node.callee.name === 'Error')) problems.push('the compiled page makes something other than an Error');
-    for (const [name, value] of Object.entries(node)) if (name !== 'loc' && name !== 'range' && name !== 'position' && name !== 'data') walk(value, node, name);
-  };
-  walk(program, null, null);
-  return [...new Set(problems)];
-}
-
-function recmaClosed(options) {
-  return (tree) => {
-    // the authored page's own problems come first; the compiled code is checked when the page itself passed
-    if (options.problems.length > 0) return;
-    for (const message of compiledProblems(tree)) options.problems.push(`${options.file}: ${message}`);
-  };
-}
-
-/** `slug` function of the headings (the id GitHub would give: lower case, letters, digits and hyphens, `-1` for a repeat). */
+/** `slug` function of the headings: lower case words, letters, digits and hyphens, `-1` for a repeat, always with the prefix. */
 export function slugger() {
   const seen = new WeakMap();
   return (root, _heading, text) => {
     const used = seen.get(root) ?? new Map();
     seen.set(root, used);
-    const base = text.toLowerCase().trim().replace(/[^\p{L}\p{N}\s-]/gu, '').replace(/\s+/g, '-') || 'section';
+    const base = text.toLowerCase().trim().replace(/[^\p{L}\p{N}\s-]/gu, '').replace(/\s+/g, '-').slice(0, 80) || 'section';
     const count = used.get(base) ?? 0;
     used.set(base, count + 1);
-    return count === 0 ? base : `${base}-${count}`;
+    return `${HEADING_PREFIX}${count === 0 ? base : `${base}-${count}`}`;
   };
 }
 
+/** A property name of the highlighter's or Markdown's hast, as the tree spells it (`className`, `tabIndex`). */
+function cleanProperties(properties) {
+  const out = {};
+  for (const [name, value] of Object.entries(properties ?? {})) {
+    if (name === 'class' || name === 'className') out.className = typeof value === 'string' ? value.split(' ').filter(Boolean) : value;
+    else if (name === 'tabindex' || name === 'tabIndex') out.tabIndex = value === '0' ? 0 : value;
+    else out[name] = value;
+  }
+  return out;
+}
+
 /**
- * Compiles one page. `page`: { rel, body, bodyStartLine }; `ctx`: { lang, pageUrl, pageUrls, sitePaths, images }. Returns
- * { code, toc, structuredData, shots } or throws an Error whose message lists every problem of the page.
+ * A fresh copy of the hast with the allowed keys only: a nested root is flattened (the highlighter wraps its block in one), an
+ * MDX element becomes an element of the same name with its string attributes as properties, `data` and `position` are dropped,
+ * and any other node type is reported.
+ */
+export function cleanTree(root, report) {
+  const children = [];
+  const copy = (node, into) => {
+    if (node.type === 'text') into.push({ type: 'text', value: node.value });
+    else if (node.type === 'root') for (const child of node.children) copy(child, into);
+    else if (node.type === 'element') {
+      const out = { type: 'element', tagName: node.tagName, properties: cleanProperties(node.properties), children: [] };
+      for (const child of node.children ?? []) copy(child, out.children);
+      into.push(out);
+    } else if (node.type === 'mdxJsxFlowElement' || node.type === 'mdxJsxTextElement') {
+      const properties = {};
+      for (const attribute of node.attributes ?? []) if (attribute.type === 'mdxJsxAttribute' && typeof attribute.value === 'string') properties[attribute.name] = attribute.value;
+      const out = { type: 'element', tagName: node.name, properties, children: [] };
+      for (const child of node.children ?? []) copy(child, out.children);
+      into.push(out);
+    } else report(`a "${node.type}" node in the page`);
+  };
+  for (const child of root.children) copy(child, children);
+  return { type: 'root', children };
+}
+
+/**
+ * Compiles one page. `page`: { rel, body, bodyStartLine }; `ctx`: { lang, pageUrl, pageUrls, sitePaths, images, hosts }. Returns
+ * { tree, toc, structuredData, shots, links } or throws an Error whose message lists every problem of the page. `tree` is the
+ * hast tree, checked (`hast-check.mjs`); `toc` the table of contents; `links` the anchors the page links to, to be checked
+ * against the headings of the pages they name (`compile-tree.mjs`).
  */
 export async function compileDocsPage(page, ctx) {
   const problems = [];
-  const options = { problems, file: page.rel, ctx, shots: new Set() };
+  const options = { problems, file: page.rel, ctx, shots: new Set(), links: [] };
+  const captured = { tree: null, data: null };
+  problems.push(...nestingProblems(page.body, page.bodyStartLine, page.rel));
+  if (problems.length > 0) throw new Error(problems.join('\n'));
   // The body is compiled under blank lines for the front matter, so that a position is the line in the file.
   const source = `${'\n'.repeat(page.bodyStartLine - 1)}${page.body}`;
-  let compiled;
+  const finish = () => (root, file) => {
+    // the authored page's own problems come first; the tree is made, and checked, when the page itself passed
+    if (problems.length === 0) {
+      captured.tree = cleanTree(root, (message) => problems.push(`${page.rel}: ${message}`));
+      captured.data = file.data;
+    }
+    throw new Done();
+  };
   try {
-    compiled = await compile({ path: page.rel, value: source }, {
+    await compile({ path: page.rel, value: source }, {
       outputFormat: 'function-body',
       development: false,
-      remarkPlugins: [remarkGfm, [remarkClosed, options], [remarkHeading, { slug: slugger() }], remarkStructure],
-      rehypePlugins: [[rehypeCode, { themes: { light: 'github-light', dark: 'github-dark' } }]],
-      recmaPlugins: [[recmaClosed, options]],
+      remarkPlugins: [remarkGfm, [remarkClosed, options], [remarkHeading, { slug: slugger(), customId: false }], remarkStructure],
+      // the highlighter's colours only: no file icon (raw SVG text), no tabs, no notation comments (they add markup)
+      rehypePlugins: [[rehypeCode, { themes: { light: 'github-light', dark: 'github-dark' }, transformers: [], icon: false, tab: false }], finish],
     });
   } catch (error) {
-    const place = error?.line ? `${page.rel}:${error.line}:${error.column}` : page.rel;
-    problems.push(`${place}: ${String(error?.reason ?? error?.message ?? error).split('\n')[0]}`);
+    if (!(error instanceof Done) && !(error instanceof Stop)) {
+      const place = error?.line ? `${page.rel}:${error.line}:${error.column}` : page.rel;
+      problems.push(`${place}: ${String(error?.reason ?? error?.message ?? error).split('\n')[0].slice(0, 300)}`);
+    }
   }
+  if (problems.length === 0 && captured.tree === null) problems.push(`${page.rel}: the page produced no tree`);
+  if (problems.length === 0) for (const message of treeProblems(captured.tree, { hosts: ctx.hosts })) problems.push(`${page.rel}: ${message}`);
   if (problems.length > 0) throw new Error(problems.join('\n'));
-  return { code: String(compiled), toc: compiled.data.toc ?? [], structuredData: compiled.data.structuredData, shots: options.shots };
+  return { tree: captured.tree, toc: captured.data.toc ?? [], structuredData: captured.data.structuredData, shots: options.shots, links: options.links };
 }
 
-export { LIMITS, SEGMENT };
+export { LIMITS, SEGMENT, textOf };

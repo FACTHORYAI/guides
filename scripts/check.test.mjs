@@ -78,3 +78,21 @@ test('the manifest: a figure of a page that does not exist, a look that is none,
   edit(dir, 'screenshots.yaml', (s) => `${s}\nnope/page#x: { walk: a, artifact: b, shot: c, looks: [fr-light], crop: { x: 1, y: 2, w: 3 }, alt: { en: "An x" } }\n`);
   refuses(dir, 'the page nope/page does not exist', 'each en-light, en-dark, de-light or de-dark', 'crop is { x, y, w, h }', 'needs an alt text in de');
 });
+
+test('a .gitattributes anywhere is refused: the archive would not be the commit a reviewer reads', () => {
+  const dir = copy();
+  fs.writeFileSync(path.join(dir, 'en/.gitattributes'), '* export-ignore\n');
+  refuses(dir, 'en/.gitattributes: is a .gitattributes file');
+});
+
+test('a hidden character written as an entity, an anchor that is no heading, a code language that does not exist, nesting past 64 levels', () => {
+  const dir = copy();
+  edit(dir, 'en/getting-started.mdx', (s) => `${s}\nSome &#x202E; text, a [broken anchor](#nowhere).\n\n\`\`\`constructor\nx\n\`\`\`\n\n${'> '.repeat(70)}deep\n`);
+  refuses(dir, 'control or bidirectional character', 'links to #nowhere, which is no heading', 'names the language "constructor"', 'nested deeper than 64 levels');
+});
+
+test('a footnote, a task list and a code block with more than a title', () => {
+  const dir = copy();
+  edit(dir, 'en/getting-started.mdx', (s) => `${s}\nNote[^1].\n\n[^1]: a note\n\n- [ ] a task\n\n\`\`\`ts tab="x"\nlet a;\n\`\`\`\n`);
+  refuses(dir, 'footnotes are not allowed', 'task list', 'may carry a title');
+});

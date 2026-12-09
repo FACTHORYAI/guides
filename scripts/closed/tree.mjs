@@ -135,6 +135,8 @@ export async function readTree(root) {
       total += entry.size;
       if (entry.mode & 0o111) fail(entry.rel, 'is executable; nothing in the tree is');
     }
+    // a `.gitattributes` can make the archive GitHub serves differ from the files its commit shows (export-ignore, export-subst)
+    if (entry.rel.split('/').pop() === '.gitattributes') fail(entry.rel, 'is a .gitattributes file; the tree has none, so that the archive is the commit a reviewer reads');
     if (entry.rel.length > LIMITS.pathLength || FORBIDDEN_NAME.test(entry.rel) || entry.rel.includes('\\')) fail(entry.rel.slice(0, 60), 'has a name that is too long or has a character that names may not');
   }
   if (count > LIMITS.files) fail('', `has ${count} files, over ${LIMITS.files}`);
@@ -244,6 +246,8 @@ export async function readTree(root) {
       pages[lang].set(key, { rel: entry.rel, data: split.data, body: split.body, text, bodyStartLine: split.bodyStartLine });
     }
     if (pages[lang].size > LIMITS.pagesPerLanguage) fail(lang, `has more than ${LIMITS.pagesPerLanguage} pages`);
+    const pageBytes = [...pages[lang].values()].reduce((sum, page) => sum + Buffer.byteLength(page.text), 0);
+    if (pageBytes > LIMITS.pageBytesPerLanguage) fail(lang, `holds ${pageBytes} bytes of pages, over the ${LIMITS.pageBytesPerLanguage} a language may have`);
   }
 
   // twins
@@ -281,6 +285,7 @@ export async function readTree(root) {
 
   // images
   const images = new Map();
+  let imageBytes = 0;
   for (const entry of entries) {
     if (!entry.rel.startsWith('images/') || entry.type !== 'file') continue;
     const rel = entry.rel.slice('images/'.length);
@@ -294,8 +299,12 @@ export async function readTree(root) {
     }
     const checked = await checkImage(path.join(root, entry.rel), rel, ext);
     if (checked.problem) fail(entry.rel, checked.problem);
-    else images.set(rel, checked);
+    else {
+      images.set(rel, checked);
+      imageBytes += checked.bytes;
+    }
   }
+  if (imageBytes > LIMITS.imageBytesTotal) fail('images', `hold ${imageBytes} bytes, over the ${LIMITS.imageBytesTotal} the images may have together`);
   for (const entry of entries) if (entry.type === 'dir' && entry.rel.startsWith('images/')) {
     const parts = entry.rel.slice('images/'.length).split('/');
     if (parts.length > LIMITS.depth || !parts.every((part) => SEGMENT.test(part))) fail(entry.rel, 'is not a folder name the documentation allows');
@@ -308,6 +317,8 @@ function metaProblem(meta) {
   if (typeof meta !== 'object' || meta === null || Array.isArray(meta)) return 'is an object';
   for (const key of Object.keys(meta)) if (!META_KEYS.has(key)) return `key "${key}" is not one of ${[...META_KEYS].join(', ')}`;
   if (typeof meta.title !== 'string' || !meta.title || meta.title.length > 80) return 'needs a title of at most 80 characters';
+  // checked on the decoded text: JSON writes U+202E as \u202e, which the file's own bytes do not show
+  if (FORBIDDEN_TEXT.test(meta.title)) return 'has a title with a control or bidirectional character';
   if (meta.pages !== undefined) {
     if (!Array.isArray(meta.pages) || meta.pages.length > LIMITS.listItems) return 'pages is a list';
     for (const name of meta.pages) if (name !== '...' && (typeof name !== 'string' || !SEGMENT.test(name))) return `pages names "${String(name).slice(0, 40)}", which is not a page or folder name (or ...)`;
