@@ -2,7 +2,15 @@
   "name": "facthory-guides",
   "private": true,
   "type": "module",
-  "description": "The source of the documentation at facthory.com/documentation. Only the check script runs here; it has no dependencies.",
-  "scripts": { "check": "node scripts/check.mjs" },
+  "description": "The source of the documentation at facthory.com/documentation. Only the check runs here; it holds a copy of the site's validator (scripts/closed), whose three packages are pinned to the versions the site installs.",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "test": "node --test scripts/check.test.mjs"
+  },
+  "dependencies": {
+    "@mdx-js/mdx": "3.1.1",
+    "fumadocs-core": "16.20.1",
+    "sharp": "0.35.5"
+  },
   "engines": { "node": ">=22" }
 }

@@ -1,184 +1,75 @@
 #!/usr/bin/env node
 /**
- * The documentation's check. No dependencies. `node scripts/check.mjs [root]` (root defaults to the repository).
- * It runs here, before a merge, and again in facthory.com's gate on the pinned checkout, so a merge here cannot
- * break the site's build. Every problem names its file; the exit code is 1 when there is one.
+ * The documentation's check: `node scripts/check.mjs [root]` (root defaults to the repository).
  *
- * Layout it checks: <root>/{en,de}/**.mdx with a meta.json per folder, docs.config.yaml, screenshots.yaml, images/.
+ * It runs the SAME validator as facthory.com's build (`scripts/closed/`, a copy of `site/scripts/docs/` in the site's
+ * repository, which the site's build compares with this one byte for byte): the tree's names, sizes, front matter, `meta.json`
+ * and `docs.config.yaml`, every image by its bytes, and every page compiled with the closed rules (no code, expressions, raw
+ * HTML, no component but Callout, Steps, Step and Shot, no link or image outside the allowed places). A page that would fail the
+ * site's build fails here, naming its file and line.
+ *
+ * What the site does not read and this check does: `screenshots.yaml`, the manifest the product's release job reads.
+ *
+ * Differences from the site's check, which has the site at hand: a link to a page of the site (`/pricing/`) is checked for its
+ * shape and not for the page's existence; the site's build checks that when the pin moves.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { parseLines } from './lib.mjs';
+import { validate } from './closed/validate.mjs';
+import { parseValue } from './closed/yaml-subset.mjs';
 
-const ROOT = path.resolve(process.argv[2] ?? path.join(path.dirname(fileURLToPath(import.meta.url)), '..'));
-const LANGS = ['en', 'de'];
-const KEYS = new Set(['title', 'description', 'area', 'order', 'updated', 'flag', 'status', 'related']);
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(process.argv[2] ?? path.join(HERE, '..'));
+const hosts = JSON.parse(fs.readFileSync(path.join(HERE, 'closed', 'hosts.json'), 'utf8')).hosts;
 const problems = [];
-const fail = (file, message) => problems.push(`${path.relative(ROOT, file) || '.'}: ${message}`);
 
-function readFile(file) {
-  try {
-    return fs.readFileSync(file, 'utf8');
-  } catch {
-    fail(file, 'is missing');
-    return null;
-  }
-}
-function readYaml(file) {
-  const text = readFile(file);
-  if (text === null) return {};
-  try {
-    return parseLines(text);
-  } catch (error) {
-    fail(file, error.message);
-    return {};
-  }
+let count = null;
+try {
+  count = await validate(ROOT, { hosts });
+} catch (error) {
+  problems.push(String(error.message).replace(/^the documentation source has \d+ problem\(s\):\n/, ''));
 }
 
-// ---- files
-function walk(dir) {
-  if (!fs.existsSync(dir)) return [];
-  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-    const full = path.join(dir, entry.name);
-    return entry.isDirectory() ? walk(full) : [full];
-  });
-}
-function frontMatter(file, text) {
-  const match = text.match(/^---\n([\s\S]*?)\n---\n/);
-  if (!match) {
-    fail(file, 'has no front matter');
-    return { data: {}, body: text };
-  }
-  try {
-    return { data: parseLines(match[1]), body: text.slice(match[0].length) };
-  } catch (error) {
-    fail(file, `front matter: ${error.message}`);
-    return { data: {}, body: text.slice(match[0].length) };
-  }
-}
-
-const config = readYaml(path.join(ROOT, 'docs.config.yaml'));
-const areas = config.areas ?? {};
-const planned = new Set(config.planned ?? []);
-const germanMissing = new Set(config.german_missing ?? []);
-for (const [id, titles] of Object.entries(areas)) {
-  for (const lang of LANGS) if (!titles?.[lang]) fail(path.join(ROOT, 'docs.config.yaml'), `area ${id} has no ${lang} title`);
-}
-
-/** path under the language folder, no extension -> { lang, file, data, body } */
-const pages = { en: new Map(), de: new Map() };
-for (const lang of LANGS) {
-  const base = path.join(ROOT, lang);
-  if (!fs.existsSync(base)) {
-    fail(base, 'is missing');
-    continue;
-  }
-  for (const file of walk(base)) {
-    const rel = path.relative(base, file);
-    if (rel.endsWith('meta.json')) continue;
-    if (!rel.endsWith('.mdx')) {
-      fail(file, 'is not an .mdx page or a meta.json');
-      continue;
-    }
-    const key = rel.slice(0, -4);
-    const text = readFile(file);
-    if (text === null) continue;
-    const { data, body } = frontMatter(file, text);
-    pages[lang].set(key, { file, data, body });
-  }
-}
-
-for (const lang of LANGS) {
-  for (const [key, { file, data }] of pages[lang]) {
-    for (const k of Object.keys(data)) if (!KEYS.has(k)) fail(file, `front matter key "${k}" is not one of ${[...KEYS].join(', ')}`);
-    for (const k of ['title', 'description', 'area', 'updated']) if (typeof data[k] !== 'string' || !data[k]) fail(file, `front matter needs ${k}`);
-    if (typeof data.title === 'string' && /\.$/.test(data.title)) fail(file, 'title ends with a period');
-    if (typeof data.description === 'string') {
-      if (data.description.length > 200) fail(file, 'description is over 200 characters');
-      if ((data.description.match(/[.!?](\s|$)/g) ?? []).length > 1) fail(file, 'description is more than one sentence');
-    }
-    if (data.order !== undefined && typeof data.order !== 'number') fail(file, 'order is a number');
-    if (typeof data.updated === 'string' && !/^\d{4}-\d{2}-\d{2}$/.test(data.updated)) fail(file, 'updated is a release date, YYYY-MM-DD');
-    if (data.area && !areas[data.area]) fail(file, `area "${data.area}" is not in docs.config.yaml`);
-    const folder = key.includes('/') ? key.split('/')[0] : 'start';
-    if (data.area && data.area !== folder) fail(file, `area "${data.area}" but the page is in ${key.includes('/') ? `the folder ${folder}` : 'the root (area start)'}`);
-    if ((data.flag === undefined) !== (data.status === undefined)) fail(file, 'flag and status go together');
-    if (data.status !== undefined && !['preview', 'ga'].includes(data.status)) fail(file, 'status is preview or ga');
-    if (data.flag !== undefined && !/^[a-z][a-z0-9-]{0,63}$/.test(data.flag)) fail(file, 'flag is a release flag id');
-  }
-}
-
-// twins
-for (const [key, { file }] of pages.en) if (!pages.de.has(key) && !germanMissing.has(key)) fail(file, 'has no German twin (de/' + key + '.mdx); list it in german_missing only for a reason');
-for (const [key, { file }] of pages.de) if (!pages.en.has(key)) fail(file, 'has no English twin');
-for (const key of germanMissing) if (!pages.en.has(key) || pages.de.has(key)) fail(path.join(ROOT, 'docs.config.yaml'), `german_missing names ${key}, which is not an English page without a German one`);
-
-// meta.json
-for (const lang of LANGS) {
-  const base = path.join(ROOT, lang);
-  for (const file of walk(base).filter((f) => f.endsWith('meta.json'))) {
-    let meta;
-    try {
-      meta = JSON.parse(fs.readFileSync(file, 'utf8'));
-    } catch (error) {
-      fail(file, `is not JSON: ${error.message}`);
-      continue;
-    }
-    if (typeof meta.title !== 'string' || !meta.title) fail(file, 'needs a title');
-    const dir = path.dirname(file);
-    for (const entry of meta.pages ?? []) {
-      if (!fs.existsSync(path.join(dir, `${entry}.mdx`)) && !fs.existsSync(path.join(dir, entry, 'meta.json'))) fail(file, `names ${entry}, which is neither a page nor a folder with a meta.json`);
-    }
-    const listed = new Set(meta.pages ?? []);
-    for (const item of fs.readdirSync(dir)) {
-      const stem = item.endsWith('.mdx') ? item.slice(0, -4) : item;
-      if (item !== 'meta.json' && !listed.has(stem) && !(meta.pages ?? []).includes('...')) fail(file, `does not list ${item}`);
-    }
-  }
-  for (const area of Object.keys(areas)) {
-    if (!fs.existsSync(path.join(base, area)) && !planned.has(area) && area !== 'start') fail(base, `area ${area} has no folder and is not planned`);
-  }
-}
-
-// links, images
-const IMAGE = (area, page, figure, lang, theme) => path.join(ROOT, 'images', area, page, `${figure}.${lang}.${theme}.webp`);
-for (const lang of LANGS) {
-  for (const [key, { file, body, data }] of pages[lang]) {
-    const prose = body.replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '');
-    for (const match of prose.matchAll(/\]\((\/[^)\s]*)\)/g)) {
-      const link = match[1].split('#')[0];
-      if (lang === 'de' && !link.startsWith('/de/')) fail(file, `German page links ${link}, which leaves /de/`);
-      if (lang === 'en' && link.startsWith('/de/')) fail(file, `English page links ${link}`);
-      const own = link.replace(/^\/de(?=\/)/, '');
-      if (own.startsWith('/documentation/')) {
-        const target = own.slice('/documentation/'.length).replace(/\/$/, '');
-        if (target && !pages[lang].has(target) && !pages[lang].has(`${target}/index`)) fail(file, `links ${link}, which is no page`);
-        if (!link.endsWith('/')) fail(file, `links ${link} without the closing slash`);
-      }
-    }
-    for (const match of prose.matchAll(/<Shot\b([^>]*)\/?>/g)) {
-      const figure = match[1].match(/figure="([^"]+)"/)?.[1];
-      if (!figure) fail(file, '<Shot> needs figure="…"');
-      if (!/alt="[^"]+"/.test(match[1])) fail(file, `<Shot figure="${figure}"> needs alt text in the page's language`);
-      if (figure) for (const theme of ['light', 'dark']) if (!fs.existsSync(IMAGE(data.area, key.split('/').pop(), figure, lang, theme))) fail(file, `figure ${figure}: images/${data.area}/${key.split('/').pop()}/${figure}.${lang}.${theme}.webp is missing`);
-    }
-  }
-}
-
-// the manifest
+// the manifest: which walk shot of the product shows which figure of which page (read by the data plane's release job)
 const manifestFile = path.join(ROOT, 'screenshots.yaml');
-for (const [id, row] of Object.entries(readYaml(manifestFile))) {
-  const [page, figure] = id.split('#');
-  if (!figure || !pages.en.has(page)) fail(manifestFile, `${id}: the page ${page} does not exist`);
-  for (const k of ['walk', 'artifact', 'shot']) if (typeof row?.[k] !== 'string') fail(manifestFile, `${id}: needs ${k}`);
-  if (!Array.isArray(row?.looks) || row.looks.length === 0) fail(manifestFile, `${id}: needs looks`);
-  for (const lang of LANGS) if (!row?.alt?.[lang]) fail(manifestFile, `${id}: needs an alt text in ${lang}`);
+const fail = (id, message) => problems.push(`  screenshots.yaml: ${id}: ${message}`);
+const LOOKS = /^(en|de)-(light|dark)$/;
+if (!fs.existsSync(manifestFile)) problems.push('  screenshots.yaml: is missing');
+else {
+  const seen = new Set();
+  for (const line of fs.readFileSync(manifestFile, 'utf8').split('\n')) {
+    if (!line.trim() || line.trim().startsWith('#')) continue;
+    const at = line.indexOf(': ');
+    const id = at < 0 ? line : line.slice(0, at);
+    if (seen.has(id)) fail(id, 'twice');
+    seen.add(id);
+    let row;
+    try {
+      if (at < 0) throw new Error('no "id: { … }"');
+      row = parseValue(line.slice(at + 2));
+    } catch (error) {
+      fail(id, error.message);
+      continue;
+    }
+    const [page, figure] = id.split('#');
+    if (!/^[a-z0-9-]+(\/[a-z0-9-]+)*$/.test(page ?? '') || !figure || !/^[a-z0-9-]+$/.test(figure)) fail(id, 'the id is <page>#<figure>');
+    else if (!fs.existsSync(path.join(ROOT, 'en', `${page}.mdx`))) fail(id, `the page ${page} does not exist`);
+    if (typeof row !== 'object' || Array.isArray(row)) {
+      fail(id, 'is { walk, artifact, shot, looks, alt }');
+      continue;
+    }
+    for (const key of ['walk', 'artifact', 'shot']) if (typeof row[key] !== 'string' || !row[key]) fail(id, `needs ${key}`);
+    if (!Array.isArray(row.looks) || row.looks.length === 0 || row.looks.some((look) => !LOOKS.test(look))) fail(id, 'needs looks, each en-light, en-dark, de-light or de-dark');
+    for (const lang of ['en', 'de']) if (!row.alt?.[lang]) fail(id, `needs an alt text in ${lang}`);
+    if (row.crop !== undefined && !['x', 'y', 'w', 'h'].every((key) => Number.isInteger(row.crop?.[key]) && row.crop[key] >= 0)) fail(id, 'crop is { x, y, w, h } in whole pixels');
+    if (row.width !== undefined && !Number.isInteger(row.width)) fail(id, 'width is a whole number');
+  }
 }
 
 if (problems.length > 0) {
-  console.error(`${problems.length} problem(s):\n${problems.map((p) => `  ${p}`).join('\n')}`);
+  console.error(`problem(s):\n${problems.map((p) => (p.startsWith('  ') ? p : `  ${p.replace(/\n/g, '\n  ')}`)).join('\n')}`);
   process.exit(1);
 }
-console.log(`guides: ok (${pages.en.size} English pages, ${pages.de.size} German pages)`);
+console.log(`guides: ok (${count} pages)`);

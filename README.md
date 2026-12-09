@@ -14,16 +14,17 @@ en/  de/            the same relative paths in both languages (a page without a 
 images/<area>/<page>/<figure>.<lang>.<light|dark>.webp
 docs.config.yaml    the areas, their titles in both languages, planned areas, pages without a German twin
 screenshots.yaml    which walk shot of the product shows which figure (read by the data plane's release job)
-scripts/check.mjs   the check; node scripts/check.mjs
+scripts/check.mjs   the check
+scripts/closed/     the validator, a copy of the site's (see "The rules a page keeps")
 ```
 
 A page starts with front matter:
 
 ```yaml
-title: "Create mode"                 # sentence case, no final period
-description: "One sentence."         # search results and the page's meta description
+title: "Create mode"                 # sentence case, no final period, at most 120 characters
+description: "One sentence."         # search results and the page's meta description, at most 200 characters
 area: app-builder                    # equals the folder (a page in the root has area start)
-order: 20                            # optional
+order: 20                            # optional, a whole number
 updated: 2026-12-09                  # the release the page last changed for (YYYY-MM-DD)
 flag: apps                           # optional: the release flag the feature is behind ...
 status: preview                      # ... and its stage here (preview or ga); they go together
@@ -31,11 +32,22 @@ status: preview                      # ... and its stage here (preview or ga); t
 
 The body is Markdown with a few components: `<Callout>`, `<Steps>` and `<Step>`, tables, code, and `<Shot figure="card" alt="…" />` for a screenshot (both languages, light and dark files under `images/`, alt text in the page's language). Links to other pages are absolute and end in a slash: `/documentation/account/sign-up/` in English, `/de/documentation/account/sign-up/` in German.
 
+## The rules a page keeps
+
+This repository is content, and facthory.com treats it as **untrusted content**: its build reads Markdown, images and two small data files as bytes and never runs anything from here. What it accepts is closed, and `npm run check` applies the same rules, so a page the site would refuse is red here first.
+
+- **Files.** Page and folder names are lower-case words joined by hyphens (`create-mode.mdx`), at most three folders deep; only `index.mdx` at the root of a language. Only `en/` and `de/` (`.mdx` pages and `meta.json`), `images/` and `docs.config.yaml` are read. No symlinks and no executable files, anywhere. A page is at most 200 KiB, a data file 64 KiB, an image 2 MiB. No control characters in a page, and no bidirectional controls.
+- **Front matter** has exactly the keys above (`related`, a list of at most ten page keys, is the one more); an unknown key is refused. `meta.json` has `title` and `pages` only; `docs.config.yaml` has `site`, `areas`, `planned` and `german_missing` only. Values are plain or quoted text, whole numbers and `[lists]` or `{maps}`; no YAML anchors, tags or block text.
+- **Components.** `<Callout type="info|warn|warning|error|success|idea" title="…">`, `<Steps>`, `<Step>` and `<Shot figure="…" alt="…" caption="…" />` (no content), and nothing else: no HTML elements (`<div>`, `<br>`, `<script>`, `<iframe>`, comments), no fragments. Attributes are quoted strings, never `{expressions}` or `{...spreads}`, and only the ones listed. No `import` or `export`, no `{expression}` anywhere in the text (write a literal brace in a code span or as `\{`). No custom heading ids (`## Title [#id]`).
+- **Links** are: a page of the documentation (absolute, with the closing slash, in the page's language, and the page must exist; or relative, resolving to one); a page of facthory.com as an absolute path with the closing slash (`/pricing/`, `/de/pricing/` from a German page; never a full `https://facthory.com/…` address); `#anchors`; and `https://` to the hosts of `scripts/closed/hosts.json` (today `account.facthory.com`). Everything else is refused: `mailto:`, `http:`, `javascript:`, any other host, `//host`. A host is added in the site's repository (`site/scripts/docs/allowlist.json` and its public build values) and here.
+- **Images** are `images/<area>/<page>/<figure>.<lang>.<light|dark>.webp` for `<Shot>` (both themes, both languages), or `![alt](images/<folders>/<name>.webp|png)` in the text, always with alt text. Type is checked by the file's bytes, not its name: webp or png only (no SVG), at most 6000 px a side and 16 million pixels.
+
 ## Check
 
 ```bash
-node scripts/check.mjs            # front matter, twins, meta.json, links, images, the manifest
-node --test scripts/check.test.mjs
+npm ci                            # the three packages the validator needs, pinned to the site's versions
+npm run check                     # the tree, every page, the manifest
+npm test
 ```
 
-The same script runs on every pull request (`.github/workflows/check.yml`) and in facthory.com's gate on the pinned commit.
+It runs on every pull request (`.github/workflows/check.yml`). **`scripts/closed/` is a copy of `site/scripts/docs/` in FACTHORYAI/facthory.com and must stay byte-for-byte the same**: facthory.com's docs build compares the copy at the pinned commit with its own, file by file, and fails when they differ (or when `package.json` pins other versions, or `hosts.json` other hosts). So a change to the rules is made in both repositories, the site's first, never in one. Do not edit `scripts/closed/` here alone. One difference remains by nature: a link to a page of the site is checked for its shape here and for its existence in the site's build.

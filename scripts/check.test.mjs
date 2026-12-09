@@ -1,4 +1,4 @@
-// The check refuses what it should: run with `node --test scripts/`.
+// The check refuses what it should: run with `npm test`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -23,29 +23,58 @@ function edit(dir, file, change) {
   const full = path.join(dir, file);
   fs.writeFileSync(full, change(fs.readFileSync(full, 'utf8')));
 }
+const refuses = (dir, ...wanted) => {
+  const { status, out } = run(dir);
+  assert.equal(status, 1, out);
+  for (const text of wanted) assert.match(out, new RegExp(text), out);
+};
 
 test('the repository passes', () => {
   const result = run(REPO);
   assert.equal(result.status, 0, result.out);
 });
-test('a broken link, a German link out of /de/, a missing twin, a wrong area, an unknown key, a missing image', () => {
+
+test('a missing twin, a wrong area, an unknown key: the tree is refused before any page is compiled', () => {
+  const dir = copy();
+  fs.rmSync(path.join(dir, 'de/account/sign-up.mdx'));
+  edit(dir, 'en/agent/page-awareness.mdx', (s) => s.replace('area: agent', 'area: account').replace('order: 10', 'order: 10\nowner: me'));
+  refuses(dir, 'no German twin', 'but the page is in the folder agent', 'key "owner"');
+});
+
+test('a broken link, a German link out of /de/, a missing image', () => {
   const dir = copy();
   edit(dir, 'en/getting-started.mdx', (s) => s.replace('/documentation/account/sign-in/', '/documentation/account/nope/'));
   edit(dir, 'de/getting-started.mdx', (s) => s.replace('/de/documentation/account/sign-up/', '/documentation/account/sign-up/'));
-  fs.rmSync(path.join(dir, 'de/account/sign-up.mdx'));
-  edit(dir, 'en/agent/page-awareness.mdx', (s) => s.replace('area: agent', 'area: account').replace('order: 10', 'order: 10\nowner: me'));
   edit(dir, 'en/workspace/calendar.mdx', (s) => `${s}\n<Shot figure="x" alt="An x" />\n`);
-  const { status, out } = run(dir);
-  assert.equal(status, 1);
-  for (const wanted of ['which is no page', 'leaves /de/', 'no German twin', 'but the page is in the folder agent', 'key "owner"', 'x.en.light.webp is missing']) assert.match(out, new RegExp(wanted));
+  refuses(dir, 'is no page of the documentation', 'leaves /de/', 'x.en.light.webp is missing');
 });
+
 test('a flag without a status, a description of two sentences, and nesting the subset does not have', () => {
   const dir = copy();
   edit(dir, 'en/workspace/courses.mdx', (s) => s.replace('status: preview\n', ''));
   edit(dir, 'en/account/sign-in.mdx', (s) => s.replace(/description: ".*"/, 'description: "One. Two."'));
   edit(dir, 'docs.config.yaml', (s) => `${s}\nextra:\n    deep: 1\n`);
-  const { status, out } = run(dir);
-  assert.equal(status, 1);
-  assert.match(out, /flag and status go together/);
-  assert.match(out, /more than one sentence/);
+  refuses(dir, 'flag and status go together', 'more than one sentence');
+});
+
+test('what the site\'s build refuses: code, expressions, raw HTML, other components, links and images outside the allowed places', () => {
+  const dir = copy();
+  edit(dir, 'en/getting-started.mdx', (s) => `${s}\nimport x from 'y'\n\n{1 + 1}\n\n<div>x</div>\n\n<Card>x</Card>\n\n[a](javascript:alert(1)) [b](https://evil.example/) [c](mailto:someone@example.com)\n\n![d](https://account.facthory.com/x.png)\n`);
+  refuses(dir, 'import and export are not allowed', 'an expression', '<div> is not allowed', '<Card> is not allowed', 'not an https address', 'evil.example is not one the documentation may link to', 'must be a path under images/');
+});
+
+test('an image that is not an image, a name the documentation does not allow, an executable file', () => {
+  const dir = copy();
+  const folder = path.join(dir, 'images/app-builder/overview');
+  fs.writeFileSync(path.join(folder, 'fake.en.light.webp'), '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>');
+  fs.writeFileSync(path.join(folder, 'drawing.svg'), '<svg/>');
+  fs.writeFileSync(path.join(dir, 'en/Bad Name.mdx'), 'x');
+  fs.writeFileSync(path.join(dir, 'en/run.mdx'), 'x', { mode: 0o755 });
+  refuses(dir, 'is not a real webp image', 'drawing.svg: is not an image name', 'is not a page name', 'is executable');
+});
+
+test('the manifest: a figure of a page that does not exist, a look that is none, a crop that is not pixels, no alt text', () => {
+  const dir = copy();
+  edit(dir, 'screenshots.yaml', (s) => `${s}\nnope/page#x: { walk: a, artifact: b, shot: c, looks: [fr-light], crop: { x: 1, y: 2, w: 3 }, alt: { en: "An x" } }\n`);
+  refuses(dir, 'the page nope/page does not exist', 'each en-light, en-dark, de-light or de-dark', 'crop is { x, y, w, h }', 'needs an alt text in de');
 });
