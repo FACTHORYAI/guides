@@ -1,0 +1,21 @@
+# The documentation's areas and rules (read by scripts/check.mjs and by the site's build).
+# A subset of YAML: one `key: value` per line (one level of indented entries under a key); a value is a plain or quoted scalar, a [list] or a { map }.
+site: /documentation
+# area id: its title in each language. The order of the left tree is each folder's meta.json, not this file.
+areas:
+  start: { en: Start here, de: Hier beginnen }
+  account: { en: Account, de: Konto }
+  agent: { en: Agent, de: Agent }
+  workspace: { en: Workspace, de: Arbeitsbereich }
+  media: { en: Recordings and video, de: Aufnahmen und Video }
+  app-builder: { en: App builder, de: App-Builder }
+  knowledge: { en: Knowledge, de: Wissen }
+  data: { en: Data and the lake, de: Daten und Lake }
+  files-and-sources: { en: Files and sources, de: Dateien und Quellen }
+  office: { en: Office files, de: Office-Dateien }
+  admin: { en: Administration, de: Administration }
+  desktop: { en: Desktop app, de: Desktop-App }
+# Areas whose first pages are not written yet: the check allows them to have no folder.
+planned: [app-builder, knowledge, data, files-and-sources, office, admin, desktop]
+# Pages (path under en/, without extension) that have no German twin yet. Empty is the goal.
+german_missing: []

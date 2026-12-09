@@ -1,0 +1,5 @@
+# Which walk shot of the product shows which figure of which page (read by the data plane's release job).
+# One line per figure: `<area>/<page>#<figure>: { walk, artifact, shot, looks, alt }`.
+# `walk` is the directory under target/shell/, `artifact` the CI artifact that holds it, `shot` the file name without
+# `-<lang>-<theme>.png`, `looks` the looks the walk produces, `alt` the figure's text in each language.
+# No figures yet: the first ones come with the app builder section.

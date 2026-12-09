@@ -1,0 +1,63 @@
+---
+title: "Courses"
+description: "Courses bring lessons into an order, assigned to people and groups with a due date, finished with a certificate."
+area: workspace
+order: 20
+updated: 2026-12-09
+flag: courses
+status: preview
+---
+
+Courses are being released step by step: until your organization is offered them they do not appear, and while they are in preview their entries carry a **Preview** badge. A course brings lessons together in an order. Your organization assigns it to you, or to a group you are in, with a due date; you take its lessons, and when you have passed every one you earn a certificate. Courses are found under **Courses** in the sidebar.
+
+## Taking a course
+
+Open **Courses**. Under **Assigned to you** each course shows its due date (and how many days are left, or by how many it is overdue), how many of its lessons you passed, and its status: *Not started*, *In progress* or *Complete*. A course that repeats, a yearly hygiene course say, also says "Repeats every year".
+
+Open a course to see its lessons in the order they are taken, and where you are in each. **Start** opens the lesson beside its page, as lessons always open (see the lesson's own page for how a lesson runs).
+
+- **A lesson passes** when you reached its summary and answered at least the course's **pass mark** of its checks right at first. Your first answer to a check is the one that counts; trying again is graded but not kept. The pass mark is on the course's page ("Pass mark 70 % of the checks answered right at first").
+- **A lesson you did not pass** says "Not passed yet" with your score. **Take again** starts it over: your earlier run is deleted and your first answers count afresh.
+- **A lesson you may not read is not part of your course.** You never see it, and it is not asked of you. If you read none of a course's lessons, the course has nothing for you to take.
+- **The course is complete** when every lesson you read is passed. It is recorded then and there: the course shows "Complete", and its page links your certificate.
+
+## Repeating courses
+
+A course assigned with a repeat comes round again. The first **round** runs from the assignment to the due date. The next opens the day after it and is due the repeat later (every 12 months, say). In a new round a lesson counts only if you finished it in that round, so lessons you finished before it opened show "Taken before this round": **Take again** starts each over. Certificates you earned in earlier rounds stay, each with its round.
+
+## Your certificate
+
+When you complete a course, **Certificates** (on the Courses page and on the course's page) lists it. A certificate states the course, your name, your organization, the date, the lessons with your score in each, the course's pass mark and a **certificate id**. It is a record the cell keeps and never changes: a later change to the course, a lesson or your name does not alter it. Open it to read it, print it, or **Download PDF**; the PDF is made in the cell, in your language. The PDF prints Latin letters (German umlauts, accents, Š and Ž among them) and typographic marks; where a name has characters it cannot print, the PDF shows them as “?” and the certificate's page says so beside the download, and shows the name as written.
+
+The id is how your organization verifies it: an owner or admin looks the certificate up by that id (`GET /api/certificates/<id>`, or the page `/courses/certificate/<id>` in the web app) and sees the record. Every such lookup is written to the audit log.
+
+## Making a course
+
+Anyone who may edit a workspace makes a course in it. On **Courses**, **New course**: a title, an optional description, the pass mark (70 % unless you change it), and the lessons, picked from the lessons you may read, in the order they are taken. You can reorder them, add and remove them, and edit the course later from its page (**Edit course**). A course can hold up to 24 lessons, each once. A lesson is a page written with the agent's lesson skill (Turn into lesson); a page that is no lesson cannot be in a course. **Take out of the catalog** removes a course and ends its assignments; certificates already earned stay.
+
+The agent can make one as well: ask it to make a course of lessons it names, and it asks you to approve the card first. It names lessons by their pages. Assigning is never the agent's.
+
+## Assigning a course
+
+Owners and admins of the organization, and the owners of the course's workspace, see **Assignments** on the course's page. **Assign course** takes a group or a person, a **due date** (today or later) and an optional **repeat** (every month, 3, 6, 12 or 24 months). Everyone it reaches is told in their notifications; a member who joins a group later is told that a course was assigned to their group.
+
+- **A group reaches everyone in it, and whoever joins it later**: they are told of the course on joining, and it appears under Assigned to you. Taking someone out of a group takes the group's assignments away from them.
+- **Guests are not assigned courses**, and groups never hold guests.
+- A due date is today or later and at most ten years ahead; **dates count in UTC**, and a course is due through the end of that day. The dialog says so.
+- **A group's assignment reaches only those who can open the course.** After you assign, the page tells you how many of the people it reaches have no access to the course's workspace (they are not told, and the course does not show for them) and how many may not read some of its lessons (those lessons do not count for them).
+- Assigning the same course to the same group or person twice is refused. **Change** moves the due date and the repeat, but only until the first round's due date has passed: after that rounds have opened and been recorded against those dates, so moving them could make lessons passed long ago count again or a completed round count twice. To give a course new dates then, **Withdraw** the assignment and assign it again. **Withdraw** ends an assignment; what people completed stays, and a member who completed a course through one assignment never gets a second certificate for the same round through another.
+- A member assigned a course both ways, through a group and by name, has it once, with the soonest due date.
+
+## Who sees what
+
+You see the courses of workspaces you see, made of the lessons you may read. Your own assignments, progress and certificates are yours: no page shows another member's. (A view of the organization's progress for managers is a separate feature, switched on per organization.)
+
+## What it does not do
+
+It does not call a model: taking and completing a course costs nothing. It does not grade answers that are not choices. It does not send email: the notification is the editor's own list. It does not keep a course's progress after the lessons' own runs are deleted by erasing a member; erasing a member deletes their assignments and certificates too.
+
+## When something does not work
+
+- *I do not see a course I was told about*: you may not read any of its lessons, or its workspace; ask the person who assigned it to share the workspace with you.
+- *My certificate does not appear*: a course is complete only when every lesson you read shows "Passed". A lesson below the pass mark shows "Not passed yet".
+- *A course is overdue*: finish it; the certificate is still issued, dated when you completed it.

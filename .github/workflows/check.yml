@@ -1,0 +1,23 @@
+# The documentation's check on every pull request and every push to main: front matter, twins, links, images, manifest.
+# facthory.com runs the same script on the pinned checkout in its own gate.
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check.mjs
+      - run: node --test scripts/check.test.mjs

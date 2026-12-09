@@ -1,0 +1,8 @@
+{
+  "name": "facthory-guides",
+  "private": true,
+  "type": "module",
+  "description": "The source of the documentation at facthory.com/documentation. Only the check script runs here; it has no dependencies.",
+  "scripts": { "check": "node scripts/check.mjs" },
+  "engines": { "node": ">=22" }
+}

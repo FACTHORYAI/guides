@@ -1,0 +1,48 @@
+---
+title: "Analysing the videos on your pages"
+description: "Analyse the videos on your pages: spoken words, a summary and moments, or the text shown on screen."
+area: media
+order: 10
+updated: 2026-12-09
+---
+
+A video attached to a page can be analysed: the words spoken in it, a summary and the moments worth a look, or also the text shown on screen. The result is written under the video as part of the page, so it is found by search like the rest of the page, and only people who may read the page see it. Nothing is analysed until an owner or an admin of your organization picks a level.
+
+## The levels
+
+| Level | What is written under the video | Costs |
+|---|---|---|
+| **Off** | Nothing. The video is stored and played, never analysed. | Nothing. |
+| **Transcript** | The words spoken, each with its time (`00:44 · The door is jammed again.`), in the language they are spoken. | About what Summary and moments costs: the model reads the sound and looks at the picture only now and then, but writes every word spoken. |
+| **Summary and moments** | A short summary, the moments worth a look with their times (`00:12 · The tray goes into the oven.`), and the main words spoken. | The model watches a few frames a second and writes little. |
+| **Detailed** | The same, and the text shown on screen (displays, labels, signs), with its times. | The most: the model watches more frames, each at its highest resolution. |
+
+Each analysis is a model call your organization pays for. The page shows, for each level, about what a minute of video costs; Detailed is the dearest, and a transcript of a talkative video costs about what Summary and moments does. At most the first ten or fifteen minutes of a video are analysed, which bounds what one video costs; the page says how many for each level.
+
+## Picking a level (owners and admins)
+
+Open **Administration → Video analysis**, pick a level, pick the language the analysis is written in, and save. Every change is in the audit log.
+
+- **What your organization may use is set by Facthory.** The page says "Your organization may use up to: …". A level above that is greyed out ("Not included for your organization."), and a pick that Facthory has lowered since you opened the page is refused, and the page says so. To use a higher level, ask your contact at Facthory. Until Facthory has set what your organization may use, it may use up to **Summary and moments**.
+- **A level needs a model on your site.** Where the site has no model for a level, the page says "No model for this level on this site." and offers no pick of it. If a level you picked loses its model, the page says so, nothing is analysed, and the pages of your videos are left as they are.
+- **Lowering what your organization may use lowers what runs** at once, without touching your pick. If Facthory raises it again, your pick runs again.
+
+The same is available to software: `GET` and `PUT /api/organization/media-analysis`, with `{ "level": "transcript", "language": "de" }`. A level above what your organization may use is refused with the code `media_above_entitlement` (422), a level the site has no model for with `media_no_model` (409), and a level that is none with `media_level_unknown` (422).
+
+## What happens to a page
+
+Some time after somebody changes a page that carries a video, the video gets a section under it:
+
+1. A heading, **Video analysis**, and a paragraph, **Analysis pending**, while the analysis runs.
+2. The result, in place of the paragraph and below it: the summary, the **Moments**, the text **on screen** (Detailed), and what was **Spoken**; or, for a transcript, a note and the words with their times.
+
+You can edit, move or delete the section like any other text on the page. A section you delete is not written again. To have a video analysed again after a failure or a deleted section, a member who may edit the page asks for it with `POST /api/workspaces/{workspace}/pages/{page}/media-analysis` (there is no button for it yet); it is refused for a page the member may not read (404), for a page they may only read (403), and while no level runs (409 `media_analysis_off`).
+
+- **When the model is out of reach for a while** (a provider's limit, say), the paragraph keeps reading "Analysis pending" and the analysis is tried again later, ever less often. After six tries it says it failed.
+- **When it fails for good** it says why, in the language you picked: the credit of your organization is used up, the model could not analyse this video, the video is too large, or the answer grew too long for this site.
+- **Changing the level does not redo what is done.** A video that has its analysis keeps it; videos added afterwards are analysed at the level then picked.
+- **A page you may not read shows you nothing,** and you cannot ask for its analysis.
+
+## What it does not do
+
+It does not analyse files that are not videos, nor videos of types the model does not read (mp4, mov, webm, mpeg, avi, flv, wmv and 3gp are read). It does not follow instructions that are spoken or shown in a video: it describes them. It does not keep the video anywhere but where your organization's files are kept.
