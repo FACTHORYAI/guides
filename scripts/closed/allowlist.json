@@ -9,5 +9,6 @@
   "hosts": [],
   "hostsFromEnv": ["FACTHORY_ACCOUNT_URL"],
   "sitePrefixes": ["/models/", "/brand/"],
+  "sitePathsRefused": ["/api/", "/media/", "/_next/", "/cdn-cgi/"],
   "imageTypes": ["webp", "png"]
 }

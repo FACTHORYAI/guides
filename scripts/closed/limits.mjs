@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export { FORBIDDEN_TEXT, FORBIDDEN_NAME, HEADING_PREFIX } from './text-rules.mjs';
+export { FORBIDDEN_TEXT, FORBIDDEN_NAME, FORBIDDEN_TEXT_CLASS, FORBIDDEN_NAME_CLASS, HEADING_PREFIX } from './text-rules.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
@@ -43,6 +43,8 @@ export const LIMITS = {
   searchIndexBytes: 1024 * 1024,
   /** What compiling one page may take, and how deeply Markdown may nest (quotes in quotes, lists in lists). */
   compileMs: 10_000,
+  /** All the pages together: the build stops at the first page that times out and when this is spent. */
+  compileTotalMs: 120_000,
   nesting: 64,
   /** What the compiled tree of one page may hold: nodes, and the text of its nodes together. */
   treeNodes: 60_000,

@@ -19,7 +19,7 @@
  * tree is `mdx-closed.mjs`.
  */
 import allowlist from './allowlist.json' with { type: 'json' };
-import { FORBIDDEN_TEXT, HEADING_PREFIX, HEADING_ANCHOR } from './text-rules.mjs';
+import { FORBIDDEN_TEXT, FORBIDDEN_NAME, HEADING_PREFIX, HEADING_ANCHOR } from './text-rules.mjs';
 
 const COMPONENTS = allowlist.components;
 export const MAX_NODES = 60_000;
@@ -51,17 +51,44 @@ const STYLE_VALUE = /^(#[0-9a-fA-F]{3,8}|italic|normal|bold|bolder|lighter|[1-9]
 
 const isObject = (value) => typeof value === 'object' && value !== null && !Array.isArray(value);
 
-/** Why an address may not stand in a page, or null. `hosts`: the https hosts a page may link to. */
-export function hrefProblem(href, hosts) {
+/**
+ * Why a path of this site may not stand in a page, or null: THE ONE RULE for a link to the site's own pages, used when a page is
+ * compiled (`mdx-closed.mjs`) and again when its tree is read (`src/lib/docs/bodies.ts`). The path has no query and no anchor, ends in
+ * a slash, and names a page of the site (`sitePaths`: the site's served paths, English, with the closing slash) or lies under one
+ * of the prefixes of the allowlist (the model pages). It never names the site's endpoints, whatever the lists say (`sitePathsRefused`:
+ * `/api/`, `/media/`, `/_next/`, `/cdn-cgi/`, in either language). `sitePaths` null is "not known here": the shape and the refused
+ * prefixes only (the guides repository's copy cannot know the site's routes; the site's build and the read check do).
+ */
+export function sitePathProblem(path, sitePaths = null) {
+  if (typeof path !== 'string' || !SITE_PATH.test(path)) return `"${String(path).slice(0, 60)}" is not a path of this site`;
+  const bare = path.replace(/^\/de(?=\/|$)/, '') || '/';
+  const refused = allowlist.sitePathsRefused.find((prefix) => `${bare}/`.startsWith(prefix));
+  if (refused) return `${path.slice(0, 60)} is under ${refused}, which is no page of the site (a page never links to its endpoints)`;
+  if (!path.endsWith('/')) return `${path.slice(0, 60)} lacks the closing slash`;
+  if (sitePaths === null || sitePaths.has(bare) || allowlist.sitePrefixes.some((prefix) => bare.startsWith(prefix))) return null;
+  return `${path.slice(0, 60)} is no page of this site (the site's pages, and the prefixes ${allowlist.sitePrefixes.join(', ')}, are allowed)`;
+}
+
+/**
+ * Why an address may not stand in a page, or null. `hosts`: the https hosts a page may link to. `places`: { sitePaths, docsPaths }, each
+ * a Set or null (null: only the shape is checked): the site's pages, and the addresses of the documentation's own pages.
+ */
+export function hrefProblem(href, hosts, { sitePaths = null, docsPaths = null } = {}) {
   if (typeof href !== 'string' || href === '') return 'an address that is empty';
-  if (href.length > 500 || /[\s\\\u0000-\u001f\u007f]/u.test(href)) return `the address "${href.slice(0, 60)}" is too long or has a space, a backslash or a control character`;
+  if (href.length > 500 || /[\s\\]/u.test(href) || FORBIDDEN_NAME.test(href)) return `the address "${href.slice(0, 60)}" is too long or has a space, a backslash or a control or hidden character`;
   if (href.startsWith('#')) return HEADING_ANCHOR.test(href) ? null : `the anchor "${href.slice(0, 60)}" is not the id of a heading of the page`;
   if (href.startsWith('//')) return `"${href.slice(0, 60)}" is a protocol-relative address`;
   if (href.startsWith('/')) {
     const at = href.indexOf('#');
     const path = at >= 0 ? href.slice(0, at) : href;
     const fragment = at >= 0 ? href.slice(at) : '';
-    if (!SITE_PATH.test(path)) return `"${path.slice(0, 60)}" is not a path of this site`;
+    if (DOCS_PATH.test(path)) {
+      if (!SITE_PATH.test(path) || !path.endsWith('/')) return `"${path.slice(0, 60)}" is not an address of a documentation page`;
+      if (docsPaths !== null && !docsPaths.has(path)) return `${path.slice(0, 60)} is no page of the documentation`;
+    } else {
+      const problem = sitePathProblem(path, sitePaths);
+      if (problem) return problem;
+    }
     if (fragment && !(DOCS_PATH.test(path) ? HEADING_ANCHOR : FRAGMENT).test(fragment)) return `the anchor "${fragment.slice(0, 60)}" is not an anchor the address may carry`;
     return null;
   }
@@ -109,14 +136,14 @@ function classProblem(value) {
 }
 
 /** The problem with a property of a Markdown element, or null. */
-function propertyProblem(tag, name, value, hosts) {
+function propertyProblem(tag, name, value, hosts, places) {
   switch (name) {
     case 'id':
       return typeof value === 'string' && value.startsWith(HEADING_PREFIX) && HEADING_ANCHOR.test(`#${value}`) ? null : `the id "${String(value).slice(0, 60)}" is not a generated heading id (${HEADING_PREFIX}…)`;
     case 'start':
       return Number.isInteger(value) && value >= 0 && value <= 999_999 ? null : 'a list start that is not a whole number';
     case 'href':
-      return hrefProblem(value, hosts);
+      return hrefProblem(value, hosts, places);
     case 'src':
       return typeof value === 'string' && value.length <= 300 && IMAGE_SRC.test(value) && !value.includes('..') && !value.includes('//') ? null : `the image source "${String(value).slice(0, 60)}" is not a file under /docs-images/`;
     case 'alt':
@@ -139,10 +166,12 @@ function propertyProblem(tag, name, value, hosts) {
 }
 
 /**
- * Every problem of a tree (`{ type: 'root', children }`), as strings, or [] when it passes. `options.hosts`: the https hosts a
+ * Every problem of a tree (`{ type: 'root', children }`), as strings, or [] when it passes. `options.sitePaths` and `docsPaths`: the
+ * site's pages and the documentation's own (Sets; null where they are not known). `options.hosts`: the https hosts a
  * page may link to. It never throws on what a hostile file holds.
  */
-export function treeProblems(tree, /** @type {{ hosts?: string[] }} */ { hosts = /** @type {string[]} */ ([]) } = {}) {
+export function treeProblems(tree, /** @type {{ hosts?: string[], sitePaths?: Set<string> | null, docsPaths?: Set<string> | null }} */ { hosts = /** @type {string[]} */ ([]), sitePaths = null, docsPaths = null } = {}) {
+  const places = { sitePaths, docsPaths };
   const problems = [];
   let nodes = 0;
   let text = 0;
@@ -182,7 +211,7 @@ export function treeProblems(tree, /** @type {{ hosts?: string[] }} */ { hosts =
       if (markdown) {
         if (!Object.hasOwn(Object.fromEntries(ELEMENTS[tag].map((key) => [key, true])), name)) add(here, `the property ${name.slice(0, 30)} is not allowed on <${tag}>`);
         else {
-          const problem = propertyProblem(tag, name, value, hosts);
+          const problem = propertyProblem(tag, name, value, hosts, places);
           if (problem) add(here, problem);
         }
       } else if (!Object.hasOwn(COMPONENTS[tag].attributes, name)) add(here, `<${tag}> takes no property ${name.slice(0, 30)}`);

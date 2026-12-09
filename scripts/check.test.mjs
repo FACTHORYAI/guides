@@ -108,3 +108,22 @@ test('a footnote, a task list and a code block with more than a title', () => {
   edit(dir, 'en/getting-started.mdx', (s) => `${s}\nNote[^1].\n\n[^1]: a note\n\n- [ ] a task\n\n\`\`\`ts tab="x"\nlet a;\n\`\`\`\n`);
   refuses(dir, 'footnotes are not allowed', 'task list', 'may carry a title');
 });
+
+test('a .gitattributes in any letter case, a `$Format:`, and a character a reader cannot see are refused', () => {
+  const dir = copy();
+  fs.writeFileSync(path.join(dir, 'images/.GitAttributes'), '* export-subst\n');
+  edit(dir, 'en/getting-started.mdx', (s) => `${s}\nshown $Format:%B$ here.\n`);
+  refuses(dir, 'images/.GitAttributes: is a .gitattributes file', 'getting-started.mdx: contains \\$Format:');
+  const literal = copy();
+  edit(literal, 'en/getting-started.mdx', (s) => `${s}\nzero\u200bwidth here.\n`);
+  refuses(literal, 'has a control character, a bidirectional control or a character a reader cannot see');
+  const second = copy();
+  edit(second, 'en/getting-started.mdx', (s) => `${s}\nzero&#x200B;width and a&#x200D;joiner and a tag &#xE0041; character and a soft&#xAD;hyphen.\n`);
+  refuses(second, 'control or bidirectional character');
+});
+
+test('a link with no text, a link whose text is an address that is not where it leads, a site link to an endpoint, and two headings that would get the same id', () => {
+  const dir = copy();
+  edit(dir, 'en/getting-started.mdx', (s) => `${s}\n[](/pricing/) [account.facthory.com](https://evil.example/) [www.facthory.com](/pricing/) [x](/api/logout/)\n\n## Same\n\n## Same\n\n## Same-1\n`);
+  refuses(dir, 'a link has no text', 'is an address, and the link leads to evil.example|host evil.example is not one', 'write words', 'is under /api/');
+});

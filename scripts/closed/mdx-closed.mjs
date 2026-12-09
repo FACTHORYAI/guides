@@ -21,8 +21,8 @@ import { compile } from '@mdx-js/mdx';
 import { remarkHeading, remarkStructure, rehypeCode, remarkGfm } from 'fumadocs-core/mdx-plugins';
 import { bundledLanguages } from 'shiki';
 
-import { ALLOWLIST, FORBIDDEN_TEXT, HEADING_PREFIX, LIMITS, PLAIN_LANGUAGES, SEGMENT } from './limits.mjs';
-import { ruleProblem, textOf, treeProblems } from './hast-check.mjs';
+import { ALLOWLIST, FORBIDDEN_NAME, FORBIDDEN_TEXT, HEADING_PREFIX, LIMITS, PLAIN_LANGUAGES, SEGMENT } from './limits.mjs';
+import { ruleProblem, sitePathProblem, textOf, treeProblems } from './hast-check.mjs';
 
 const COMPONENTS = ALLOWLIST.components;
 const NODE_TYPES = new Set([
@@ -61,7 +61,7 @@ const describe = (names) => names.map((name) => `<${name}>`).join(', ');
 export function resolveLink(url, ctx) {
   const refuse = (problem) => ({ problem });
   if (typeof url !== 'string' || url === '') return refuse('a link has no address');
-  if (url.length > 500 || /[\s\\\u0000-\u001f\u007f]/u.test(url)) return refuse(`the address "${url.slice(0, 60)}" has a space, a backslash or a control character`);
+  if (url.length > 500 || /[\s\\]/u.test(url) || FORBIDDEN_NAME.test(url)) return refuse(`the address "${url.slice(0, 60)}" has a space, a backslash or a control or hidden character`);
   const anchor = (fragment) => ({ href: `#${HEADING_PREFIX}${fragment.slice(1)}`, docs: { path: ctx.pageUrl, id: `${HEADING_PREFIX}${fragment.slice(1)}` } });
   if (url.startsWith('#')) return FRAGMENT.test(url) ? anchor(url) : refuse(`the anchor "${url.slice(0, 60)}" is not a heading's id`);
   if (url.startsWith('//')) return refuse(`"${url}" is a protocol-relative address`);
@@ -89,15 +89,16 @@ export function resolveLink(url, ctx) {
     return fragment ? { href: `${path}#${HEADING_PREFIX}${fragment.slice(1)}`, docs: { path, id: `${HEADING_PREFIX}${fragment.slice(1)}` } } : { href: path, docs: null };
   };
   if (beforeHash.startsWith('/')) {
-    if (!SITE_PATH.test(beforeHash)) return refuse(`"${beforeHash.slice(0, 60)}" is not an address of this site`);
     const inDe = beforeHash === '/de' || beforeHash.startsWith('/de/');
     if (german && !inDe) return refuse(`a German page links ${beforeHash}, which leaves /de/`);
     if (!german && inDe) return refuse(`an English page links ${beforeHash}`);
-    if (Object.keys(NAMED).some((prefix) => beforeHash.startsWith(prefix) || beforeHash + '/' === prefix)) return docsTarget(beforeHash);
-    const bare = beforeHash.replace(/^\/de(?=\/|$)/, '') || '/';
-    if (!bare.endsWith('/')) return refuse(`${beforeHash} lacks the closing slash`);
-    if (ctx.sitePaths === null || ctx.sitePaths.has(bare) || ALLOWLIST.sitePrefixes.some((prefix) => bare.startsWith(prefix))) return { href: url, docs: null };
-    return refuse(`${beforeHash} is no page of this site (the site's pages, and the prefixes ${ALLOWLIST.sitePrefixes.join(', ')}, are allowed)`);
+    if (Object.keys(NAMED).some((prefix) => beforeHash.startsWith(prefix) || beforeHash + '/' === prefix)) {
+      if (!SITE_PATH.test(beforeHash)) return refuse(`"${beforeHash.slice(0, 60)}" is not an address of this site`);
+      return docsTarget(beforeHash);
+    }
+    // the one rule for the site's own pages (hast-check.mjs), which the tree is held to again when it is read
+    const problem = sitePathProblem(beforeHash, ctx.sitePaths);
+    return problem ? refuse(problem) : { href: url, docs: null };
   }
   // a relative link: it must resolve, from this page's own address, to a page of the documentation
   if (beforeHash === '') return refuse('a link has no address');
@@ -109,6 +110,45 @@ export function resolveLink(url, ctx) {
 /** The problem with a link, or null (what `resolveLink` says, without where it leads). */
 export function linkProblem(url, ctx) {
   return resolveLink(url, ctx).problem ?? null;
+}
+
+/** What a link shows: its text, the code in it, the alt text of an image in it. */
+export function linkText(node) {
+  if (node.type === 'text' || node.type === 'inlineCode') return String(node.value ?? '');
+  if (node.type === 'image') return String(node.alt ?? '');
+  return (node.children ?? []).map(linkText).join('');
+}
+
+/** A text that begins as an address: a scheme, `www.`, or a host name (`account.facthory.com`, `account.facthory.com/x`). */
+const ADDRESS_TEXT = /^(?:https?:\/\/|www\.)|^[a-z0-9.-]+\.[a-z]{2,}(?:\/|$)/i;
+
+/**
+ * The problem with what a link says it is, or null. A link has text (a reader decides on it); a link whose text is itself an address or
+ * a host name must lead to that same host and path (`[account.facthory.com](https://account.facthory.com/)` does,
+ * `[account.facthory.com](https://other.example/)` does not: the words would be the lure). The query and the anchor are not compared.
+ * `url` is the destination as the author wrote it; a destination on this site has no host to show, so a text that is an address does not
+ * fit it.
+ */
+export function linkTextProblem(text, url) {
+  const shown = text.trim();
+  if (shown === '') return 'a link has no text (a reader decides on what a link says)';
+  if (!ADDRESS_TEXT.test(shown)) return null;
+  const word = shown.split(/\s+/)[0];
+  if (word !== shown) return `the link text "${shown.slice(0, 60)}" begins as an address and says more; make the text the words or only the address it leads to`;
+  let seen;
+  let target;
+  try {
+    seen = new URL(/^https?:\/\//i.test(word) ? word : `https://${word}`);
+    target = /^https:\/\//.test(url) ? new URL(url) : null;
+  } catch {
+    return `the link text "${shown.slice(0, 60)}" looks like an address and is not one`;
+  }
+  if (target === null) return `the link text "${shown.slice(0, 60)}" is an address, and the link leads to a page of the documentation or of this site: write words`;
+  const path = (u) => u.pathname.replace(/\/+$/, '');
+  if (seen.hostname.toLowerCase() !== target.hostname.toLowerCase() || path(seen) !== path(target)) {
+    return `the link text "${shown.slice(0, 60)}" is an address, and the link leads to ${target.hostname}${target.pathname.slice(0, 40)}: an address as the text must be where it leads`;
+  }
+  return null;
 }
 
 /** An image of Markdown: `images/<folders>/<name>` of the tree, which the build verified. Returns { problem } or { src }. */
@@ -194,6 +234,13 @@ export function remarkClosed(options) {
     const text = (node, what, value) => {
       if (typeof value === 'string' && FORBIDDEN_TEXT.test(value)) report(node, `${what} has a control or bidirectional character (checked after the Markdown is decoded)`);
     };
+    // the destinations of reference-style links, as the author wrote them (the text of `[a][r]` is held to `[r]: url`)
+    const definitions = new Map();
+    const collect = (node) => {
+      if (node.type === 'definition' && typeof node.identifier === 'string' && !definitions.has(node.identifier)) definitions.set(node.identifier, node.url);
+      for (const child of node.children ?? []) collect(child);
+    };
+    collect(tree);
     // `depth` counts the containers a node is inside (quotes, list items, components), as the text prescan does
     const visit = (node, depth) => {
       if (depth > LIMITS.nesting) {
@@ -222,6 +269,11 @@ export function remarkClosed(options) {
       if (node.type === 'heading') {
         const heading = (node.children ?? []).map((child) => child.value ?? '').join('');
         if (endsWithCustomId(heading)) report(node, 'a custom heading id [#…] is not allowed');
+      }
+      if (node.type === 'link' || node.type === 'linkReference') {
+        const written = node.type === 'link' ? node.url : definitions.get(node.identifier);
+        const problem = linkTextProblem(linkText(node), written ?? '');
+        if (problem) report(node, problem);
       }
       if (node.type === 'link' || node.type === 'definition') {
         const found = resolveLink(node.url, options.ctx);
@@ -258,16 +310,27 @@ export function remarkClosed(options) {
   };
 }
 
-/** `slug` function of the headings: lower case words, letters, digits and hyphens, `-1` for a repeat, always with the prefix. */
+/**
+ * `slug` function of the headings: lower case words, letters, digits and hyphens, always with the prefix. A repeat gets `-1`,
+ * `-2`…: the counter goes on until the id is one that was not issued, and every id issued is recorded, so `# a`, `# a`, `# a-1`
+ * give `doc-a`, `doc-a-1`, `doc-a-1-1` and never the same id twice (the second is not taken twice, and a heading that spells `a-1`
+ * itself finds `doc-a-1` taken).
+ */
 export function slugger() {
   const seen = new WeakMap();
   return (root, _heading, text) => {
-    const used = seen.get(root) ?? new Map();
-    seen.set(root, used);
+    const state = seen.get(root) ?? { issued: new Set(), next: new Map() };
+    seen.set(root, state);
     const base = text.toLowerCase().trim().replace(/[^\p{L}\p{N}\s-]/gu, '').replace(/\s+/g, '-').slice(0, 80) || 'section';
-    const count = used.get(base) ?? 0;
-    used.set(base, count + 1);
-    return `${HEADING_PREFIX}${count === 0 ? base : `${base}-${count}`}`;
+    let count = state.next.get(base) ?? 0;
+    let id = count === 0 ? base : `${base}-${count}`;
+    while (state.issued.has(id)) {
+      count += 1;
+      id = `${base}-${count}`;
+    }
+    state.next.set(base, count + 1);
+    state.issued.add(id);
+    return `${HEADING_PREFIX}${id}`;
   };
 }
 
@@ -345,7 +408,7 @@ export async function compileDocsPage(page, ctx) {
     }
   }
   if (problems.length === 0 && captured.tree === null) problems.push(`${page.rel}: the page produced no tree`);
-  if (problems.length === 0) for (const message of treeProblems(captured.tree, { hosts: ctx.hosts })) problems.push(`${page.rel}: ${message}`);
+  if (problems.length === 0) for (const message of treeProblems(captured.tree, { hosts: ctx.hosts, sitePaths: ctx.sitePaths, docsPaths: ctx.pageUrls })) problems.push(`${page.rel}: ${message}`);
   if (problems.length > 0) throw new Error(problems.join('\n'));
   return { tree: captured.tree, toc: captured.data.toc ?? [], structuredData: captured.data.structuredData, shots: options.shots, links: options.links };
 }

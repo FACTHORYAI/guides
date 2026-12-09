@@ -4,7 +4,9 @@
  * that would fail the site's build is red where it is written.
  *
  * Each page is compiled in a worker thread with a time limit (`LIMITS.compileMs`): a page that takes longer is that page's
- * problem, named, and the thread is ended; the next page gets a new one.
+ * problem, named, and the thread is ended. The whole tree has a budget too (`LIMITS.compileTotalMs`, 120 s): `compileTree` stops
+ * at the FIRST page that times out (a tree of pages made to spin would otherwise cost the limit once for each of them) and when
+ * the budget is spent (checked before each page, so it is overrun by at most one page's time), and returns the problems found so far, saying which pages it did not compile.
  */
 import { Worker } from 'node:worker_threads';
 
@@ -18,9 +20,12 @@ export function pageUrls(tree) {
   return urls;
 }
 
+/** A page that took longer than its time (a crash of the thread is an ordinary Error). */
+export class CompileTimeout extends Error {}
+
 /**
- * A compiler that runs each page in a worker thread. `compile(page, ctx)` resolves to the page's result or rejects with an Error
- * naming the page. `close()` ends the thread. One page at a time.
+ * A compiler that runs each page in a worker thread. `compile(page, ctx, { timeoutMs })` resolves to the page's result or rejects
+ * with an Error naming the page. `close()` ends the thread. One page at a time.
  */
 export function pageCompiler({ timeoutMs = LIMITS.compileMs } = {}) {
   let worker = null;
@@ -31,14 +36,14 @@ export function pageCompiler({ timeoutMs = LIMITS.compileMs } = {}) {
     if (old) await old.terminate();
   };
   return {
-    async compile(page, ctx) {
+    async compile(page, ctx, { timeoutMs: limit = timeoutMs } = {}) {
       worker ??= new Worker(new URL('./compile-worker.mjs', import.meta.url), { resourceLimits: { maxOldGenerationSizeMb: 1024, stackSizeMb: 4 } });
       const current = worker;
       const id = (next += 1);
       const clone = { ...ctx, images: new Set(ctx.images.keys?.() ?? ctx.images) };
       try {
         return await new Promise((resolve, reject) => {
-          const timer = setTimeout(() => reject(new Error(`${page.rel}: compiling the page took more than ${timeoutMs / 1000} s and was stopped (a page that makes the Markdown parser or the highlighter spin is refused)`)), timeoutMs);
+          const timer = setTimeout(() => reject(new CompileTimeout(`${page.rel}: compiling the page took more than ${limit / 1000} s and was stopped (a page that makes the Markdown parser or the highlighter spin is refused)`)), limit);
           const done = (fn) => (value) => {
             clearTimeout(timer);
             current.off('message', onMessage);
@@ -69,33 +74,44 @@ export function pageCompiler({ timeoutMs = LIMITS.compileMs } = {}) {
  * `context`: { sitePaths: Set, hosts: string[] }. Returns { compiled: [{ lang, key, slug, url, page, result }], problems, urls }.
  * A page that fails contributes its problems and no entry.
  */
-export async function compileTree(tree, context, { timeoutMs } = {}) {
+export async function compileTree(tree, context, { timeoutMs = LIMITS.compileMs, totalMs = LIMITS.compileTotalMs } = {}) {
   const problems = [];
   const compiled = [];
   const urls = pageUrls(tree);
   const compiler = pageCompiler({ timeoutMs });
+  const started = Date.now();
+  const every = LANGS.flatMap((lang) => [...tree.pages[lang]].sort(([a], [b]) => (a < b ? -1 : 1)).map(([key, page]) => ({ lang, key, page })));
+  let left = every.length;
   try {
-    for (const lang of LANGS) {
-      for (const [key, page] of [...tree.pages[lang]].sort(([a], [b]) => (a < b ? -1 : 1))) {
-        const slug = key === 'index' ? [] : key.split('/');
-        const url = docsUrl(slug, lang);
-        let result;
-        try {
-          result = await compiler.compile(page, { ...context, images: tree.images, pageUrls: urls, lang, pageUrl: url });
-        } catch (error) {
-          problems.push(error.message);
-          continue;
-        }
-        // a figure needs its two files, `images/<area>/<page>/<figure>.<lang>.<light|dark>.webp`
-        const stem = key.split('/').pop();
-        for (const figure of result.shots) {
-          for (const theme of ['light', 'dark']) {
-            const file = `${page.data.area}/${stem}/${figure}.${lang}.${theme}.webp`;
-            if (!tree.images.has(file)) problems.push(`${page.rel}: figure ${figure}: images/${file} is missing`);
-          }
-        }
-        compiled.push({ lang, key, slug, url, page, result });
+    for (const { lang, key, page } of every) {
+      const remaining = totalMs - (Date.now() - started);
+      if (remaining <= 0) {
+        problems.push(`the build stopped compiling at ${page.rel}: it has spent the ${totalMs / 1000} s it gives all the pages together; ${left} page${left === 1 ? ' was' : 's were'} not compiled`);
+        break;
       }
+      left -= 1;
+      const slug = key === 'index' ? [] : key.split('/');
+      const url = docsUrl(slug, lang);
+      let result;
+      try {
+        result = await compiler.compile(page, { ...context, images: tree.images, pageUrls: urls, lang, pageUrl: url }, { timeoutMs });
+      } catch (error) {
+        problems.push(error.message);
+        if (error instanceof CompileTimeout) {
+          problems.push(`the build stopped compiling at ${page.rel}, the first page that took too long; ${left} page${left === 1 ? ' was' : 's were'} not compiled`);
+          break;
+        }
+        continue;
+      }
+      // a figure needs its two files, `images/<area>/<page>/<figure>.<lang>.<light|dark>.webp`
+      const stem = key.split('/').pop();
+      for (const figure of result.shots) {
+        for (const theme of ['light', 'dark']) {
+          const file = `${page.data.area}/${stem}/${figure}.${lang}.${theme}.webp`;
+          if (!tree.images.has(file)) problems.push(`${page.rel}: figure ${figure}: images/${file} is missing`);
+        }
+      }
+      compiled.push({ lang, key, slug, url, page, result });
     }
   } finally {
     await compiler.close();

@@ -136,7 +136,7 @@ export async function readTree(root) {
       if (entry.mode & 0o111) fail(entry.rel, 'is executable; nothing in the tree is');
     }
     // a `.gitattributes` can make the archive GitHub serves differ from the files its commit shows (export-ignore, export-subst)
-    if (entry.rel.split('/').pop() === '.gitattributes') fail(entry.rel, 'is a .gitattributes file; the tree has none, so that the archive is the commit a reviewer reads');
+    if (entry.rel.split('/').pop().toLowerCase() === '.gitattributes') fail(entry.rel, 'is a .gitattributes file; the tree has none, so that the archive is the commit a reviewer reads');
     if (entry.rel.length > LIMITS.pathLength || FORBIDDEN_NAME.test(entry.rel) || entry.rel.includes('\\')) fail(entry.rel.slice(0, 60), 'has a name that is too long or has a character that names may not');
   }
   if (count > LIMITS.files) fail('', `has ${count} files, over ${LIMITS.files}`);
@@ -165,7 +165,12 @@ export async function readTree(root) {
       return null;
     }
     if (FORBIDDEN_TEXT.test(text)) {
-      fail(rel, 'has a control character or a bidirectional control, which a page may not');
+      fail(rel, 'has a control character, a bidirectional control or a character a reader cannot see, which a page may not');
+      return null;
+    }
+    // what `git archive` replaces when a .gitattributes says export-subst: a page that holds it may not be the commit a reviewer reads
+    if (text.includes('$Format:')) {
+      fail(rel, 'contains $Format:, which `git archive` replaces with commit data (export-subst); the file is not the committed text');
       return null;
     }
     return text;
