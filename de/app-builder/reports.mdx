@@ -1,0 +1,41 @@
+---
+title: "Berichte"
+description: "Ein Bericht ist eine Karte mit Tabelle oder Diagramm, die der Agent im Chat zeichnet und die Sie speichern, teilen und exportieren können."
+area: app-builder
+order: 80
+updated: 2026-12-09
+---
+
+Ein Bericht ist eine Karte, die der Agent in einer Antwort zeichnet: eine Tabelle, ein Diagramm oder ein Dashboard, gemacht aus Seiten und Daten, die Sie lesen dürfen. Anders als eine App hat er keinen eigenen Code. Sie können ihn als eigene Seite speichern, teilen und exportieren.
+
+## Einen Bericht anfordern
+
+Fordern Sie ihn mit Ihren eigenen Worten an, etwa „Erstellen Sie einen Bericht zu den Stillständen des letzten Monats, mit Diagramm“ (eines der Beispiele unter [Der Modus Erstellen](/de/documentation/app-builder/create-mode/)). Der Agent antwortet mit der Karte im Chat.
+
+## Einen Bericht speichern
+
+1. Öffnen Sie unter der Karte das Exportmenü, das Download-Symbol.
+1. Wählen Sie **Als Artefakt speichern**. Ein Hinweis bestätigt „In den Artefakten des Arbeitsbereichs gespeichert.“
+1. Der Bericht erscheint nun in der Liste der Apps mit der Art **Bericht**; öffnen Sie ihn von dort.
+
+<Shot figure="menu" alt="Die Seite eines gespeicherten Berichts: die Überschrift Turbine status, eine Tabelle mit zwei Zeilen und unten rechts das Exportmenü mit HTML und Karten-JSON" />
+
+Im Menü steht noch „Artefakt“: Gemeint ist der Bericht als Eintrag der Liste der Apps.
+
+## Die Seite des Berichts
+
+Die Seite zeigt den Bericht in voller Breite, mit **Teilen**, **Link kopieren** und **Löschen** in der Leiste. Ein gespeicherter Bericht hat kein Gespräch, daher senden seine Schaltflächen nichts und sagen das auch. Sein Exportmenü bietet **HTML** und **Karten-JSON**, und jeder Export steht im Audit-Protokoll, bevor die Datei entsteht.
+
+<Shot figure="page" alt="Ein gespeicherter Bericht auf seiner Seite: die Überschrift Turbine status, eine Tabelle mit den Spalten Turbine und Status und eine Schaltfläche Refresh" />
+
+<Shot figure="tab" alt="Die Liste der Apps auf dem Reiter Berichte, mit einem gespeicherten Bericht" />
+
+## Berichte und die Daten dahinter
+
+Ein Bericht enthält eine Momentaufnahme der Daten, die der Agent beim Erstellen benutzt hat, keine Live-Verbindung. Wer ihn öffnet, bekommt diese Daten nur, wenn er jede Seite und jeden Datensatz lesen darf, aus denen der Bericht entstand; das wird bei jedem Öffnen geprüft. Alle anderen sehen nur den Aufbau des Berichts, mit neutralen Platzhaltern und der Zeile „Zurückgehalten: Sie dürfen nicht alle Quellen lesen. Sie sehen nur den Aufbau; wer jede Seite lesen darf, aus der sie entstand, sieht den Inhalt.“ Der Titel wird mit den Daten zurückgehalten.
+
+Ein Inhaber Ihrer Organisation kann erlauben, Berichte als Momentaufnahme auch mit Personen zu teilen, die nicht alle ihre Quellen lesen dürfen: siehe [Eine App teilen](/de/documentation/app-builder/share-an-app/).
+
+## Wie es weitergeht
+
+[Lösungs-Apps](/de/documentation/app-builder/solution-apps/).
