@@ -1,0 +1,59 @@
+---
+title: "Load a table into the data catalog"
+description: "Bring CSV or Parquet exports into a table, by hand or on a schedule."
+area: data
+order: 30
+updated: 2026-12-30
+flag: lake
+status: preview
+related: [data/data-catalog, data/who-may-read-a-table]
+---
+
+You have an export from another system and want people and the agent to work with it. This page shows how it becomes a table in the [data catalog](/documentation/data/data-catalog/), and how to load it again.
+
+This needs **Data catalog** in the sidebar, which is being released step by step.
+
+## Before you start
+
+- **Format:** CSV, Parquet, or the folder of a Delta table. Save an Excel file as CSV first.
+- **Rights:** owners and admins make catalogs. In a catalog or schema, those who may change it make schemas and tables. Guests cannot.
+- **Names:** lower-case letters, digits and underscores, starting with a letter.
+
+## Make the table
+
+1. Open **Data catalog**. If there is no catalog yet, press **New catalog**, name it and press **Make catalog**.
+2. Open the catalog, enter a name under **New schema** and press **Make schema**. A schema groups tables, for example by site or by system.
+3. Open the schema. Under **New table**, enter a name, choose what **The exports are**, and press **Make table**.
+
+The table's **Loads** tab opens. It is still empty.
+
+## Load the data
+
+1. Under **Inbox**, press **Add files…** or drop the files there. For a Delta table use **Add folder…**.
+2. Press **Load now**.
+3. Follow the load under **Runs**. When it says **Done**, the **Overview** shows the columns and the first rows.
+
+<Shot figure="loads" alt="The Loads tab of the table kunden: the button Load now, the inbox with one file and the buttons Add files and Clear inbox, and the schedule with interval, starting time and time zone" />
+
+Several files in the inbox become one table, so they need the same columns.
+
+A load **replaces** what is in the table. It does not add to it. Until a load has finished, everyone keeps seeing the old data, and a failed load changes nothing.
+
+## Load again on a schedule
+
+If a new export arrives regularly, set an interval from every hour to every week under **Schedule**, with a starting time and a time zone, and press **Save schedule**. Saving starts the first load. **Pause** stops it for a while; **Remove schedule** ends it.
+
+The schedule loads what is in the inbox. Put the new export there first, under the same file name; it then replaces the old one.
+
+## Limits
+
+- A single file can hold up to about 1 GB. Split a larger export.
+- Each load uses compute. The cost stands with the run.
+
+## If it does not work
+
+- *"A value does not fit the table's columns."* A file has other columns than the rest, or text where a number belongs. Correct the export, add it again and load.
+- *"This file is larger than …"* Split the export into smaller files.
+- *"The organization's compute allowance is used up."* An owner or admin sees the state under [Usage](/documentation/admin/usage/).
+- *A scheduled load is waiting.* After a failure Facthory waits before it tries again. **Load now** starts at once.
+- *You find no **New catalog**.* Only owners and admins have it.

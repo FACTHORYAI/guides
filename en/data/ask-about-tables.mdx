@@ -1,0 +1,47 @@
+---
+title: "Ask questions about a table"
+description: "Attach a spreadsheet or CSV file to a page and let the agent calculate with it, draw a chart and keep it on the page."
+area: data
+order: 10
+updated: 2026-12-30
+related: [agent/attachments, data/data-catalog, office/office-files]
+---
+
+The agent can calculate with a table on a page. You ask in plain words, it works out the query, and you get figures from the table instead of an estimate.
+
+You need a seat that includes analytics (Pro or Scale, see [pricing](/pricing/)).
+
+## Ask a question
+
+1. Put the table on a page: attach a CSV, Excel or Parquet file, or use a database you made on the page.
+2. Open the agent beside the page (Ctrl J, ⌘ J on a Mac).
+3. Ask, for example: "Which region had the highest revenue in 2026?"
+
+The agent looks at the columns first and then calculates. Unfold the steps above the answer to see the query it ran.
+
+## Draw a chart
+
+Ask for one: "Draw the revenue per month and pin it to this page." The chart appears in the chat. Before the agent puts it on the page, it asks in a card, and you press **Approve**.
+
+<Shot figure="chart" alt="A page with the attached file sales.csv and, below it, a bar chart of the monthly revenue that the agent pinned, with a line naming the file and the date" />
+
+A pinned chart is a picture. It does not change when the file changes; ask for a new one then.
+
+## Name a figure once
+
+If your team means something particular by "revenue", say so once: "Define revenue as the sum of net_amount, without credit notes." After you approve it, everyone who can read the page gets the same calculation when they ask for revenue. This works for files. A database on a page has no such definitions.
+
+## Limits
+
+- One answer holds up to 5,000 rows. For more, ask for totals.
+- A database on a page is read up to 2,000 rows.
+- The file has to be attached to a page. A spreadsheet in a project's **Files** is read as text only.
+- Every calculation uses compute, like any other answer.
+
+For large tables, or tables that arrive again every day, use the [data catalog](/documentation/data/data-catalog/).
+
+## If it does not work
+
+- *The agent says it cannot calculate with tables.* Your seat does not include analytics. Ask an admin for another seat.
+- *A column is read wrongly.* Put the column names in the first row, and only one table on each sheet.
+- *The total is not what you expected.* Ask which rows were counted, and look at the query.

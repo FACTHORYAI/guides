@@ -1,0 +1,44 @@
+---
+title: "Tabellen im Datenkatalog finden und nutzen"
+description: "Sehen Sie die Tabellen Ihrer Organisation an einem Ort und stellen Sie dem Agenten Fragen dazu."
+area: data
+order: 20
+updated: 2026-12-30
+flag: lake
+status: preview
+related: [data/load-a-table, data/who-may-read-a-table, data/ask-about-tables]
+---
+
+Der **Datenkatalog** enthält die großen Tabellen Ihrer Organisation: Exporte aus dem ERP-System, einer Maschinendatenbank oder einem Shop. Sie werden einmal oder nach Zeitplan geladen, und jeder, der eine Tabelle lesen darf, kann Fragen dazu stellen.
+
+Das wird schrittweise freigegeben: Bis Ihre Organisation es hat, erscheint **Datenkatalog** nicht in der Seitenleiste. In der Vorschau trägt der Eintrag ein **Vorschau**-Zeichen. Unter [Vorschau-Funktionen](/de/documentation/admin/previews/) sieht ein Inhaber oder Admin, ob er sich für Ihre Organisation einschalten lässt.
+
+## Eine Tabelle finden
+
+Öffnen Sie **Datenkatalog** in der Seitenleiste. Tabellen sind in drei Ebenen geordnet: Ein **Katalog** enthält **Schemas**, ein Schema enthält **Tabellen** und **Sichten**. Eine Sicht zeigt eine Auswahl aus anderen Tabellen. Die Lupe findet eine Tabelle über ihren Namen.
+
+<Shot figure="table" alt="Der Datenkatalog: links der Katalog wartung mit seinem Schema husum und drei Einträgen, rechts die Tabelle einsaetze mit den Reitern Übersicht, Ladevorgänge und Läufe, ihren Details und ihren Spalten" />
+
+Die Seite einer Tabelle zeigt:
+
+- **Übersicht**: wann die Daten zuletzt geladen wurden und wie viele Zeilen es sind, die Spalten, die ersten 20 Zeilen und woher die Daten stammen.
+- **Ladevorgänge**: wie die Tabelle gefüllt wird. Siehe [Eine Tabelle laden](/de/documentation/data/load-a-table/).
+- **Läufe**: jeder Ladevorgang und jede gespeicherte Frage, mit Zeilen, Kosten und wer sie gestartet hat.
+
+Sie sehen nur Tabellen, die Sie lesen dürfen. Für die ersten Zeilen und für Fragen brauchen Sie außerdem einen Platz mit Analysen (Pro oder Scale).
+
+## Den Agenten fragen
+
+Fragen Sie in normalen Worten: „Welche Tabellen gibt es im Datenkatalog?“ oder „Wie viele Stunden hat jedes Team im Mai gearbeitet?“ Der Agent findet die Tabelle, sieht sich die Spalten an und rechnet. Die ausgeführte Abfrage steht bei der Antwort. Eine Antwort umfasst bis zu 5.000 Zeilen.
+
+Die erste Frage zu einer großen Tabelle kann ein paar Minuten dauern, weil der Rechner dafür erst startet, wenn jemand fragt. Der Agent sagt das. Das Warten kostet Sie nichts.
+
+## Eine Antwort als Tabelle behalten
+
+Eine lange Rechnung oder ein Ergebnis, das Sie wieder brauchen, kann eine eigene Tabelle werden: „Speichern Sie das als Tabelle wartung.berichte.stunden_je_team.“ Der Agent bittet zuerst um Ihre Freigabe und nennt das Schema. Sie brauchen das Recht, dieses Schema zu ändern. Die Tabelle gehört Ihnen, und ihre Seite sagt, woraus sie entstanden ist. Sie enthält die Zahlen dieses Tages und folgt späteren Ladevorgängen nicht; unter **Läufe** können Sie **Erneut ausführen** wählen.
+
+## Wenn es nicht funktioniert
+
+- *Hier gibt es noch keine Tabellen.* Es ist nichts geladen, oder nichts ist mit Ihnen geteilt.
+- *„Ihr Platz enthält keine Analysen, deshalb lassen sich keine Zeilen zeigen.“* Sie sehen, welche Tabellen es gibt, können aber nicht damit rechnen. Bitten Sie einen Admin um einen anderen Platz.
+- *Die Tabelle oder Sicht steht Ihnen nicht zur Verfügung.* Bitten Sie den Inhaber, sie zu teilen. Er entscheidet, [wer sie lesen darf](/de/documentation/data/who-may-read-a-table/).

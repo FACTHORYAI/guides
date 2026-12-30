@@ -1,0 +1,49 @@
+---
+title: "Festlegen, wer eine Tabelle lesen darf"
+description: "Teilen Sie eine Tabelle, ein Schema oder einen ganzen Katalog, schließen Sie jemanden aus und legen Sie fest, wie vertraulich sie ist."
+area: data
+order: 40
+updated: 2026-12-30
+flag: lake
+status: preview
+related: [data/data-catalog, admin/data-classification, admin/members-and-groups]
+---
+
+Der Inhaber einer Tabelle entscheidet, wer sie lesen darf. Wer eine Tabelle nicht lesen darf, sieht sie im [Datenkatalog](/de/documentation/data/data-catalog/) nicht, und der Agent nutzt sie für diese Person nicht.
+
+## Teilen
+
+1. Öffnen Sie die Tabelle, das Schema oder den Katalog und drücken Sie **Teilen …**.
+2. Wählen Sie unter **Teilen mit** eine Person, eine Gruppe oder alle in Ihrer Organisation.
+3. Wählen Sie unter **Zugriff**, was erlaubt ist, und drücken Sie **Anwenden**.
+
+<Shot figure="share" alt="Der Dialog zum Teilen der Sicht einsaetze_offen: die Felder Teilen mit und Zugriff und unter Wer Zugriff hat die Inhaberin und die ganze Organisation, deren Recht vom Katalog kommt" />
+
+| Zugriff | Bedeutung |
+|---|---|
+| **Darf lesen** | Die Tabelle sehen und Fragen dazu stellen |
+| **Darf ändern** | Außerdem Daten laden und den Zeitplan festlegen |
+| **Darf nicht lesen** | Liest sie nie, was auch immer sonst zugeteilt ist |
+| **Eintrag entfernen** | Nimmt diesen Eintrag weg. Ein Recht vom Schema oder Katalog darüber bleibt |
+
+Was Sie für ein Schema oder einen Katalog festlegen, gilt für alles darin, jetzt und später. Unter **Wer Zugriff hat** sehen Sie jeden Eintrag und woher er kommt, etwa „von Katalog wartung“.
+
+Mit **Darf nicht lesen** machen Sie eine einzelne Ausnahme: Teilen Sie ein Schema mit der ganzen Organisation und setzen Sie die eine Tabelle mit Gehältern für eine Gruppe auf **Darf nicht lesen**.
+
+Inhaber und Admins Ihrer Organisation behalten ihre Rechte durch ihre Rolle.
+
+## Eine Stufe festlegen
+
+**Stufe festlegen …** gibt einer Tabelle, einem Schema oder einem Katalog eine [Einstufung](/de/documentation/admin/data-classification/). Wer für diese Stufe keine Freigabe hat, sieht sie nicht mehr, auch wenn sie mit ihm geteilt ist. Die höchste Stufe zählt: Eine Tabelle in einem vertraulichen Schema ist vertraulich.
+
+Nicht jeder, der eine Stufe anheben darf, darf sie auch wieder senken.
+
+## Sichten
+
+Eine Sicht zeigt eine Auswahl aus anderen Tabellen, zum Beispiel ohne die Spalte mit den Gehältern. Sie können eine Sicht mit Personen teilen, die die Tabellen dahinter nicht lesen dürfen, wenn Sie selbst alle diese Tabellen lesen dürfen.
+
+## Wenn es nicht funktioniert
+
+- *Sie dürfen nicht teilen.* Nur Inhaber entscheiden, mit wem geteilt wird, und nie über ihren eigenen Zugriff hinaus. Bitten Sie den Inhaber der Tabelle oder einen Inhaber oder Admin Ihrer Organisation.
+- *Jemand sieht die Tabelle trotzdem nicht.* Suchen Sie nach einem **Darf nicht lesen** bei einer Gruppe, zu der die Person gehört, und vergleichen Sie die Stufe der Tabelle mit ihrer Freigabe.
+- *Eine Sicht lässt sich gerade nicht lesen.* Eine Tabelle dahinter wurde gelöscht oder hat jetzt eine höhere Stufe. Der Inhaber der Sicht muss ihre Stufe neu festlegen.

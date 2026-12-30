@@ -1,0 +1,47 @@
+---
+title: "Fragen zu einer Tabelle stellen"
+description: "Hängen Sie eine Excel- oder CSV-Datei an eine Seite und lassen Sie den Agenten damit rechnen, ein Diagramm zeichnen und es auf der Seite ablegen."
+area: data
+order: 10
+updated: 2026-12-30
+related: [agent/attachments, data/data-catalog, office/office-files]
+---
+
+Der Agent kann mit einer Tabelle auf einer Seite rechnen. Sie fragen in normalen Worten, er formuliert die Abfrage, und Sie bekommen Zahlen aus der Tabelle statt einer Schätzung.
+
+Sie brauchen einen Platz mit Analysen (Pro oder Scale, siehe [Preise](/de/pricing/)).
+
+## Eine Frage stellen
+
+1. Bringen Sie die Tabelle auf eine Seite: Hängen Sie eine CSV-, Excel- oder Parquet-Datei an, oder nutzen Sie eine Datenbank, die Sie auf der Seite angelegt haben.
+2. Öffnen Sie den Agenten neben der Seite (Strg J, ⌘ J auf dem Mac).
+3. Fragen Sie zum Beispiel: „Welche Region hatte 2026 den höchsten Umsatz?“
+
+Der Agent sieht sich zuerst die Spalten an und rechnet dann. Klappen Sie die Schritte über der Antwort auf, um die Abfrage zu sehen.
+
+## Ein Diagramm zeichnen
+
+Bitten Sie darum: „Zeichnen Sie den Umsatz pro Monat und heften Sie das Diagramm an diese Seite.“ Das Diagramm erscheint im Chat. Bevor der Agent es auf die Seite legt, fragt er in einer Karte, und Sie drücken **Freigeben**.
+
+<Shot figure="chart" alt="Eine Seite mit der angehängten Datei sales.csv und darunter ein Balkendiagramm des monatlichen Umsatzes, das der Agent angeheftet hat, mit einer Zeile, die Datei und Datum nennt" />
+
+Ein angeheftetes Diagramm ist ein Bild. Es ändert sich nicht, wenn sich die Datei ändert; bitten Sie dann um ein neues.
+
+## Eine Kennzahl einmal festlegen
+
+Wenn Ihr Team unter „Umsatz“ etwas Bestimmtes versteht, sagen Sie es einmal: „Legen Sie die Kennzahl Umsatz als Summe von Nettobetrag fest, ohne Gutschriften.“ Nach Ihrer Freigabe bekommt jeder, der die Seite lesen darf, dieselbe Rechnung, wenn er nach dem Umsatz fragt. Das geht bei Dateien. Eine Datenbank auf einer Seite hat solche Festlegungen nicht.
+
+## Grenzen
+
+- Eine Antwort umfasst bis zu 5.000 Zeilen. Fragen Sie bei mehr nach Summen.
+- Eine Datenbank auf einer Seite wird bis zu 2.000 Zeilen gelesen.
+- Die Datei muss an einer Seite hängen. Eine Tabelle in den **Dateien** eines Projekts wird nur als Text gelesen.
+- Jede Rechnung verbraucht Rechenleistung wie jede andere Antwort.
+
+Für große Tabellen oder solche, die jeden Tag neu kommen, gibt es den [Datenkatalog](/de/documentation/data/data-catalog/).
+
+## Wenn es nicht funktioniert
+
+- *Der Agent sagt, er könne nicht mit Tabellen rechnen.* Ihr Platz enthält keine Analysen. Bitten Sie einen Admin um einen anderen Platz.
+- *Eine Spalte wird falsch gelesen.* Schreiben Sie die Spaltennamen in die erste Zeile und nur eine Tabelle auf jedes Blatt.
+- *Die Summe ist nicht die erwartete.* Fragen Sie, welche Zeilen gezählt wurden, und sehen Sie sich die Abfrage an.
