@@ -1,58 +1,67 @@
 ---
 title: "Lösungs-Apps"
-description: "Eine Lösung ist eine fertige, geprüfte Analyse von Facthory, die Sie mit ihren Beispieldaten ausführen und als Seite lesen können."
+description: "Öffnen Sie eine Analyse, die Facthory gebaut und geprüft hat, testen Sie sie mit Beispieldaten und führen Sie sie mit Ihren Tabellen aus."
 area: app-builder
 order: 90
-updated: 2026-12-09
+updated: 2026-12-30
+flag: apps
+status: preview
+related: [data/load-a-table, app-builder/publish-an-app]
 ---
 
-Eine Lösung ist eine Analyse, die Facthory gebaut und geprüft hat und die mit dem Produkt geliefert wird. Der Agent erfindet sie nicht: Er kann nur die eigenen, geprüften Abfragen der Lösung ausführen. Heute können Sie eine mit ihren Beispieldaten ausprobieren, ohne Ihre eigenen Daten zu berühren.
+Eine Lösung ist eine fertige Analyse für ein Fachgebiet. Sie beantwortet eine Frage, zum Beispiel: „Welche Patienten erfüllen meine Einschlusskriterien, und welche Notiz belegt es?“ Sie öffnet sich als Seite in Ihrem Arbeitsbereich, mit Kriterien, die Sie ändern können, Diagrammen, Tabellen und den Belegen zu jedem Ergebnis.
 
-## Was Sie brauchen
+Der Agent denkt sich die Analyse nicht aus. Er öffnet die Lösung, und die Lösung führt ihre eigenen geprüften Abfragen aus.
 
-- Ihre Organisation hat das **Paket** der Lösung. Ohne es wird die Lösung gar nicht angeboten.
-- Der Datenkatalog ist für Ihre Organisation eingeschaltet.
-- Ihr Platz erlaubt das Bearbeiten, und Sie dürfen im Arbeitsbereich des Chats ein Projekt anlegen. Gäste können keine Lösung ausführen.
+Die Lösungen stehen im Bereich [Apps](/de/documentation/app-builder/publish-an-app/) im Reiter **Lösungen**. Der Bereich ist in der Vorschau: Bis Ihre Organisation ihn hat, heißt der Eintrag in der Seitenleiste **Artefakte** und hat keine Reiter.
 
-## Eine Lösung mit Beispieldaten ausführen
+## Eine Lösung bekommen
 
-<Steps>
-<Step>
+Der Reiter zeigt zuerst die Lösungen, die Ihre Organisation hat. Hat sie keine, zeigt er, welche es gibt, mit dem Vermerk **Noch nicht verfügbar**.
 
-Fragen Sie in einem Chat den Agenten, was die Lösung für Sie tun kann, zum Beispiel „Was kann die Patientenkohorten-Engine für mich tun?“.
+<Shot figure="ask" alt="Der Reiter Lösungen einer Organisation ohne Lösungen: die Gruppe Gesundheitswesen mit der Schaltfläche Testzugang anfragen und zwei Lösungen, jeweils mit ihrer Frage und dem Vermerk Noch nicht verfügbar" />
 
-</Step>
-<Step>
+Drücken Sie **Testzugang anfragen**, wo der Reiter es anbietet. Facthory erhält Ihren Namen, Ihre E-Mail-Adresse, Ihre Organisation und die Anfrage, und die Antwort erscheint in Ihren Benachrichtigungen. Gibt es keine Schaltfläche, fragen Sie Ihre Ansprechperson bei Facthory.
 
-Der Agent bietet an, sie mit Beispieldaten auszuführen, und zeigt eine Karte, „Freigabe erforderlich“. Lesen Sie sie: Sie sagt, dass das Ausführen ein Projekt für Sie, Ergebnistabellen und eine Seite anlegt und dass keine Ihrer eigenen Daten gelesen werden. Vor Ihrer Freigabe entsteht nichts.
+Außerdem brauchen Sie einen Platz mit Analysen. In der Testphase haben ihn für Lösungen alle. Gäste können keine Lösung öffnen.
 
-<Shot figure="approval" alt="Die Karte Freigabe erforderlich: Patientenkohorten-Engine mit den Beispieldaten ausführen, wobei ein Projekt, Ergebnistabellen und eine Seite entstehen und keine eigenen Daten gelesen werden, mit den Schaltflächen Ablehnen, Erlauben und Alle in diesem Chat erlauben" />
+## Mit Beispieldaten öffnen
 
-</Step>
-<Step>
+Jede Lösung bringt erfundene Beispieldaten mit. So testen Sie sie, ohne Ihre eigenen Daten zu berühren.
 
-Wählen Sie **Erlauben**. Sind die Beispieldaten noch nicht bereit, entsteht nichts: Fragen Sie etwas später noch einmal.
+1. Öffnen Sie **Apps → Lösungen** und drücken Sie **Den Agenten bitten, sie zu öffnen**. Ein Chat öffnet sich, die Bitte steht schon darin.
+2. Senden Sie sie. Eine Karte, **Freigabe erforderlich**, sagt, was entsteht: eine Seite in diesem Arbeitsbereich und Ergebnistabellen, die nur Sie lesen können. Ihre eigenen Daten werden nicht gelesen.
+3. Drücken Sie **Erlauben**. Der Agent legt die Seite an und verlinkt sie.
+4. Öffnen Sie die Seite und warten Sie den ersten Durchlauf ab. Die Leiste oben zeigt, wie weit er ist.
 
-</Step>
-<Step>
+<Shot figure="ready" alt="Der Reiter Lösungen mit zwei Lösungen für das Gesundheitswesen, jeweils mit Version, Beschreibung, dem Vermerk Für die Forschung und der Schaltfläche Den Agenten bitten, sie zu öffnen" />
 
-Der Agent antwortet mit der Seite, die er geschrieben hat. Sie liegt im neuen Projekt und enthält den Text der Lösung, eine Zeile, die sagt, wessen Ergebnis es ist (die Lösung, ihre Version und ihr Commit sowie das Datum, an dem sie mit Beispieldaten lief), Diagramme aus den gespeicherten Zeilen und eine Tabelle der ersten Zeilen, jeweils mit dem Namen der gespeicherten Tabelle und ihrem Stand. Berührt eine Lösung Gesundheitsdaten, steht dort auch „Zu Forschungs- und Analysezwecken, nicht für klinische Entscheidungen.“
+Sind die Beispieldaten noch nicht bereit, entsteht nichts. Bitten Sie eine Minute später noch einmal darum.
 
-<Shot figure="page" alt="Die Seite, die die Lösung geschrieben hat: die Zeile mit Lösung, Version und Datum des Laufs mit Beispieldaten, die Überschrift Erfasste Medikamentenexpositionen, eine kleine Tabelle, ein Balkendiagramm und der Name der gespeicherten Tabelle" />
+## Die Seite lesen
 
-</Step>
-</Steps>
+- Die Leiste oben nennt die Lösung und ihre Version, sagt **Beispieldaten** oder **Ihre Daten** und wann sie zuletzt lief.
+- Unter **Kriterien** steht, was Sie ändern können. Geben Sie neue Werte ein und drücken Sie **Mit diesen Kriterien ausführen**.
+- Darunter stehen die Ergebnisse. Drücken Sie in einer Tabelle mit Patienten oder Paaren auf eine Zeile, um die Texte dahinter zu sehen, mit markierten Stellen.
 
-## Wo die Ergebnisse liegen
+Eine Lösung zu Gesundheitsdaten sagt: „Zu Forschungs- und Analysezwecken, nicht für klinische Entscheidungen.“ Prüfen Sie die Belege, bevor Sie sich auf ein Ergebnis stützen.
 
-Die Ergebnistabellen liegen im Datenkatalog unter **results**, jeweils mit einer Kennung im Namen, und sind nur für Sie lesbar, bis Sie sie teilen. Die eigenen Beispieltabellen der Lösung liegen in einem Katalog namens **samples**, und der Datenkatalog kennzeichnet ihn und seine Tabellen mit **Beispieldaten**. Die Tabellen Ihrer Ergebnisse tragen diese Kennzeichnung nicht.
+Die Seite ist eine gewöhnliche Seite: Sie können sie teilen, eigenen Text ergänzen und sie kommentieren. Wer die Ergebnistabellen nicht lesen darf, sieht in ihren Diagrammen keine Daten.
 
-<Shot figure="catalog" alt="Der Datenkatalog: der Katalog results mit seinen gespeicherten Tabellen und der Katalog samples mit seinen Tabellen, jeweils mit der Kennzeichnung Beispieldaten" />
+## Mit eigenen Tabellen ausführen
 
-## Lösungen in der Liste der Apps
+Ihre Tabellen müssen dafür schon im [Datenkatalog](/de/documentation/data/load-a-table/) sein.
 
-Der Reiter **Lösungen** der [Liste der Apps](/de/documentation/app-builder/publish-an-app/) ist für Lösungen vorgesehen. Vorerst zeigt er „Noch keine Lösungen.“: Die Seite, die eine Lösung schreibt, ist eine gewöhnliche Seite ihres Projekts, die Sie wie jede Seite teilen können.
+1. Drücken Sie in der Leiste **Daten**.
+2. Das Fenster sagt zu jeder Eingabe, welche Spalten sie braucht. Wählen Sie die Tabelle, die sie hat.
+3. Wenn das Fenster danach fragt, geben Sie an, welche Ihrer Spalten welche ist.
+4. Drücken Sie **Speichern** und dann **Jetzt erneut ausführen**.
 
-## Wie es weitergeht
+Eine Eingabe, die Sie auf den Beispieldaten lassen, wird aus dem Beispiel gelesen. **Beispieldaten verwenden** führt zurück.
 
-Zurück zum [Überblick](/de/documentation/app-builder/overview/).
+## Wenn es nicht funktioniert
+
+- *Es gibt keinen Reiter* Lösungen. Ihre Organisation hat den Bereich Apps noch nicht.
+- *„Zum Öffnen nötig: ein Platz Pro oder Scale.“* Bitten Sie einen Inhaber oder Admin um einen Platz mit Analysen.
+- *Eine Ihrer Tabellen wird nicht angeboten.* Sie dürfen sie nicht lesen, oder ihre Spalten passen nicht. Das Fenster sagt, welche Spalte fehlt oder die falsche Art hat.
+- *„Eine neue Version ist verfügbar.“* Drücken Sie **Update prüfen**, um zu sehen, was sich ändert. Teile der Seite, die Sie bearbeitet haben, bleiben.
