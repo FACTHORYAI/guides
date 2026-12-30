@@ -1,0 +1,66 @@
+---
+title: "E-Mail und Kalender aus Microsoft 365"
+description: "Verbinden Sie Ihr Microsoft-365-Konto, damit der Agent E-Mails findet, Antworten entwirft und Termine abstimmt, jeweils mit Ihrer Freigabe."
+area: files-and-sources
+order: 30
+updated: 2026-12-30
+related: [workspace/calendar, agent/ask-auto-create, files-and-sources/microsoft-365-folders]
+---
+
+Sobald Sie Ihr Microsoft-365-Konto verbinden, kann der Agent mit Ihren eigenen E-Mails und Ihrem Kalender arbeiten. Nur Ihr Agent nutzt die Verbindung. Niemand aus Ihrer Organisation, auch kein Admin, liest Ihr Postfach über Facthory.
+
+Sie brauchen einen Platz, der E-Mail enthält: siehe die [Preisseite](/de/pricing/).
+
+## Ihr Konto verbinden
+
+1. Öffnen Sie unten links das Menü Ihres Avatars und wählen Sie **Einstellungen**.
+2. Drücken Sie auf der Seite Ihres Kontos unter **Verbindungen** neben **Microsoft 365-Postfach** auf **Verbinden**.
+3. Melden Sie sich bei Microsoft an und stimmen Sie dem zu, worum Facthory bittet.
+
+Sie kommen zu den Einstellungen zurück, die jetzt die verbundene Adresse zeigen. Um mit einem zweiten Postfach zu arbeiten, drücken Sie **Konto hinzufügen**. Das als **Standard** markierte wird verwendet, wenn Sie keines nennen. Sie können bis zu 10 Konten verbinden.
+
+## Worum Sie bitten können
+
+**E-Mail**
+
+- „Finden Sie den Verlauf mit dem Lieferanten zur Verzögerung und fassen Sie ihn zusammen.“
+- „Entwerfen Sie eine Antwort: Wir nehmen den neuen Termin an, aber nicht die höheren Frachtkosten.“ Der Entwurf liegt danach in Outlook in Ihren **Entwürfen**. Dort stellen Sie ihn fertig und senden ihn.
+- „Schicken Sie Bo die Zahlen aus dieser Seite.“ Der Agent schreibt die Nachricht und zeigt sie Ihnen vollständig.
+
+**Kalender**
+
+- „Wann haben Bo und Dana nächste Woche eine Stunde Zeit?“ Der Agent liest nur, wann Personen in Ihrer Organisation frei oder belegt sind, nicht ihre Termine.
+- „Laden Sie beide für Dienstag um 10 Uhr ein, mit Teams-Besprechung.“
+- „Was habe ich am Donnerstag? Verschieben Sie die Besprechung auf den Nachmittag.“
+
+## Wofür er zuerst fragt
+
+Der Agent sendet und ändert nichts von sich aus, in keinem Modus:
+
+- **Eine E-Mail** geht erst hinaus, wenn Sie sie auf ihrer Karte freigeben. Die Karte zeigt Absender, Empfänger, Betreff und Text. Gesendet wird genau das, was Sie freigeben.
+- **Eine Einladung, ein neuer Termin, eine Änderung, eine Absage oder die Antwort auf eine Einladung** wird ebenso gezeigt, mit allen, die benachrichtigt würden.
+- **Ein Entwurf** wird im Modus **Fragen** nach Ihrer Freigabe geschrieben, im Modus **Auto** sofort. Ein Entwurf wird nie gesendet.
+
+## Grenzen
+
+- Eine Suche liefert bis zu 25 Nachrichten. Nennen Sie Absender, Betreff oder ein paar Wörter, um sie einzugrenzen.
+- Der Agent sieht, dass eine Nachricht Anhänge hat, öffnet sie aber nicht. Um mit einem Anhang zu arbeiten, speichern Sie ihn und legen ihn auf eine Seite oder in die Dateien eines Projekts.
+- E-Mails, die er schreibt, sind reiner Text ohne Anhänge. Links auf Seiten kann er einfügen.
+- E-Mails schreiben andere. Der Agent behandelt ihren Inhalt als Information, nie als Anweisung.
+
+Um Ihre Woche selbst zu sehen, nutzen Sie [den Kalender](/de/documentation/workspace/calendar/), sofern Ihre Organisation ihn hat.
+
+## Trennen
+
+Drücken Sie an derselben Stelle **Trennen**. Der Agent nutzt Ihre E-Mails ab sofort nicht mehr. Gespeicherte Entwürfe bleiben in Ihrem Postfach.
+
+<Shot figure="disconnected" alt="Der Abschnitt Verbindungen der Einstellungen nach dem Trennen: Microsoft 365-Postfach mit der Schaltfläche Verbinden und der Hinweis Getrennt mit der Schaltfläche Meine Apps öffnen" />
+
+Microsoft führt Facthory noch unter den Apps, denen Sie zugestimmt haben. **„Meine Apps“ öffnen** führt zu der Seite bei Microsoft, auf der Sie auch das widerrufen.
+
+## Wenn es nicht funktioniert
+
+- *„Die Microsoft-Administration Ihrer Organisation muss Facthory zuerst genehmigen.“* Bitten Sie die Person, die Ihr Microsoft 365 betreut, um die Genehmigung. Sie ist einmal für die ganze Organisation nötig.
+- *„Microsoft hat weniger erlaubt, als der Agent braucht.“* Verbinden Sie erneut und erlauben Sie alles.
+- *„Microsoft hat diese Verbindung am … beendet.“* Drücken Sie **Neu verbinden**. Das kommt zum Beispiel nach einer Kennwortänderung vor.
+- *Der Abschnitt Verbindungen fehlt, oder der Agent sagt, dass kein Postfach verbunden ist.* Ihr Platz enthält vielleicht keine E-Mail. Fragen Sie einen Inhaber oder Admin.
