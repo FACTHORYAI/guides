@@ -3,6 +3,7 @@
   "pages": [
     "sign-up",
     "sign-in",
-    "seats-and-billing"
+    "seats-and-billing",
+    "change-or-cancel"
   ]
 }

@@ -1,0 +1,36 @@
+---
+title: "Sehen, was Ihre Organisation nutzt"
+description: "Lesen Sie, wer wie viel Rechenleistung genutzt hat und was die eigene Arbeit der Organisation brauchte, und exportieren Sie die Zahlen."
+area: admin
+order: 30
+updated: 2026-12-30
+related: [agent/models, account/seats-and-billing]
+---
+
+KI-Arbeit wird in Facthory als Rechenleistung gemessen. Jeder bezahlte Platz enthält eine Menge pro Monat. **Einstellungen der Organisation → Nutzung** zeigt Inhabern und Admins, wie viel davon genutzt ist, von wem und für welche Art von Arbeit. Was jemand gefragt hat, steht dort nie.
+
+<Shot figure="usage" alt="Die Seite Nutzung: die Wahl des Zeitraums, die gemeinsamen Beträge Guthaben der Organisation und Nutzung nach Bedarf und eine Tabelle der Mitglieder mit enthaltenem Rechenguthaben, Nutzung nach Bedarf, Chats, Modellaufrufen und deren Aufteilung" />
+
+## Die Seite lesen
+
+- **Zeitraum**: dieser Platzzeitraum, der vorige, die letzten 30 Tage oder Daten Ihrer Wahl. Die letzten 13 Monate werden aufbewahrt, Tage werden in UTC gezählt.
+- **Gemeinsame Beträge**: das eigene Guthaben der Organisation, das Arbeit bezahlt, die niemand von Hand gestartet hat, etwa das Durchsuchbarmachen von Seiten; die Testphase, solange sie läuft; und was Mitglieder nach Bedarf genutzt haben.
+- **Mitglieder**: je Person der Anteil des enthaltenen Rechenguthabens, die Nutzung nach Bedarf, Chats und Modellaufrufe. **Details** teilt das nach Modell und Tag auf.
+- **Nach Tag**: Modellaufrufe pro Tag, als Diagramm oder Tabelle.
+
+Das enthaltene Rechenguthaben gehört jeder Person allein. Es wird nicht geteilt, und was am Ende des Zeitraums übrig ist, verfällt.
+
+**Mitglieder exportieren (CSV)** und **Tage exportieren (CSV)** speichern die Zahlen. Ein Export steht im Audit-Protokoll.
+
+## Wenn jemandem die Rechenleistung ausgeht
+
+Der Agent sagt der Person, dass ihre Rechenleistung bis zum nächsten Zeitraum aufgebraucht ist. Dann gibt es zwei Wege:
+
+- **Nutzung nach Bedarf.** Mitglieder können dann über die enthaltene Menge hinaus weiterarbeiten. Das wird der Organisation berechnet. Öffnen Sie im [Kontoportal](https://account.facthory.com/?lang=de) Ihre Organisation und den Tab **Nutzung nach Bedarf**, kreuzen Sie **Mitglieder dürfen sie einschalten** an und legen Sie ein Monatsbudget in US-Dollar für die Organisation und eines pro Person fest. Danach schaltet jedes Mitglied sie für sich ein.
+- **Ein größerer Platz.** Pro und Scale enthalten mehr. Siehe [Preise](/de/pricing/).
+
+Mitglieder können selbst um Nutzung nach Bedarf bitten. Die Anfrage steht oben unter **Mitglieder und Gruppen**; dort führt **Unter „Nutzung nach Bedarf“ entscheiden** an die richtige Stelle.
+
+## Ihre eigene Nutzung
+
+Alle sehen ihre eigenen Zahlen in ihren Kontoeinstellungen unter **Ihre Nutzung**. Was jedes Modell im Vergleich zu den anderen kostet, zeigt die [Modellauswahl](/de/documentation/agent/models/) des Agenten.

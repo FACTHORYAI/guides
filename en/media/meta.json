@@ -1,6 +1,10 @@
 {
   "title": "Recordings and video",
   "pages": [
+    "recordings",
+    "voice-notes",
+    "transcribe-a-file",
+    "dictation",
     "video-analysis"
   ]
 }

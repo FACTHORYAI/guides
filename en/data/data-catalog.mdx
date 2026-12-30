@@ -1,0 +1,44 @@
+---
+title: "Find and use tables in the data catalog"
+description: "See the tables of your organization in one place and ask the agent questions about them."
+area: data
+order: 20
+updated: 2026-12-30
+flag: lake
+status: preview
+related: [data/load-a-table, data/who-may-read-a-table, data/ask-about-tables]
+---
+
+The **Data catalog** holds the large tables of your organization: exports from an ERP system, a machine database or a shop. They are loaded once or on a schedule, and everyone who may read a table can ask about it.
+
+This is being released step by step: until your organization has it, **Data catalog** does not appear in the sidebar. While it is in preview it carries a **Preview** badge. Under [Previews](/documentation/admin/previews/), an owner or admin sees whether it can be switched on for your organization.
+
+## Find a table
+
+Open **Data catalog** in the sidebar. Tables are ordered in three levels: a **catalog** holds **schemas**, a schema holds **tables** and **views**. A view shows a selection from other tables. The magnifying glass finds a table by its name.
+
+<Shot figure="table" alt="The data catalog: on the left the catalog wartung with its schema husum and three entries, on the right the table einsaetze with the tabs Overview, Loads and Runs, its details and its columns" />
+
+A table's page shows:
+
+- **Overview**: when the data was last loaded and how many rows it has, the columns, the first 20 rows, and where the data comes from.
+- **Loads**: how the table is filled. See [Load a table](/documentation/data/load-a-table/).
+- **Runs**: each load and each kept question, with rows, cost and who started it.
+
+You see only the tables you may read. For the first rows and for questions you also need a seat that includes analytics (Pro or Scale).
+
+## Ask the agent
+
+Ask in plain words: "Which tables are in the data catalog?" or "How many hours did each team work in May?" The agent finds the table, looks at its columns and calculates. The query it ran stands with the answer. An answer holds up to 5,000 rows.
+
+The first question on a large table can take a few minutes, because the computer for it starts only when someone asks. The agent says so. You are not charged for the wait.
+
+## Keep an answer as a table
+
+A long calculation, or a result you need again, can become a table of its own: "Keep this as the table maintenance.reports.hours_by_team." The agent asks for your approval first and names the schema. You need the right to change that schema. The table belongs to you, and its page says what it was made from. It holds the figures of that day and does not follow later loads; under **Runs** you can choose **Rerun**.
+
+## If it does not work
+
+- *There are no tables here yet.* Nothing has been loaded, or nothing is shared with you.
+- *"Your seat does not include analytics, so rows cannot be shown."* You can see which tables exist, but not calculate with them. Ask an admin for another seat.
+- *"This table or view is not available to you."* Ask its owner to share it. The owner decides [who may read it](/documentation/data/who-may-read-a-table/).

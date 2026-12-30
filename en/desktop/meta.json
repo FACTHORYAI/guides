@@ -1,0 +1,9 @@
+{
+  "title": "Desktop app",
+  "pages": [
+    "install",
+    "work-offline",
+    "folders-and-the-agent",
+    "agent-in-the-browser"
+  ]
+}

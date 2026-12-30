@@ -1,0 +1,43 @@
+---
+title: "Write e-invoices with the agent"
+description: "Save your company's invoice details once, and let the agent write XRechnung and ZUGFeRD invoices."
+area: admin
+order: 100
+updated: 2026-12-30
+related: [agent/ask-auto-create, files-and-sources/project-files]
+---
+
+The agent writes electronic invoices to the European standard EN 16931: XRechnung for public buyers and everyone who asks for it, and ZUGFeRD, a PDF with the data inside, for businesses. It takes the items from a page or from what you tell it. Your own details come from the settings, so nobody has to type them and the agent cannot get them wrong.
+
+## Save your details once
+
+An owner or admin fills in **Organization settings → Organization → Invoice sender**:
+
+- the legal name and address;
+- the VAT ID, the tax number, or both;
+- a contact with phone and email;
+- the electronic address your invoices come from;
+- the IBAN your customers pay into.
+
+Press **Save**. Until then the agent writes no invoice.
+
+## Write an invoice
+
+1. Open the page with the order, the hours or the delivery, and ask the agent beside it, for example: "Write a ZUGFeRD invoice for this order to Nordwind GmbH, payable within 30 days."
+2. Answer its questions, if something is missing. For a public buyer in Germany it needs the Leitweg-ID, for an XRechnung also the buyer's electronic address.
+3. Check the card it shows: the buyer, the number, each item, the VAT and the total. Then approve or reject it.
+
+It asks for this approval in every mode. The invoice is then a new page in the workspace with the files attached. The totals are calculated, not written by the AI.
+
+Send the files to your customer yourself. If your [mailbox is connected](/documentation/files-and-sources/microsoft-365-mail-and-calendar/), the agent can prepare the text of the email; you attach the invoice.
+
+## Limits
+
+- An invoice number can be used once. Tell the agent the number, or the scheme you use.
+- The agent does not book the invoice, transfer it to your accounting, or check whether it was paid.
+- You are responsible for what the invoice says. Check it before you approve.
+
+## If it does not work
+
+- *"No invoicing details yet"*. An owner or admin has to fill in **Invoice sender** first.
+- *The agent says that a detail is missing or not valid.* Give it the detail in the chat. It tries again and shows a new card.

@@ -1,58 +1,67 @@
 ---
 title: "Solution apps"
-description: "A solution is a ready-made, verified analysis from Facthory that you can run on its sample data and read as a page."
+description: "Open an analysis that Facthory has built and checked, try it on sample data, and run it on your own tables."
 area: app-builder
 order: 90
-updated: 2026-12-09
+updated: 2026-12-30
+flag: apps
+status: preview
+related: [data/load-a-table, app-builder/publish-an-app]
 ---
 
-A solution is an analysis that Facthory has built and checked, delivered with the product. It is not something the agent invents: the agent can only run the solution's own verified queries. Today you can try one on the solution's sample data, without touching your own.
+A solution is a finished analysis for one field of work. It answers one question, for example "Which patients match my inclusion criteria, and which note says so?" It opens as a page in your workspace with criteria you can change, charts, tables and the evidence behind each result.
 
-## What you need
+The agent does not make up the analysis. It opens the solution, and the solution runs its own checked queries.
 
-- Your organization has the solution's **pack**. Without it the solution is not offered at all.
-- The data catalog is on for your organization.
-- Your seat lets you edit, and you may create a project in the workspace of the chat. Guests cannot run a solution.
+Solutions are on the **Solutions** tab of the [Apps](/documentation/app-builder/publish-an-app/) section. The section is in preview: until your organization has it, the sidebar says **Artifacts** and has no tabs.
 
-## Run a solution on its sample data
+## Get a solution
 
-<Steps>
-<Step>
+The tab first lists the solutions your organization has. If it has none, it shows what exists, marked **Not available yet**.
 
-In a chat, ask the agent what the solution can do for you, for example "What can the Patient Cohort Engine do for me?".
+<Shot figure="ask" alt="The Solutions tab of an organization without solutions: the group Healthcare with the button Request trial access and two solutions, each with the question it answers and the mark Not available yet" />
 
-</Step>
-<Step>
+Press **Request trial access** where the tab offers it. Facthory receives your name, your email address, your organization and the request, and the answer appears in your notifications. If there is no button, ask your contact at Facthory.
 
-The agent offers to run it on sample data and shows one card, "Approval needed". Read it: it says that running creates a project for you, result tables, and a page, and that none of your own data is read. Nothing is made before you approve.
+You also need a seat that includes analytics. During a trial everyone has it for solutions. Guests cannot open one.
 
-<Shot figure="approval" alt="The card Approval needed: Run Patient Cohort Engine on its sample data, which creates a project, result tables and a page and reads none of your own data, with the buttons Reject, Approve and Approve all in this chat" />
+## Open it on sample data
 
-</Step>
-<Step>
+Every solution comes with invented sample data, so you can try it without touching your own.
 
-Choose **Approve**. If the sample data is not ready yet, nothing is created: ask again a little later.
+1. Open **Apps → Solutions** and press **Ask the agent to open it**. A chat opens with the request already written.
+2. Send it. A card, **Approval needed**, says what will be made: a page in this workspace and result tables that only you can read. None of your own data is read.
+3. Press **Approve**. The agent makes the page and links it.
+4. Open the page and wait for the first run. The strip at the top shows where it stands.
 
-</Step>
-<Step>
+<Shot figure="ready" alt="The Solutions tab with two healthcare solutions, each with its version, a description, the mark Research use and the button Ask the agent to open it" />
 
-The agent answers with the page it wrote. It is in the new project and holds the solution's text, a line saying whose result it is (the solution, its version and commit, and the date it ran on sample data), charts drawn from the stored rows and a table of the first rows, each naming the stored table and its snapshot. A solution that touches health data also says "For research and analytics, not for clinical decisions."
+If the sample data is not ready yet, nothing is made. Ask again a minute later.
 
-<Shot figure="page" alt="The page the solution wrote: the line naming the solution, its version and the date it ran on sample data, the heading Drug exposures recorded, a small table, a bar chart and the name of the stored table" />
+## Read the page
 
-</Step>
-</Steps>
+- The strip at the top names the solution and its version, says **Sample data** or **Your data**, and when it last ran.
+- **Criteria** holds what you can change. Set new values and press **Run with these criteria**.
+- Below are the results. In a table with patients or pairs, press a row to see the texts behind it, with the passages marked.
 
-## Where the results are
+A solution that touches health data says "For research and analytics, not for clinical decisions." Check the evidence before you rely on a result.
 
-The result tables are stored in the data catalog under **results**, each named with an id, and are readable only by you until you share them. The solution's own sample tables sit in a catalog called **samples**, and the data catalog marks it and its tables **Sample data**. The tables of your results carry no such mark.
+The page is an ordinary page: you can share it, add your own text and comment on it. Whoever may not read the result tables sees no data in its charts.
 
-<Shot figure="catalog" alt="The data catalog: the catalog results with its stored tables, and the catalog samples and its tables, each marked Sample data" />
+## Run it on your own tables
 
-## Solutions in the Apps list
+Your tables have to be in the [data catalog](/documentation/data/load-a-table/) first.
 
-The **Solutions** tab of the [Apps list](/documentation/app-builder/publish-an-app/) is reserved for solutions. For now it shows "No solutions yet.": the page a solution writes is an ordinary page of its project, which you can share like any page.
+1. Press **Data** in the strip.
+2. For each input, the panel says which columns it needs. Choose the table that has them.
+3. If the panel asks, say which of your columns is which.
+4. Press **Save**, then **Rerun now**.
 
-## Read next
+An input you leave on the sample data is read from the sample. **Use sample data** takes you back.
 
-Back to the [overview](/documentation/app-builder/overview/).
+## If it does not work
+
+- *There is no* Solutions *tab.* Your organization does not have the Apps section yet.
+- *"Opening it needs a Pro or Scale seat."* Ask an owner or admin for a seat with analytics.
+- *A table of yours is not offered.* You may not read it, or its columns do not fit. The panel says which column is missing or has the wrong type.
+- *"A new version is available."* Press **Review update** to see what changes. Parts of the page you edited stay.

@@ -1,0 +1,65 @@
+---
+title: "Was der Agent kann"
+description: "Fragen Sie den Agenten zu Ihrem Arbeitsbereich, lassen Sie ihn mit Ihrer Freigabe Seiten schreiben und halten Sie Ihre Chats in Ordnung."
+area: agent
+order: 5
+updated: 2026-12-30
+related: [agent/ask-auto-create, agent/sources, agent/attachments, agent/models]
+---
+
+Der Agent beantwortet Fragen aus Ihrem Arbeitsbereich und arbeitet darin: Er liest die Seiten und Dateien, die Sie lesen dürfen, schreibt Seiten, die Sie freigeben, und sucht im Web, wenn Ihre Seiten keine Antwort enthalten. Er liest nie mehr, als Sie selbst lesen dürfen.
+
+## Einen Chat beginnen
+
+Drei Wege führen zum Agenten, und alle zum selben.
+
+- **Agent** in der Seitenleiste öffnet die Seite des Agenten, mit Ihren Chats links. Das „+“ daneben beginnt einen neuen Chat.
+- **Die runde Schaltfläche** unten rechts in der App oder **Strg J** (**⌘ J** auf dem Mac) öffnet den Agenten neben dem, was Sie gerade ansehen. Eine Zahl an der Schaltfläche sagt, wie viele Chats auf eine Antwort von Ihnen warten.
+- **Von einer Seite aus**: Öffnen Sie in der rechten Seitenleiste den Reiter **Agent**, markieren Sie Text und wählen Sie **Agent fragen**, oder drücken Sie in einer leeren Zeile die Leertaste. Der Agent [weiß dann, welche Seite Sie meinen](/de/documentation/agent/page-awareness/).
+
+Schreiben Sie Ihre Frage und senden Sie sie ab. Der Agent antwortet in der Sprache, in der Sie schreiben. Während er arbeitet, sehen Sie seine Schritte; braucht er eine Entscheidung von Ihnen, hält er an und fragt.
+
+<Shot figure="beside-a-page" alt="Eine geöffnete Seite mit dem Agenten daneben: der Reiter Agent der rechten Seitenleiste mit den Worten Fragen Sie zu Ihrem Arbeitsbereich und dem Arbeitsbereich, in dem er arbeitet" />
+
+## Worum Sie ihn bitten können
+
+| Sie möchten | Das geschieht |
+| --- | --- |
+| Eine Antwort aus Ihren Seiten und Dateien | Der Agent durchsucht die Seiten und Projektdateien, die Sie lesen dürfen, antwortet und verlinkt [die Seiten, auf die er sich stützt](/de/documentation/agent/sources/). |
+| Eine Antwort aus dem Web | Er sucht im Web, wenn Ihre Seiten keine enthalten. Bevor er in einem Chat zum ersten Mal eine Seite einer Website öffnet, fragt er Sie. |
+| Eine neue Seite, eine Datenbank auf einer Seite, eine Änderung an einer Seite | Er fragt, bevor er schreibt, oder zeigt die Änderung in der Seite, damit Sie sie annehmen. Siehe [Fragen, Auto und Erstellen](/de/documentation/agent/ask-auto-create/). |
+| Einen Recherchebericht | Geben Sie `/research` und Ihre Frage ein. Der Bericht ist eine Seite, in der jede Aussage auf ihre Quelle verlinkt. |
+| Ein Diagramm oder eine Zahl aus einer Tabelle | Er liest die CSV-, Excel- und Parquet-Dateien und die Datenbanken auf Ihren Seiten. Dafür brauchen Sie einen Platz mit Analysen. Siehe [Zu einer Tabelle fragen](/de/documentation/data/ask-about-tables/). |
+| Arbeit mit E-Mail und Kalender | Er findet einen Verlauf, entwirft eine Antwort oder schlägt einen Termin vor, sobald Sie [Ihr Microsoft-365-Konto verbunden](/de/documentation/files-and-sources/microsoft-365-mail-and-calendar/) haben. Dafür brauchen Sie einen Platz mit E-Mail. |
+| Eine Berechnung | Er führt Code in einer eigenen, abgeschlossenen Umgebung aus. Dafür brauchen Sie einen Platz, der das Ausführen von Code enthält. |
+| Eine Lektion oder eine Anleitung aus einer Aufnahme | Wählen Sie auf einer Seite **In Lektion umwandeln**, auf der Seite einer Bildschirmaufzeichnung **In SOP umwandeln**. |
+| Eine App oder einen Bericht, die Sie behalten | Beginnen Sie den Chat im Modus [Erstellen](/de/documentation/app-builder/create-mode/). |
+
+Was Ihr Platz enthält, steht auf der [Preisseite](/de/pricing/).
+
+## Was er nicht tut
+
+- Er sendet keine E-Mail und keine Einladung, ohne dass Sie genau diese Nachricht freigeben.
+- Er erstellt und ändert keine Word-, Excel- und PowerPoint-Dateien. Was er lesen kann, steht unter [Office-Dateien und der Agent](/de/documentation/office/office-files/).
+- Er kann seine eigenen Anfragen nicht freigeben und sich nicht selbst auf Auto stellen. Das können nur Sie.
+- Er kann sich irren. Die Zeile unter dem Nachrichtenfeld sagt es: Prüfen Sie wichtige Angaben und die genannten Quellen.
+
+## Chats in Ordnung halten
+
+Ihre Chats gehören Ihnen: Niemand sonst öffnet sie. Auf der Seite des Agenten stehen sie nach Arbeitsbereich. Zeigen Sie auf einen Chat und öffnen Sie sein Menü „…“:
+
+- **Sitzung anheften** hält ihn oben, **Umbenennen** gibt ihm einen Namen, **Archivsitzung** nimmt ihn aus der Liste.
+- **Sitzung abzweigen** macht eine Kopie, die ab hier ihren eigenen Weg geht. Der erste Chat bleibt, wie er ist.
+- **Chat löschen** löscht ihn endgültig. Er lässt sich nicht wiederherstellen.
+
+Um einen Chat außerhalb von Facthory aufzubewahren, drücken Sie im Nachrichtenfeld auf „+“ und wählen Sie **Exportieren**: Sie erhalten das Gespräch als Markdown-Datei.
+
+Ein langer Chat füllt den Kontext des Modells. Der kleine Ring im Nachrichtenfeld zeigt, wie voll er ist. **Kompakt** im selben „+“-Menü kürzt den älteren Teil, damit Sie weitermachen können.
+
+## Wenn es nicht funktioniert
+
+- *„Sie haben so viele Chats offen, wie Ihr Platz erlaubt.“* Mit einem Core-Platz laufen 2 Chats gleichzeitig, mit Pro 5 und mit Scale 10. Löschen Sie einen Chat, den Sie nicht mehr brauchen, oder warten Sie, bis einer fertig ist.
+- *„Senden fehlgeschlagen. Ihr Platz enthält den Agenten nicht.“* Bitten Sie einen Inhaber oder Admin um einen Platz, der ihn enthält.
+- *„Schrittlimit erreicht.“* Eine Nachricht darf 60 Schritte brauchen. Senden Sie eine weitere, dann macht der Agent weiter.
+- *„Der Modellanbieter ist gerade ausgelastet.“* Facthory hat schon gewartet und es erneut versucht. Senden Sie Ihre Nachricht in einer Minute noch einmal.
+- *Der Agent findet nichts.* Er sieht nur, was Sie lesen dürfen. Bitten Sie den Inhaber des Arbeitsbereichs oder Projekts um Zugriff.

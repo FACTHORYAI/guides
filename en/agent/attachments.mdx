@@ -1,0 +1,58 @@
+---
+title: "Attachments and mentions"
+description: "Give the agent an image, point it at a page with @, and know what it can read from a file."
+area: agent
+order: 40
+updated: 2026-12-30
+related: [agent/overview, files-and-sources/project-files, office/office-files]
+---
+
+The agent already reads the pages and files you may read, so most of the time you only have to say which one you mean. Attach an image when what you ask about is not in Facthory yet.
+
+## Point at a page or a project
+
+1. Type `@` in the message box. A list shows your pages and projects and your own chats.
+2. Keep typing to narrow it, and press Enter to choose.
+3. Finish your sentence: "Compare @Delivery terms with @Delivery terms 2025."
+
+The agent reads the page you named before it answers. If you name a project, it looks through the pages and files in it. If you name a chat, it can take up what was said there.
+
+When you ask from the panel beside a page, you do not need the `@`: the agent [knows the page](/documentation/agent/page-awareness/) and the text you selected.
+
+## Attach an image
+
+1. Press "+" in the message box and choose **File**, or drag the image in, or paste it.
+2. Write what you want to know about it.
+3. Send.
+
+- The types are PNG, JPEG, GIF and WebP.
+- One message takes up to 8 images. A large photo is made smaller before it is sent, so very fine print may be lost. Attach a crop of the part that matters.
+- What you attach stays with the chat and counts toward the storage for attachments that your seat includes. It is deleted when you delete the chat.
+
+An image that is already on a page needs no upload: select it, choose **Ask agent**, then **Describe**.
+
+## Give it any other file
+
+The message box takes images only. For a document or a table, put the file where it belongs, and the agent reads it from there:
+
+- **On a page**: drag it into the page.
+- **In a project**: upload it to [the project's files](/documentation/files-and-sources/project-files/).
+
+Then ask about it by name: "Summarise the PDF on @Supplier audit."
+
+| File | What the agent reads |
+| --- | --- |
+| PDF, Word, PowerPoint, OpenDocument, RTF, EPUB | The text, as one document. Images in it are left out. |
+| Text and Markdown | The text. |
+| CSV, Excel, Parquet on a page | A table it can calculate with, on a seat with analytics. |
+| CSV, Excel in a project's files | The content as text. |
+| PNG, JPEG, GIF, WebP on a page | The image, when you ask about it. |
+
+A document of up to 32 MB is read. A new file is prepared first; until it is ready, the agent says so. Ask again after a minute or two.
+
+## If it does not work
+
+- *"Couldn't send. The message is too large."* Remove an image or shorten the text.
+- *The agent says it cannot read a PDF.* The file is probably a scan, a picture of text. Facthory does not read text out of scans. Use a PDF with real text, or attach the page as an image.
+- *A file is protected with a password.* Save a copy without one.
+- *The page is not in the list after `@`.* You may not have access to it, or it is in another workspace.

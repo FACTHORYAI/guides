@@ -3,10 +3,16 @@
   "pages": [
     "index",
     "getting-started",
-    "app-builder",
-    "account",
     "agent",
     "workspace",
-    "media"
+    "files-and-sources",
+    "media",
+    "knowledge",
+    "data",
+    "app-builder",
+    "office",
+    "desktop",
+    "account",
+    "admin"
   ]
 }

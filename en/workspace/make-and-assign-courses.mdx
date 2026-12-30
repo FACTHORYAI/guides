@@ -1,0 +1,62 @@
+---
+title: "Make and assign a course"
+description: "Put lessons into a course, set the pass mark, and assign it to a person or a group with a due date."
+area: workspace
+order: 25
+updated: 2026-12-30
+flag: courses
+status: preview
+related: [workspace/courses, admin/members-and-groups]
+---
+
+If you may edit a workspace, you can make a course from the lessons in it. Owners and admins of the organization, and the owners of the workspace, assign it. What a member then does is on [Take a course](/documentation/workspace/courses/).
+
+Courses are in preview: until your organization has them, **Courses** does not appear in the sidebar.
+
+## Write a lesson
+
+A lesson starts from a page your team already has. Open the page, type **/** on an empty line and choose **Turn into lesson**. The agent writes the lesson as a page of its own, with questions to check what was understood. Read it before you use it in a course.
+
+## Make the course
+
+1. Open **Courses** and press **New course**.
+2. Give it a title and, if you like, a description.
+3. Set the pass mark: the share of questions somebody must answer right at the first try. It is 70 % unless you change it.
+4. Add the lessons and put them in order. A course holds up to 24.
+5. Press **Make course**.
+
+You change a course later with **Edit course** on its page. You can also ask the agent to make a course from lessons you name; it waits for your approval before it does.
+
+## Assign it
+
+1. Open the course. Under **Assignments**, press **Assign course**.
+2. Choose a group or a person.
+3. Set the **Due date**, and under **Repeat** whether the course comes round again: every month, or every 3, 6, 12 or 24 months.
+4. Press **Assign**.
+
+<Shot figure="assign" alt="The dialog Assign course with the fields Assign to, Who, Due date and Repeat, and the buttons Cancel and Assign" />
+
+Everyone it reaches is told in their notifications; no email is sent. A group's assignment also reaches people who join the group later, and it ends for those who leave it.
+
+After you assign, the page says how many people cannot open the course because they have no access to its workspace. They were not told. [Give them access](/documentation/admin/workspaces-and-access/) and tell them yourself. It also says how many may not read some of the lessons; those lessons do not count for them.
+
+## Change or end an assignment
+
+- **Change** moves the due date and the repeat. This works until the first due date has passed.
+- **Withdraw** ends an assignment. Certificates people have earned stay.
+- **Take out of the catalog** on the course's page removes the course and ends all its assignments. Certificates stay here too.
+
+To give new dates to a course whose first round is over, withdraw the assignment and assign the course again.
+
+## Limits
+
+- Guests cannot be assigned a course.
+- A due date is today or later. It counts in UTC, to the end of that day.
+- A question in a lesson is answered by choosing. Free text is not graded.
+- Taking a course uses no compute. Having the agent write a lesson does.
+
+## If it does not work
+
+- *A page cannot be added to a course.* It is not a lesson. Choose **Turn into lesson** on it first.
+- *Assignments is missing on the course's page.* Only owners and admins of the organization and owners of the workspace see it.
+- *"This assignment has started."* Its first round has passed. Withdraw it and assign the course again.

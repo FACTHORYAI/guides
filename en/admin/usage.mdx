@@ -1,0 +1,36 @@
+---
+title: "See what your organization uses"
+description: "Read who used how much AI compute, what the organization's own work used, and export the figures."
+area: admin
+order: 30
+updated: 2026-12-30
+related: [agent/models, account/seats-and-billing]
+---
+
+AI work in Facthory is measured as compute. Each paid seat includes an amount per month. **Organization settings → Usage** shows owners and admins how much of it is used, by whom and for what kind of work. It never shows what anyone asked.
+
+<Shot figure="usage" alt="The Usage page: the choice of period, the shared amounts Organization credit and On-demand use, and a table of members with their included compute, on-demand use, chats, model calls and how these split" />
+
+## Read the page
+
+- **Period**: this seat period, the one before, the last 30 days, or dates you choose. The last 13 months are kept, and days are counted in UTC.
+- **Shared amounts**: the organization's own credit, which pays for work no one started by hand, such as making pages searchable; the trial, while it runs; and what members used on demand.
+- **Members**: for each person the share of their included compute, their on-demand use, their chats and model calls. **Details** splits this by model and day.
+- **By day**: model calls per day, as a chart or a table.
+
+Included compute belongs to each person. It is not shared, and what is left at the end of the period does not carry over.
+
+**Export members (CSV)** and **Export days (CSV)** save the figures. An export is recorded in the audit log.
+
+## When someone runs out
+
+The agent tells the person that their compute is used up until the next period. There are two ways on:
+
+- **On-demand use.** Members may then go on beyond the included amount. It is billed to the organization. In the [account portal](https://account.facthory.com/?lang=en), open your organization and the tab **On-demand use**, tick **Members may turn it on**, and set a monthly budget in US dollars for the organization and one for each person. Each member then turns it on for themselves.
+- **A larger seat.** Pro and Scale include more. See [Pricing](/pricing/).
+
+Members can ask for on-demand use themselves. The request appears at the top of **Members and groups**, where **Decide under On-demand use** takes you to the right place.
+
+## Your own use
+
+Everyone sees their own figures in their account settings, under **Your usage**. What each model costs relative to the others is shown in the agent's [model picker](/documentation/agent/models/).

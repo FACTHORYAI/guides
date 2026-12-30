@@ -1,6 +1,11 @@
 {
   "title": "Agent",
   "pages": [
-    "page-awareness"
+    "overview",
+    "page-awareness",
+    "ask-auto-create",
+    "sources",
+    "attachments",
+    "models"
   ]
 }

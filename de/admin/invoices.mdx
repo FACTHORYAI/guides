@@ -1,0 +1,43 @@
+---
+title: "E-Rechnungen mit dem Agenten schreiben"
+description: "Speichern Sie die Rechnungsangaben Ihrer Firma einmal und lassen Sie den Agenten XRechnung und ZUGFeRD schreiben."
+area: admin
+order: 100
+updated: 2026-12-30
+related: [agent/ask-auto-create, files-and-sources/project-files]
+---
+
+Der Agent schreibt elektronische Rechnungen nach der europäischen Norm EN 16931: XRechnung für öffentliche Auftraggeber und alle, die sie verlangen, und ZUGFeRD, ein PDF mit den Daten darin, für Unternehmen. Die Positionen nimmt er aus einer Seite oder aus dem, was Sie ihm sagen. Ihre eigenen Angaben kommen aus den Einstellungen. So muss sie niemand tippen, und der Agent kann sie nicht verwechseln.
+
+## Ihre Angaben einmal speichern
+
+Ein Inhaber oder Admin füllt **Einstellungen der Organisation → Organisation → Rechnungsabsender** aus:
+
+- den rechtlichen Namen und die Anschrift;
+- die USt-IdNr., die Steuernummer oder beides;
+- einen Kontakt mit Telefon und E-Mail;
+- die elektronische Adresse, von der Ihre Rechnungen kommen;
+- die IBAN, auf die Ihre Kunden zahlen.
+
+Drücken Sie **Speichern**. Bis dahin schreibt der Agent keine Rechnung.
+
+## Eine Rechnung schreiben
+
+1. Öffnen Sie die Seite mit dem Auftrag, den Stunden oder der Lieferung und bitten Sie den Agenten daneben, zum Beispiel: „Schreiben Sie zu diesem Auftrag eine ZUGFeRD-Rechnung an die Nordwind GmbH, zahlbar in 30 Tagen.“
+2. Beantworten Sie seine Fragen, wenn etwas fehlt. Für einen öffentlichen Auftraggeber in Deutschland braucht er die Leitweg-ID, für eine XRechnung auch die elektronische Adresse des Käufers.
+3. Prüfen Sie die Karte, die er zeigt: den Käufer, die Nummer, jede Position, die Umsatzsteuer und die Summe. Geben Sie sie dann frei oder lehnen Sie ab.
+
+Diese Freigabe verlangt er in jedem Modus. Die Rechnung ist danach eine neue Seite im Arbeitsbereich mit den angehängten Dateien. Die Summen werden berechnet, nicht von der KI geschrieben.
+
+Senden Sie die Dateien selbst an Ihren Kunden. Ist Ihr [Postfach verbunden](/de/documentation/files-and-sources/microsoft-365-mail-and-calendar/), kann der Agent den Text der E-Mail vorbereiten; die Rechnung hängen Sie an.
+
+## Grenzen
+
+- Eine Rechnungsnummer lässt sich nur einmal verwenden. Nennen Sie dem Agenten die Nummer oder Ihr Nummernschema.
+- Der Agent bucht die Rechnung nicht, überträgt sie nicht in Ihre Buchhaltung und prüft nicht, ob sie bezahlt ist.
+- Für den Inhalt der Rechnung sind Sie verantwortlich. Prüfen Sie sie vor der Freigabe.
+
+## Wenn es nicht funktioniert
+
+- *„Noch keine Rechnungsangaben“*. Ein Inhaber oder Admin muss zuerst **Rechnungsabsender** ausfüllen.
+- *Der Agent sagt, dass eine Angabe fehlt oder ungültig ist.* Nennen Sie sie ihm im Chat. Er versucht es erneut und zeigt eine neue Karte.

@@ -1,0 +1,49 @@
+---
+title: "Decide who may read a table"
+description: "Share a table, a schema or a whole catalog, keep someone out, and set how confidential it is."
+area: data
+order: 40
+updated: 2026-12-30
+flag: lake
+status: preview
+related: [data/data-catalog, admin/data-classification, admin/members-and-groups]
+---
+
+A table's owner decides who may read it. Whoever may not read a table does not see it in the [data catalog](/documentation/data/data-catalog/), and the agent does not use it for them.
+
+## Share
+
+1. Open the table, the schema or the catalog and press **Share…**.
+2. Under **Share with**, choose a person, a group or everyone in your organization.
+3. Under **Access**, choose what they may do and press **Apply**.
+
+<Shot figure="share" alt="The dialog for sharing the view einsaetze_offen: the fields Share with and Access, and under Who has access the owner and the whole organization, whose right comes from the catalog" />
+
+| Access | What it means |
+|---|---|
+| **Can read** | See the table and ask questions about it |
+| **Can change** | Also load data and set the schedule |
+| **Cannot read** | Never reads it, whatever else they were given |
+| **Remove their entry** | Takes this entry away. A right from the schema or catalog above stays |
+
+What you share on a schema or catalog holds for everything in it, now and later. Under **Who has access** you see each entry and where it comes from, such as "from catalog maintenance".
+
+**Cannot read** is the way to make one exception: share a schema with the whole organization, and set the one table with salaries to **Cannot read** for a group.
+
+Owners and admins of your organization keep their rights through their role.
+
+## Set a level
+
+**Set level…** gives a table, schema or catalog a [classification](/documentation/admin/data-classification/). Whoever is not cleared for that level no longer sees it, even when it is shared with them. The highest level counts: a table in a confidential schema is confidential.
+
+Not everyone who may raise a level may lower it again.
+
+## Views
+
+A view shows a selection from other tables, for example without the column for salaries. You can share a view with people who may not read the tables behind it, if you may read all of those tables yourself.
+
+## If it does not work
+
+- *"Only owners of this decide who it is shared with, and never above their own access."* Ask the owner, or an owner or admin of your organization.
+- *Someone still cannot see the table.* Check for a **Cannot read** on a group they belong to, and compare the table's level with their clearance.
+- *"This view cannot be read now."* A table behind it was removed or has a higher level now. The view's owner has to set its level again.

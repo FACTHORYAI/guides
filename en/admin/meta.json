@@ -1,0 +1,15 @@
+{
+  "title": "Administration",
+  "pages": [
+    "members-and-groups",
+    "workspaces-and-access",
+    "usage",
+    "previews",
+    "recordings-and-video",
+    "agent-skills",
+    "data-classification",
+    "retention",
+    "audit-and-support-access",
+    "invoices"
+  ]
+}

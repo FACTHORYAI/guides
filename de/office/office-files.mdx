@@ -1,0 +1,49 @@
+---
+title: "Mit Word-, Excel- und PowerPoint-Dateien arbeiten"
+description: "Wohin Office-Dateien gehören, was der Agent darin lesen kann und wie seine Arbeit zurück in ein Dokument kommt."
+area: office
+order: 10
+updated: 2026-12-30
+related: [agent/attachments, files-and-sources/project-files, data/ask-about-tables]
+---
+
+Sie können Word-, Excel- und PowerPoint-Dateien in Facthory ablegen, sie über ihren Inhalt finden und den Agenten danach fragen. Der Agent liest diese Dateien. Er schreibt nicht hinein.
+
+## Wohin eine Datei gehört
+
+| Sie möchten | Legen Sie sie hierhin |
+|---|---|
+| Eine Frage zu einer Datei stellen | [An Ihre Nachricht anhängen](/de/documentation/agent/attachments/) |
+| Sie neben dem Text haben, der sie erklärt | Auf eine Seite: hineinziehen, oder `/` tippen und den Anhang wählen |
+| Mehrere Dateien mit Ihrem Team teilen, in Ordnern sortiert | In die [Dateien](/de/documentation/files-and-sources/project-files/) des Projekts |
+| Aus einer Word-Datei eine Seite machen, die Sie bearbeiten können | Drücken Sie unten in der Seitenleiste auf **Importieren** und wählen Sie Word |
+| Mit einer Tabelle rechnen | Auf eine Seite. Siehe [Nach Tabellen fragen](/de/documentation/data/ask-about-tables/) |
+
+## Was der Agent lesen kann
+
+| Datei | Was er liest | Was er nicht sieht |
+|---|---|---|
+| Word (.docx, .doc), OpenDocument-Text, RTF | Überschriften, Text, Listen und Tabellen | Bilder und Gestaltung |
+| PowerPoint (.pptx, .ppt), OpenDocument-Präsentation | Den Text der Folien der Reihe nach | Bilder, Zeichnungen und Animationen |
+| Excel (.xlsx, .xls), OpenDocument-Tabelle, CSV | Den Inhalt der Zellen. Auf einer Seite und mit einem Platz mit Analysen kann er auch rechnen | Diagramme und Makros |
+| PDF | Text und Tabellen | Einen Scan, der nur ein Bild ist |
+
+Eine Datei darf bis zu 32 MB groß sein. Eine Datei mit Passwort lässt sich nicht lesen.
+
+Gute Fragen sind zum Beispiel: „Welche Lieferzeiten sagt dieses Angebot zu?“, „Worin unterscheiden sich diese beiden Verträge?“ oder „Machen Sie aus dem Protokoll in dieser Word-Datei eine Seite mit den Beschlüssen und wer was erledigt.“
+
+## Ein Ergebnis in ein Dokument bringen
+
+Der Agent schreibt seine Ergebnisse auf eine [Seite](/de/documentation/agent/ask-auto-create/) oder in den Chat. Von dort:
+
+- Kopieren Sie den Text einer Seite und fügen Sie ihn in Ihr Dokument ein.
+- Exportieren Sie die Seite: Öffnen Sie ihr Menü **…**, wählen Sie **Exportieren** und ein Format wie HTML oder Markdown.
+- Bitten Sie um eine Tabelle als Text mit Kommas zwischen den Werten, speichern Sie sie als `.csv`-Datei und öffnen Sie sie in Excel.
+
+Um eine vorhandene Word- oder Excel-Datei zu ändern, bitten Sie den Agenten um den neuen Wortlaut oder die neuen Zahlen und tragen Sie sie selbst ein.
+
+## Wenn es nicht funktioniert
+
+- *Der Agent sagt, die Datei enthalte keinen Text.* Sie ist ein Scan oder ein Bild. Speichern Sie sie noch einmal mit Texterkennung.
+- *Der Agent antwortet aus einer alten Fassung.* Vielleicht liegen beide Fassungen dort. Löschen Sie die alte, oder nennen Sie die Datei in Ihrer Frage.
+- *Zahlen aus einer Tabelle stimmen nicht.* Hängen Sie die Datei an eine Seite an, damit der Agent rechnet statt liest, und lassen Sie auf jedem Blatt nur eine Tabelle.

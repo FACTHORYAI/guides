@@ -3,7 +3,7 @@ title: "The agent knows the page you work on"
 description: "The agent knows which page you mean, the databases on it and the text you selected."
 area: agent
 order: 10
-updated: 2026-12-09
+updated: 2026-12-30
 ---
 
 When you ask the agent something from a page, it knows which page you mean. "Explain this document" is about the page you have open, without a question back about which document that is. It also knows the databases on the page, and the text you have selected.
@@ -22,14 +22,14 @@ It is told this again for every message you send, as the page is then: a databas
 
 The agent knows the page whichever way you open it:
 
-- **the page's agent panel** in the sidebar, where you type your own question;
-- **the peek view** the panel opens (the button "Open in peek view");
-- **the agent's page**, opened from the panel with "Open as page": it is the same conversation, still about the same page;
+- **the Agent tab** in the right sidebar of the page, or Ctrl J (⌘ J on a Mac), where you type your own question;
+- **the peek view**, with the tab's button "Open in peek view";
+- **the agent's page**, with "Open as page": it is the same conversation, still about the same page;
 - **"Ask agent"** on selected text (Explain, Summarize, Improve writing);
 - **the slash menu's page actions**: "Summarize this page" and "Find actions on this page";
-- **"Turn into SOP"** on a screen recording's page, and **"Turn into lesson"** on a page.
+- **"Turn into lesson"** on a page.
 
-Each page has its own conversation in its panel. When you open another page, the panel shows that page's conversation, and the agent is told about that page.
+When you open another page, the agent is told about that page with your next message.
 
 ## Selecting text, then asking
 
@@ -37,13 +37,13 @@ Select a few lines in the page, click into the agent's message box and type "Exp
 
 ## What it does not do
 
-- It does not read other pages unasked. "This document" is the page you have open; for another page, name it or link it.
-- It does not change the page's databases. Asking the agent to edit a database is a separate feature.
+- "This document" is always the page you have open. For another page, name it or link it.
+- It does not change a database that is already on the page. It can [add a new one](/documentation/agent/ask-auto-create/).
 - It is not told about a page you may not read. If your access to a page ends, the agent is no longer told about it.
 - Conversations you open from the agent's own page, without a page, have no page: the agent asks which one you mean.
 
 ## If it does not work
 
-- *The agent asks which document you mean.* Open the conversation from the page's panel, or link the page in your message.
-- *It names a page you left.* Open the panel on the page you want: it shows that page's conversation.
-- *"Turn into lesson" or "Turn into SOP" is missing.* Your organization may not have switched the feature on, or the page is not a screen recording (for the SOP).
+- *The agent asks which document you mean.* Open the page and ask from its **Agent** tab, or link the page in your message.
+- *It names a page you left.* Go to the page you want and send your question again.
+- *"Turn into lesson" is missing.* Your seat does not include the agent, or you are only allowed to read the page.

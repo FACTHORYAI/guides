@@ -1,0 +1,62 @@
+---
+title: "Einen Kurs erstellen und zuweisen"
+description: "Fassen Sie Lektionen zu einem Kurs zusammen und weisen Sie ihn Personen oder Gruppen mit einem Fälligkeitsdatum zu."
+area: workspace
+order: 25
+updated: 2026-12-30
+flag: courses
+status: preview
+related: [workspace/courses, admin/members-and-groups]
+---
+
+Dürfen Sie einen Arbeitsbereich bearbeiten, können Sie aus seinen Lektionen einen Kurs erstellen. Zuweisen können ihn die Inhaber und Admins der Organisation und die Inhaber des Arbeitsbereichs. Was ein Mitglied dann tut, steht unter [Einen Kurs machen](/de/documentation/workspace/courses/).
+
+Kurse sind in der Vorschau: Bis Ihre Organisation sie hat, erscheint **Kurse** nicht in der Seitenleiste.
+
+## Eine Lektion schreiben
+
+Eine Lektion beginnt mit einer Seite, die Ihr Team schon hat. Öffnen Sie die Seite, tippen Sie in einer leeren Zeile **/** und wählen Sie **In Lektion umwandeln**. Der Agent schreibt die Lektion als eigene Seite, mit Fragen, die zeigen, was verstanden wurde. Lesen Sie sie, bevor Sie sie in einem Kurs verwenden.
+
+## Den Kurs erstellen
+
+1. Öffnen Sie **Kurse** und drücken Sie **Neuer Kurs**.
+2. Geben Sie ihm einen Titel und, wenn Sie möchten, eine Beschreibung.
+3. Legen Sie die Bestehensgrenze fest: den Anteil der Fragen, den jemand beim ersten Mal richtig beantworten muss. Sie liegt bei 70 %, wenn Sie nichts ändern.
+4. Fügen Sie die Lektionen hinzu und ordnen Sie sie. Ein Kurs hat höchstens 24.
+5. Drücken Sie **Kurs erstellen**.
+
+Später ändern Sie einen Kurs mit **Kurs bearbeiten** auf seiner Seite. Sie können auch den Agenten bitten, einen Kurs aus Lektionen zu erstellen, die Sie nennen; er wartet vorher auf Ihre Genehmigung.
+
+## Ihn zuweisen
+
+1. Öffnen Sie den Kurs. Drücken Sie unter **Zuweisungen** auf **Kurs zuweisen**.
+2. Wählen Sie eine Gruppe oder eine Person.
+3. Legen Sie das **Fälligkeitsdatum** fest und unter **Wiederholung**, ob der Kurs wiederkommt: jeden Monat oder alle 3, 6, 12 oder 24 Monate.
+4. Drücken Sie **Zuweisen**.
+
+<Shot figure="assign" alt="Der Dialog Kurs zuweisen mit den Feldern Zuweisen an, Wer, Fälligkeitsdatum und Wiederholung und den Schaltflächen Abbrechen und Zuweisen" />
+
+Alle, die es betrifft, erfahren es in ihren Benachrichtigungen; eine E-Mail geht nicht hinaus. Die Zuweisung an eine Gruppe gilt auch für Personen, die später dazukommen, und endet für alle, die die Gruppe verlassen.
+
+Nach dem Zuweisen sagt die Seite, wie viele Personen den Kurs nicht öffnen können, weil sie keinen Zugriff auf seinen Arbeitsbereich haben. Sie wurden nicht benachrichtigt. [Geben Sie ihnen Zugriff](/de/documentation/admin/workspaces-and-access/) und sagen Sie es ihnen selbst. Sie sagt auch, wie viele einige der Lektionen nicht lesen dürfen; diese Lektionen zählen für sie nicht.
+
+## Eine Zuweisung ändern oder beenden
+
+- **Ändern** verschiebt das Fälligkeitsdatum und die Wiederholung. Das geht, bis das erste Fälligkeitsdatum vorbei ist.
+- **Zurücknehmen** beendet eine Zuweisung. Erworbene Zertifikate bleiben.
+- **Aus dem Katalog nehmen** auf der Seite des Kurses entfernt den Kurs und beendet alle seine Zuweisungen. Auch hier bleiben die Zertifikate.
+
+Um einem Kurs nach seinem ersten Durchgang neue Daten zu geben, nehmen Sie die Zuweisung zurück und weisen den Kurs neu zu.
+
+## Grenzen
+
+- Gästen lässt sich kein Kurs zuweisen.
+- Ein Fälligkeitsdatum liegt heute oder später. Es zählt in UTC, bis zum Ende dieses Tages.
+- Die Fragen einer Lektion beantwortet man durch Auswählen. Freier Text wird nicht bewertet.
+- Einen Kurs zu machen, verbraucht keine Rechenleistung. Den Agenten eine Lektion schreiben zu lassen, schon.
+
+## Wenn es nicht funktioniert
+
+- *Eine Seite lässt sich nicht zu einem Kurs hinzufügen.* Sie ist keine Lektion. Wählen Sie auf ihr zuerst **In Lektion umwandeln**.
+- *Zuweisungen fehlt auf der Seite des Kurses.* Nur Inhaber und Admins der Organisation und Inhaber des Arbeitsbereichs sehen es.
+- *„Diese Zuweisung hat begonnen.“* Ihr erster Durchgang ist vorbei. Nehmen Sie sie zurück und weisen Sie den Kurs neu zu.

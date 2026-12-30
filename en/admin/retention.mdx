@@ -1,0 +1,28 @@
+---
+title: "Decide how long data is kept"
+description: "Set how long the audit log, page versions, deleted files, notifications and recordings are kept."
+area: admin
+order: 80
+updated: 2026-12-30
+related: [admin/audit-and-support-access, admin/recordings-and-video]
+---
+
+Pages and files stay until someone deletes them. For what surrounds them you can set a time, after which it is deleted for good.
+
+Open **Organization settings → Data and retention → Data retention**. Admins see the settings; only owners change them.
+
+<Shot figure="rules" alt="The section Data retention: the audit log 365 days, pages' earlier versions 30 days, deleted files kept, notifications 90 days, and recordings' audio and video off, each with a Save button" />
+
+| What | At first | You can set |
+|---|---|---|
+| **The audit log** | 365 days | at least 90 days |
+| **Pages' earlier versions** | 30 days | up to 30 days |
+| **Deleted files not yet released** | kept | 1 to 365 days |
+| **Notifications** | 90 days | up to 90 days |
+| **Recordings' audio and video** | off | 30, 90 or 365 days |
+
+Enter the number of days and press **Save**. **Use the default** goes back to the value above.
+
+Every day, what is older is deleted. The audit log records that it happened. It cannot be brought back, so start with a longer time if you are unsure.
+
+A file that a page still uses is never deleted, even if the page is in the trash. The one exception is the rule for recordings: it removes the audio of a voice memo from its page and leaves the text.

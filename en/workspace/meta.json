@@ -1,7 +1,10 @@
 {
   "title": "Workspace",
   "pages": [
+    "home",
     "calendar",
-    "courses"
+    "events-and-meetings",
+    "courses",
+    "make-and-assign-courses"
   ]
 }

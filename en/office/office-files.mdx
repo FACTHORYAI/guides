@@ -1,0 +1,49 @@
+---
+title: "Work with Word, Excel and PowerPoint files"
+description: "Where to put office files, what the agent can read in them, and how to get its work back into a document."
+area: office
+order: 10
+updated: 2026-12-30
+related: [agent/attachments, files-and-sources/project-files, data/ask-about-tables]
+---
+
+You can keep Word, Excel and PowerPoint files in Facthory, find them by what is written in them, and ask the agent about them. The agent reads these files. It does not write in them.
+
+## Where to put a file
+
+| You want to | Put it here |
+|---|---|
+| Ask one question about a file | [Attach it to your message](/documentation/agent/attachments/) |
+| Keep it beside the text that explains it | On a page: drag it in, or type `/` and choose the attachment |
+| Share a set of files with your team, sorted in folders | In the project's [Files](/documentation/files-and-sources/project-files/) |
+| Turn a Word file into a page you can edit | Press **Import** at the bottom of the sidebar and choose Word |
+| Calculate with a spreadsheet | On a page. See [Ask about tables](/documentation/data/ask-about-tables/) |
+
+## What the agent can read
+
+| File | What it reads | What it does not see |
+|---|---|---|
+| Word (.docx, .doc), OpenDocument text, RTF | Headings, text, lists and tables | Pictures and layout |
+| PowerPoint (.pptx, .ppt), OpenDocument presentation | The text of the slides, in order | Pictures, drawings and animations |
+| Excel (.xlsx, .xls), OpenDocument spreadsheet, CSV | The content of the cells. On a page, with a seat that includes analytics, it can also calculate | Charts and macros |
+| PDF | The text and tables | A scan, which is only a picture |
+
+A file may be up to 32 MB. A file with a password cannot be read.
+
+Good questions are, for example: "Which delivery times does this offer promise?", "What differs between these two contracts?" or "Turn the minutes in this Word file into a page with the decisions and who does what."
+
+## Get a result into a document
+
+The agent writes its results on a [page](/documentation/agent/ask-auto-create/) or in the chat. From there:
+
+- Copy the text of a page and paste it into your document.
+- Export the page: open its **…** menu, choose **Export**, and pick a format such as HTML or Markdown.
+- Ask for a table as text with commas between the values, save it as a `.csv` file and open it in Excel.
+
+To change an existing Word or Excel file, ask the agent for the new wording or figures, and enter them in the file yourself.
+
+## If it does not work
+
+- *The agent says the file has no text.* It is a scan or a picture. Save it again with text recognition.
+- *The agent answers from an old version.* Both versions may be there. Delete the old one or name the file in your question.
+- *Figures from a spreadsheet are wrong.* Attach the file to a page, so that the agent calculates instead of reading, and keep one table on each sheet.

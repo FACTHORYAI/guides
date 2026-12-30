@@ -1,0 +1,59 @@
+---
+title: "Eine Tabelle in den Datenkatalog laden"
+description: "Bringen Sie CSV- oder Parquet-Exporte in eine Tabelle, von Hand oder nach Zeitplan."
+area: data
+order: 30
+updated: 2026-12-30
+flag: lake
+status: preview
+related: [data/data-catalog, data/who-may-read-a-table]
+---
+
+Sie haben einen Export aus einem anderen System und möchten, dass Personen und der Agent damit arbeiten. Hier steht, wie daraus eine Tabelle im [Datenkatalog](/de/documentation/data/data-catalog/) wird und wie Sie sie erneut laden.
+
+Dafür brauchen Sie **Datenkatalog** in der Seitenleiste; das wird schrittweise freigegeben.
+
+## Bevor Sie beginnen
+
+- **Format:** CSV, Parquet oder der Ordner einer Delta-Tabelle. Speichern Sie eine Excel-Datei zuerst als CSV.
+- **Rechte:** Inhaber und Admins legen Kataloge an. In einem Katalog oder Schema legt Schemas und Tabellen an, wer es ändern darf. Gäste können das nicht.
+- **Namen:** Kleinbuchstaben, Ziffern und Unterstriche, beginnend mit einem Buchstaben.
+
+## Die Tabelle anlegen
+
+1. Öffnen Sie **Datenkatalog**. Gibt es noch keinen Katalog, drücken Sie **Neuer Katalog**, geben Sie ihm einen Namen und drücken Sie **Katalog anlegen**.
+2. Öffnen Sie den Katalog, geben Sie unter **Neues Schema** einen Namen ein und drücken Sie **Schema anlegen**. Ein Schema fasst Tabellen zusammen, etwa nach Standort oder System.
+3. Öffnen Sie das Schema. Geben Sie unter **Neue Tabelle** einen Namen ein, wählen Sie bei **Die Exporte sind** das Format und drücken Sie **Tabelle anlegen**.
+
+Der Reiter **Ladevorgänge** der Tabelle öffnet sich. Sie ist noch leer.
+
+## Die Daten laden
+
+1. Drücken Sie unter **Eingang** auf **Dateien hinzufügen …** oder legen Sie die Dateien dort ab. Für eine Delta-Tabelle nehmen Sie **Ordner hinzufügen …**.
+2. Drücken Sie **Jetzt laden**.
+3. Verfolgen Sie den Ladevorgang unter **Läufe**. Steht dort **Fertig**, zeigt die **Übersicht** die Spalten und die ersten Zeilen.
+
+<Shot figure="loads" alt="Der Reiter Ladevorgänge der Tabelle kunden: die Schaltfläche Jetzt laden, der Eingang mit einer Datei und den Schaltflächen Dateien hinzufügen und Eingang leeren und der Zeitplan mit Abstand, Beginn und Zeitzone" />
+
+Mehrere Dateien im Eingang werden eine Tabelle, sie brauchen also dieselben Spalten.
+
+Ein Ladevorgang **ersetzt**, was in der Tabelle steht. Er fügt nichts hinzu. Bis er fertig ist, sehen alle weiter die alten Daten, und ein fehlgeschlagener Ladevorgang ändert nichts.
+
+## Nach Zeitplan erneut laden
+
+Kommt regelmäßig ein neuer Export, stellen Sie unter **Zeitplan** einen Abstand von stündlich bis wöchentlich ein, mit Beginn und Zeitzone, und drücken Sie **Zeitplan speichern**. Das Speichern startet den ersten Ladevorgang. **Pausieren** hält ihn eine Weile an, **Zeitplan entfernen** beendet ihn.
+
+Der Zeitplan lädt, was im Eingang liegt. Legen Sie den neuen Export vorher unter demselben Dateinamen dort ab; er ersetzt dann den alten.
+
+## Grenzen
+
+- Eine einzelne Datei darf bis etwa 1 GB groß sein. Teilen Sie einen größeren Export auf.
+- Jeder Ladevorgang verbraucht Rechenleistung. Die Kosten stehen beim Lauf.
+
+## Wenn es nicht funktioniert
+
+- *Ein Wert passt nicht zu den Spalten der Tabelle.* Eine Datei hat andere Spalten als die übrigen, oder es steht Text, wo eine Zahl hingehört. Berichtigen Sie den Export, fügen Sie ihn erneut hinzu und laden Sie.
+- *Eine Datei ist zu groß.* Teilen Sie den Export in kleinere Dateien auf.
+- *Die Rechenleistung der Organisation ist aufgebraucht.* Den Stand sieht ein Inhaber oder Admin unter [Nutzung](/de/documentation/admin/usage/).
+- *Ein geplanter Ladevorgang wartet.* Nach einem Fehler wartet Facthory, bevor es wieder versucht. **Jetzt laden** startet sofort.
+- *Sie finden **Neuer Katalog** nicht.* Nur Inhaber und Admins haben die Schaltfläche.
