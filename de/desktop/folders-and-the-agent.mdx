@@ -1,0 +1,57 @@
+---
+title: "Dem Agenten einen Ordner auf Ihrem Computer geben"
+description: "Verbinden Sie einen Ordner mit einem Projekt, damit der Agent die Dateien darin lesen, ändern und neue anlegen kann."
+area: desktop
+order: 30
+updated: 2026-12-30
+related: [desktop/install, desktop/agent-in-the-browser, agent/ask-auto-create]
+---
+
+In der Desktop-App kann der Agent mit Dateien auf Ihrem Computer arbeiten: zwei Angebote vergleichen, einen Ordner mit Messwerten sortieren, eine Zusammenfassung als Datei schreiben. Für jedes Projekt wählen Sie einen Ordner.
+
+Sie brauchen die [Desktop-App](/de/documentation/desktop/install/) und einen Platz mit Agent.
+
+## Einen Ordner verbinden
+
+1. Wählen Sie im Menü **Facthory** den Eintrag **Project Folders…** (Projektordner).
+2. Drücken Sie neben dem Projekt auf **Ordner wählen…** und suchen Sie einen Ordner aus. Jeder Ordner gehört zu einem Projekt.
+3. Drücken Sie **Agent auf diesem Computer**. Ein zweites Fenster öffnet sich.
+
+<Shot figure="folders" alt="Das Fenster für Projektordner, auf Englisch: das Projekt Launch plan ohne Ordner mit der Schaltfläche Choose folder und darunter die Schaltflächen Back und Agent on this computer" />
+
+Später öffnen Sie dieses Fenster direkt über **Agent on This Computer…** im Menü. **Ändern…** wählt einen anderen Ordner, **Entfernen** löst die Verbindung. Ihre Dateien bleiben, wo sie sind.
+
+## Um etwas bitten
+
+Wählen Sie im Fenster das Projekt und schreiben Sie, was Sie möchten, zum Beispiel: „Lesen Sie die drei Angebote in diesem Ordner und erstellen Sie eine Tabelle mit Preis, Lieferzeit und Gewährleistung. Speichern Sie sie als vergleich.csv.“
+
+Der Agent nennt in seiner Antwort die Dateien, die er angelegt hat. Ein Klick öffnet ein Dokument, eine Tabelle, ein PDF oder ein Bild im gewohnten Programm. Andere Dateien werden nur im Finder oder Explorer gezeigt.
+
+Er liest PDF-, Word-, PowerPoint-, Excel-, OpenDocument-, RTF-, EPUB- und Textdateien bis 32 MB. Er schreibt Text-, Markdown- und CSV-Dateien. Ein Werkzeug, um Word-, Excel- oder PowerPoint-Dateien zu erstellen, hat er nicht; siehe [Office-Dateien](/de/documentation/office/office-files/).
+
+## Was er darf
+
+| Was | Wo und wann |
+|---|---|
+| Dateien ändern | Nur in dem Ordner, den Sie gewählt haben |
+| Dateien lesen | Im Ordner und an anderen Stellen Ihres Computers, die Sie lesen können. Nicht dort, wo Passwörter, Anmeldungen und Browserdaten liegen |
+| Befehle auf Dateien ausführen | Auf macOS und Linux, ohne Zugang zum Netz. Unter Windows führt er keine aus |
+| Websites benutzen | In einem eigenen Browser, und er fragt vorher. Siehe [Den Agenten eine Website benutzen lassen](/de/documentation/desktop/agent-in-the-browser/) |
+
+Ein neuer Chat beginnt mit **Fragen**: Bevor der Agent eine Datei schreibt oder einen Befehl ausführt, zeigt eine Karte, was er vorhat, und Sie drücken **Freigeben** oder **Ablehnen**. In **Auto** arbeitet er im Ordner, ohne zu warten. Keiner der Modi erweitert, was die Tabelle erlaubt.
+
+Was der Agent liest, geht an das Modell, das Sie gewählt haben, wie in jedem Chat.
+
+## Gut zu wissen
+
+- Behalten Sie eine Kopie von Dateien, die Sie nicht ersetzen können. Eine geänderte Datei hat hier keinen Verlauf, anders als eine Seite.
+- Dieser Agent arbeitet mit Dateien. Ihre Seiten kennt er nicht. Fragen Sie dafür den Agenten im Hauptfenster.
+- Diese Chats bleiben auf diesem Computer. Im Browser finden Sie sie nicht.
+- Sie verbrauchen Rechenleistung wie jeder andere Chat.
+
+## Wenn es nicht funktioniert
+
+- *„Der Agent auf diesem Computer läuft noch nicht.“* Nach dem Start der App braucht er einen Moment. Versuchen Sie es noch einmal.
+- *„Dieser Ordner ist schon der Ordner von …“* Wählen Sie einen anderen Ordner, oder entfernen Sie ihn zuerst beim anderen Projekt.
+- *„Noch hat kein Projekt einen Ordner auf diesem Computer.“* Verbinden Sie einen wie oben beschrieben.
+- *Der Agent sagt, er dürfe irgendwo nicht schreiben.* Die Stelle liegt außerhalb des Ordners. Kopieren Sie die Datei hinein.

@@ -1,0 +1,57 @@
+---
+title: "Give the agent a folder on your computer"
+description: "Connect a folder to a project so that the agent can read the files in it, change them and make new ones."
+area: desktop
+order: 30
+updated: 2026-12-30
+related: [desktop/install, desktop/agent-in-the-browser, agent/ask-auto-create]
+---
+
+In the desktop app the agent can work with files on your computer: compare two offers, sort a folder of measurements, write a summary as a file. You choose one folder for each project.
+
+You need the [desktop app](/documentation/desktop/install/) and a seat that includes the agent.
+
+## Connect a folder
+
+1. In the **Facthory** menu, choose **Project Folders…**.
+2. Next to the project, press **Choose folder…** and pick a folder. Each folder belongs to one project.
+3. Press **Agent on this computer**. A second window opens.
+
+<Shot figure="folders" alt="The window Project folders: the project Launch plan with no folder yet and the button Choose folder, and below it the buttons Back and Agent on this computer" />
+
+Later you open that window directly with **Agent on This Computer…** in the menu. **Change…** picks another folder, and **Remove** ends the connection. Your files stay where they are.
+
+## Ask for something
+
+Choose the project in the window and write what you want, for example: "Read the three offers in this folder and make a table with price, delivery time and warranty. Save it as comparison.csv."
+
+The agent names the files it made in its answer. A click opens a document, table, PDF or picture in its usual program. Other files are only shown in the Finder or the Explorer.
+
+It reads PDF, Word, PowerPoint, Excel, OpenDocument, RTF, EPUB and text files up to 32 MB. It writes text, Markdown and CSV files. It has no tool for making Word, Excel or PowerPoint files; see [Office files](/documentation/office/office-files/).
+
+## What it may do
+
+| What | Where and when |
+|---|---|
+| Change files | Only in the folder you chose |
+| Read files | In the folder, and elsewhere on your computer where you can read. Not where passwords, sign-ins and browser data are kept |
+| Run commands on files | On macOS and Linux, without access to the network. On Windows it runs none |
+| Use websites | In a browser of its own, and it asks first. See [Let the agent use a website](/documentation/desktop/agent-in-the-browser/) |
+
+A new chat starts in **Ask**: before the agent writes a file or runs a command, a card shows what it is about to do, and you press **Approve** or **Reject**. In **Auto** it works in the folder without waiting. Neither mode widens what the table allows.
+
+What the agent reads is sent to the model you chose, as in every chat.
+
+## Good to know
+
+- Keep a copy of files you cannot replace. A changed file has no history here, unlike a page.
+- This agent works with files. It does not know your pages. For those, ask the agent in the main window.
+- These chats stay on this computer. You do not find them in the browser.
+- They use compute like every other chat.
+
+## If it does not work
+
+- *"The agent on this computer is not running yet."* It needs a moment after the app starts. Try again.
+- *"That folder is already the folder of …"* Choose another folder, or remove it from the other project first.
+- *"No project has a folder on this computer yet."* Connect one as described above.
+- *The agent says it may not write somewhere.* The place is outside the folder. Copy the file into it.

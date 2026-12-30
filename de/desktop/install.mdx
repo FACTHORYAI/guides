@@ -1,0 +1,47 @@
+---
+title: "Die Desktop-App installieren und anmelden"
+description: "Richten Sie Facthory auf macOS, Windows oder Linux ein und verbinden Sie es mit Ihrer Organisation."
+area: desktop
+order: 10
+updated: 2026-12-30
+related: [desktop/work-offline, desktop/folders-and-the-agent, account/sign-in]
+---
+
+Die Desktop-App zeigt denselben Arbeitsbereich wie Ihr Browser. Zwei Dinge kommen hinzu, die der Browser nicht kann: Ihre Seiten öffnen sich ohne Verbindung, und der Agent kann mit Dateien in einem Ordner auf Ihrem Computer arbeiten.
+
+## Was Sie brauchen
+
+| System | Version | Download |
+|---|---|---|
+| macOS | 12 oder neuer | Disk-Image, für Apple Silicon oder für Intel |
+| Windows | 10 oder neuer, 64 Bit | Setup-Programm (empfohlen) oder der Windows Installer für Administratoren |
+| Linux | Zum Beispiel Ubuntu 22.04 oder Debian 12, oder neuer | `.deb`-Paket |
+
+Außerdem müssen Sie Mitglied einer Organisation in Facthory sein. Sind Sie das nicht, [registrieren Sie sich](/de/documentation/account/sign-up/) zuerst.
+
+## Installieren
+
+1. Öffnen Sie die [Download-Seite](/de/download/) und wählen Sie Ihr System.
+2. Öffnen Sie die Datei. Ziehen Sie Facthory auf dem Mac in **Programme**. Folgen Sie unter Windows dem Setup-Programm; es braucht keinen Administrator. Öffnen Sie das Paket unter Linux mit Ihrer Softwareverwaltung.
+3. Starten Sie **Facthory**.
+
+## Verbinden und anmelden
+
+1. Die App fragt nach der **Adresse der Organisation**. Das ist die Adresse, unter der Sie Facthory im Browser öffnen, zum Beispiel `acme.facthory.com`. Tippen Sie sie ein und drücken Sie **Verbinden**.
+2. Wählen Sie Google oder Microsoft wie im Browser. Die Anmeldung öffnet sich in Ihrem Browser.
+3. Melden Sie sich dort an. Die App öffnet danach von selbst Ihren Arbeitsbereich.
+
+<Shot figure="connect" alt="Das erste Fenster der App, auf Englisch: Connect to your organization, mit dem Feld für die Adresse der Organisation und der Schaltfläche Connect" />
+
+Sie bleiben angemeldet, wenn Sie die App schließen. Für eine andere Organisation wählen Sie im Menü **Facthory** den Eintrag **Switch Organization…** (Organisation wechseln).
+
+## Updates
+
+Die App sucht nach neuen Versionen, lädt sie im Hintergrund und installiert sie, wenn Sie sie beenden.
+
+## Wenn es nicht funktioniert
+
+- *„Unter … antwortet nichts.“* Prüfen Sie die Adresse auf Tippfehler und Ihre Verbindung. Kopieren Sie sie im Zweifel aus dem Browser.
+- *„… ist keine Facthory-Organisation.“* Sie haben die Adresse einer anderen Website eingegeben. Gebraucht wird die, unter der sich Ihr Arbeitsbereich öffnet.
+- *Der Browser öffnet sich nicht, oder Sie haben ihn geschlossen.* Drücken Sie **Erneut versuchen**.
+- *„Die Anmeldung ist nicht abgeschlossen“*. Sie haben ein Konto gewählt, das kein Mitglied ist, oder abgebrochen. Drücken Sie **Zur Anmeldung** und wählen Sie Ihr Arbeitskonto.
