@@ -1,0 +1,58 @@
+---
+title: "Anhänge und Verweise"
+description: "Geben Sie dem Agenten ein Bild, verweisen Sie mit @ auf eine Seite und sehen Sie, was er aus einer Datei lesen kann."
+area: agent
+order: 40
+updated: 2026-12-30
+related: [agent/overview, files-and-sources/project-files, office/office-files]
+---
+
+Der Agent liest ohnehin die Seiten und Dateien, die Sie lesen dürfen. Meist müssen Sie nur sagen, welche Sie meinen. Hängen Sie ein Bild an, wenn das, wonach Sie fragen, noch nicht in Facthory liegt.
+
+## Auf eine Seite oder ein Projekt verweisen
+
+1. Tippen Sie `@` in das Nachrichtenfeld. Eine Liste zeigt Ihre Seiten und Projekte und Ihre eigenen Chats.
+2. Tippen Sie weiter, um sie einzugrenzen, und wählen Sie mit der Eingabetaste.
+3. Schreiben Sie Ihren Satz zu Ende: „Vergleichen Sie @Lieferbedingungen mit @Lieferbedingungen 2025.“
+
+Der Agent liest die genannte Seite, bevor er antwortet. Nennen Sie ein Projekt, sieht er dessen Seiten und Dateien durch. Nennen Sie einen Chat, kann er aufgreifen, was dort gesagt wurde.
+
+Fragen Sie im Panel neben einer Seite, brauchen Sie das `@` nicht: Der Agent [kennt die Seite](/de/documentation/agent/page-awareness/) und den Text, den Sie markiert haben.
+
+## Ein Bild anhängen
+
+1. Drücken Sie im Nachrichtenfeld auf „+“ und wählen Sie **Datei**, oder ziehen Sie das Bild hinein, oder fügen Sie es ein.
+2. Schreiben Sie, was Sie dazu wissen möchten.
+3. Senden Sie die Nachricht.
+
+- Möglich sind PNG, JPEG, GIF und WebP.
+- Eine Nachricht nimmt bis zu 8 Bilder auf. Ein großes Foto wird vor dem Senden verkleinert, sehr feine Schrift kann dabei verloren gehen. Hängen Sie dann einen Ausschnitt der wichtigen Stelle an.
+- Was Sie anhängen, bleibt beim Chat und zählt zum Speicher für Anhänge, den Ihr Platz enthält. Es wird gelöscht, wenn Sie den Chat löschen.
+
+Ein Bild, das schon auf einer Seite steht, müssen Sie nicht hochladen: Markieren Sie es und wählen Sie **Agent fragen**, dann **Beschreiben**.
+
+## Jede andere Datei
+
+Das Nachrichtenfeld nimmt nur Bilder an. Ein Dokument oder eine Tabelle legen Sie dorthin, wohin sie gehört, und der Agent liest sie dort:
+
+- **Auf eine Seite**: Ziehen Sie die Datei in die Seite.
+- **In ein Projekt**: Laden Sie sie in [die Dateien des Projekts](/de/documentation/files-and-sources/project-files/) hoch.
+
+Dann fragen Sie mit ihrem Namen: „Fassen Sie das PDF auf @Lieferantenaudit zusammen.“
+
+| Datei | Was der Agent liest |
+| --- | --- |
+| PDF, Word, PowerPoint, OpenDocument, RTF, EPUB | Den Text, als ein Dokument. Bilder darin bleiben außen vor. |
+| Text und Markdown | Den Text. |
+| CSV, Excel, Parquet auf einer Seite | Eine Tabelle, mit der er rechnen kann, auf einem Platz mit Analysen. |
+| CSV, Excel in den Dateien eines Projekts | Den Inhalt als Text. |
+| PNG, JPEG, GIF, WebP auf einer Seite | Das Bild, wenn Sie danach fragen. |
+
+Gelesen werden Dokumente bis 32 MB. Eine neue Datei wird erst vorbereitet; bis sie bereit ist, sagt der Agent das. Fragen Sie nach ein, zwei Minuten noch einmal.
+
+## Wenn es nicht funktioniert
+
+- *„Senden fehlgeschlagen. Die Nachricht ist zu groß.“* Entfernen Sie ein Bild oder kürzen Sie den Text.
+- *Der Agent sagt, er könne ein PDF nicht lesen.* Wahrscheinlich ist die Datei ein Scan, also ein Bild von Text. Aus Scans liest Facthory keinen Text. Nehmen Sie ein PDF mit echtem Text, oder hängen Sie die Seite als Bild an.
+- *Eine Datei ist mit einem Kennwort geschützt.* Speichern Sie eine Kopie ohne Kennwort.
+- *Die Seite steht nach `@` nicht in der Liste.* Sie haben vielleicht keinen Zugriff darauf, oder sie liegt in einem anderen Arbeitsbereich.

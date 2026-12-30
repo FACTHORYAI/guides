@@ -1,0 +1,64 @@
+---
+title: "Ask, Auto and Create"
+description: "Choose whether the agent waits for your approval before it writes, and read what an approval covers."
+area: agent
+order: 20
+updated: 2026-12-30
+related: [agent/overview, app-builder/create-mode]
+---
+
+The picker beside the send button sets how the agent works in this chat. A new chat starts in **Ask**.
+
+<Shot figure="picker" alt="The mode picker open over the message box, listing Ask, Auto and Create with a line of explanation under each" />
+
+| Mode | What the agent does |
+| --- | --- |
+| **Ask** | It waits for your approval before it writes a page, a database, a mail draft or a file. |
+| **Auto** | It writes in Facthory without waiting. What leaves Facthory or costs extra still asks: see below. |
+| **Create** | For things you keep: apps, reports, pages, lessons and courses. It asks before it writes a page. |
+
+You can switch between Ask and Auto at any time, also in the middle of a chat. Create needs a chat of its own, so choosing it in a running chat offers to continue in a new one: see [Create mode](/documentation/app-builder/create-mode/).
+
+## Answer an approval
+
+When the agent wants to write, it stops and a card says **Approval needed**. The card names what will be written, where, and who will be able to read it.
+
+<Shot figure="approval" alt="The card Approval needed: write a page tagged Defect into this workspace, with the note that everyone who can read the workspace will be able to read the page, and the buttons Reject, Approve and Approve all in this chat" />
+
+- **Approve** lets the agent do this one thing.
+- **Reject** stops it. Nothing is written, and the agent goes on without it.
+- **Approve all in this chat** approves this and switches the chat to Auto.
+
+A chat that waits for you is marked **Approval** in the list of chats, and the round agent button counts it.
+
+## What always asks
+
+These wait for your approval in every mode, because they reach other people, or a site outside Facthory:
+
+- sending a mail or a calendar invitation, and any change to an event in your calendar;
+- writing an invoice;
+- running code that may use the network;
+- opening a page on a website for the first time in a chat. The card shows the whole address. After you approve, the agent may read other pages of that site in this chat.
+
+## Changes to a page
+
+When you ask the agent to change a page, it does not write into it. It proposes the changes, and the chat shows a card **Proposed changes to …**. Choose **Review in page**: every change stands in the page beside the text it replaces.
+
+<Shot figure="review" alt="A page with the agent's proposed changes in it: each stands under the line it changes with the buttons Accept and Reject, and one line that someone changed since offers Apply anyway" />
+
+- **Accept** and **Reject** decide one change, **Accept all** and **Reject all** decide the rest.
+- If someone changed a line after the agent read it, that change is held back and says so. **Apply anyway** applies it all the same.
+- Until you accept, nobody else sees anything of it.
+
+## Plan first
+
+For a larger task, press "+" in the message box and choose **Plan**. The agent reads and searches, then shows you a plan. Until you approve the plan, nothing is written or sent.
+
+**Goal**, in the same menu, lets the agent work toward an aim over several rounds without a message from you in between. It stops after five rounds at the latest. Approvals apply as in any chat.
+
+## If it does not work
+
+- *The agent wrote without asking.* The chat is in Auto. Set the picker back to **Ask**.
+- *"Create asks before it writes."* In a Create chat you cannot switch the asking off.
+- *"Your answer was not sent."* Press the button again. The agent waits until your answer arrives.
+- *Approve all in this chat is missing.* The card is one of those that always ask.

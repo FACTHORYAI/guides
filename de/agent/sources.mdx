@@ -1,0 +1,44 @@
+---
+title: "Wie eine Antwort ihre Quellen nennt"
+description: "Sehen Sie, auf welche Seiten, Dateien und Websites sich eine Antwort stützt, und prüfen Sie sie mit einem Klick."
+area: agent
+order: 30
+updated: 2026-12-30
+related: [agent/overview, knowledge/what-is-indexed]
+---
+
+Der Agent verlinkt die Seiten, auf die er sich stützt, im Text seiner Antwort. Ein Klick auf einen Link öffnet die Seite, und Sie können den Satz an seiner Quelle prüfen.
+
+## Wie eine Quelle aussieht
+
+- **Eine Seite Ihres Arbeitsbereichs** ist ein Link mit dem Titel der Seite. Er öffnet die Seite in der App. Eine Seite eines anderen Arbeitsbereichs öffnet sich dort.
+- **Eine Datei**, die an eine Seite angehängt ist oder in den Dateien eines Projekts liegt, wird mit ihrer Seite oder ihrem Projekt genannt.
+- **Eine Website** ist ein Link auf ihre Adresse. Bevor er sich öffnet, fragt Facthory: „Externen Link öffnen?“ zeigt, wohin der Link führt.
+- **Eine Aufnahme**, sofern Ihre Organisation [Aufnahmen](/de/documentation/media/recordings/) hat, wird mit Titel und Zeit genannt, zum Beispiel „Umrüsten der Linie, 12:34“. Der Link öffnet sie an dieser Sekunde.
+
+Wetter, Orte und Kartendaten nennen den Dienst, von dem sie kommen.
+
+## Nach der Quelle fragen
+
+Sie können den Agenten bitten, zu zeigen, worauf er sich stützt:
+
+- „Auf welcher Seite steht das? Zitieren Sie den Satz.“
+- „Antworten Sie nur aus der Seite Lieferbedingungen.“
+
+Um dem Agenten schon vor der Frage eine Seite zu nennen, tippen Sie `@` und wählen sie aus. Siehe [Anhänge und Verweise](/de/documentation/agent/attachments/).
+
+## Recherche mit Quellen von Anfang bis Ende
+
+Für eine Frage, die einen Bericht braucht, geben Sie `/research` und Ihre Frage ein. Der Agent sucht in Ihren Seiten und im Web und schreibt eine Seite. Der Bericht wird geprüft, bevor er geschrieben wird: Eine Aussage ohne Quelle oder ein Link, den der Agent nicht selbst gefunden hat, geht an ihn zurück. Die Seite geben Sie frei wie jede andere.
+
+## Was der Agent weglässt
+
+- Er antwortet aus dem, was **Sie** lesen dürfen. Zwei Personen können dieselbe Frage stellen und verschiedene Antworten erhalten, weil sie auf verschiedene Seiten Zugriff haben.
+- Enthalten die Seiten keine Antwort, sagt er das oder sucht im Web. Webquellen sind Links auf die Website, sodass Sie sie von Ihren eigenen Seiten unterscheiden können.
+- E-Mails kommen nur aus dem Postfach, das Sie selbst verbunden haben. Kein anderer Agent liest es.
+
+## Wenn etwas nicht stimmt
+
+- *Die Antwort hat keinen Link.* Fragen Sie „Woher kommt das?“. Eine Antwort ohne Quelle ist allgemeines Wissen des Modells, und Sie sollten sie prüfen.
+- *Eine Quelle ist veraltet.* Berichtigen Sie die Seite. Der Agent liest Seiten, wie sie jetzt sind.
+- *Der Agent hat eine Datei nicht gefunden.* Eine neue Datei wird erst vorbereitet, das kann einige Minuten dauern. Scans ohne Text enthalten nichts, was der Agent durchsuchen könnte.

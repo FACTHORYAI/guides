@@ -1,0 +1,65 @@
+---
+title: "What the agent can do"
+description: "Ask the agent about your workspace, let it write pages with your approval, and keep your chats in order."
+area: agent
+order: 5
+updated: 2026-12-30
+related: [agent/ask-auto-create, agent/sources, agent/attachments, agent/models]
+---
+
+The agent answers questions from your workspace and works in it: it reads the pages and files you may read, writes pages you approve, and searches the web when your pages hold no answer. It never reads more than you may read yourself.
+
+## Start a chat
+
+There are three ways in. All of them reach the same agent.
+
+- **Agent** in the sidebar opens the agent's own page, with your chats on the left. The "+" beside it starts a new chat.
+- **The round button** at the lower right of the app, or **Ctrl J** (**⌘ J** on a Mac), opens the agent beside what you are looking at. A number on the button says how many chats wait for an answer from you.
+- **From a page**: open the **Agent** tab in the right sidebar, select text and choose **Ask agent**, or press the space bar on an empty line. The agent then [knows which page you mean](/documentation/agent/page-awareness/).
+
+Write your question and send it. The agent answers in the language you write in. While it works you see its steps; when it needs a decision from you, it stops and asks.
+
+<Shot figure="beside-a-page" alt="A page open in the app with the agent beside it: the Agent tab of the right sidebar with the words Ask about your workspace and the workspace it works in" />
+
+## What to ask for
+
+| You want | What happens |
+| --- | --- |
+| An answer from your pages and files | The agent searches the pages and project files you may read, answers, and links [the pages it used](/documentation/agent/sources/). |
+| An answer from the web | It searches the web when your pages hold none. Before it opens a page on a site for the first time in a chat, it asks you. |
+| A new page, a database on a page, a change to a page | It asks before it writes, or shows the change in the page for you to accept. See [Ask, Auto and Create](/documentation/agent/ask-auto-create/). |
+| A research report | Type `/research` and your question. The report is a page in which every finding links to its source. |
+| A chart or a figure from a table | It reads the CSV, Excel and Parquet files and the databases on your pages. Needs a seat with analytics. See [Ask about a table](/documentation/data/ask-about-tables/). |
+| Mail and calendar work | It finds a thread, drafts a reply or proposes a meeting, once you have [connected your Microsoft 365 account](/documentation/files-and-sources/microsoft-365-mail-and-calendar/). Needs a seat with mail. |
+| A calculation | It runs code in a closed environment of its own. Needs a seat that includes running code. |
+| A lesson, or a procedure from a recording | On a page, choose **Turn into lesson**; on the page of a screen recording, **Turn into SOP**. |
+| An app or a report you keep | Start the chat in [Create](/documentation/app-builder/create-mode/). |
+
+What your seat includes is on the [pricing page](/pricing/).
+
+## What it does not do
+
+- It does not send mail or an invitation without your approval of that one message.
+- It does not make or change Word, Excel and PowerPoint files. See [Office files and the agent](/documentation/office/office-files/) for what it can read.
+- It cannot approve its own requests or switch itself to Auto. Only you can.
+- It can be wrong. The line under the message box says so: check important information and the sources it names.
+
+## Keep your chats in order
+
+Your chats are yours: nobody else opens them. On the agent's page they are listed by workspace. Point at one and open its "…" menu:
+
+- **Pin session** keeps it at the top, **Rename** gives it a name, **Archive session** takes it out of the list.
+- **Fork session** makes a copy that goes its own way from here. The first chat stays as it is.
+- **Delete chat** deletes it for good. It cannot be restored.
+
+To keep a chat outside Facthory, press "+" in the message box and choose **Export**: you get the conversation as a Markdown file.
+
+A chat that grows long fills the model's context. The small ring in the message box shows how full it is. **Compact**, in the same "+" menu, shortens the older part so that you can go on.
+
+## If it does not work
+
+- *"You have as many chats open as your seat allows."* A Core seat runs 2 chats at the same time, Pro 5 and Scale 10. Delete a chat you no longer need, or wait until one has finished.
+- *"Couldn't send. Your seat does not include the agent."* Ask an owner or admin for a seat that does.
+- *"Step limit reached."* One message may take 60 steps. Send another message and the agent goes on.
+- *"The model provider is busy right now."* Facthory has already waited and tried again. Send your message again in a minute.
+- *The agent says it finds nothing.* It sees only what you may read. Ask the owner of the workspace or project for access.

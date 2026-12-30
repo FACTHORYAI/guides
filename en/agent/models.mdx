@@ -1,0 +1,50 @@
+---
+title: "Models, thinking effort and cost"
+description: "Choose the agent's model and how much it thinks, and read what each choice costs relative to the cheapest."
+area: agent
+order: 50
+updated: 2026-12-30
+flag: reasoning-effort
+status: preview
+related: [agent/overview, admin/usage]
+---
+
+The name beside the "+" in the message box is the model that answers. You can change it for each chat. Every answer uses compute, and the choice of model and effort decides how much.
+
+## Choose a model
+
+1. Press the model's name in the message box.
+2. Open **Model** and choose one.
+
+The list holds the models your organization and your seat have. A seat without reasoning models shows fewer. Your choice stays with the chat.
+
+## Choose the thinking effort
+
+**Effort** is being released step by step and carries a **Preview** badge. Until your organization has it, the menu shows only the model.
+
+Some models can think before they answer. In the same menu, **Effort** sets how much:
+
+<Shot figure="effort" alt="The effort menu with the entries Off, Low, High and Max, each with its cost relative to the cheapest choice" />
+
+- **Off** answers right away. It is the choice for looking something up, a summary or a short text.
+- **Low** and **High** give the model room to think. Use them when an answer depends on several steps, such as a comparison or a calculation.
+- **Max** thinks longest and costs most.
+
+Not every model offers all four, and some cannot turn thinking off.
+
+## What the figure means
+
+A figure such as "≈ 7.3×" says what one step costs compared with the cheapest combination of model and effort your organization can choose. The cheapest is marked **Cheapest**. The circle with the "i" beside it explains the figure in words.
+
+- The figure compares prices. The real cost of an answer depends on how much the agent reads and writes.
+- Changing the model or the effort in the middle of a chat makes the next step a little dearer, once, because the model reads the chat again.
+- A long chat costs more per answer than a short one, because each step reads it. Start a new chat for a new subject.
+
+What an answer used is behind the small gauge under it. What you have left this month is in your account settings under **Compute**, and what you used under **Your usage**.
+
+## If it does not work
+
+- *"Your organization's compute credit is used up."* Ask an owner to add more. If the dialog says that the effort made the request too large, choose a lower one and send again.
+- *"Your included compute is spent."* Your seat's compute for this period is used. Choose **Turn on** in the dialog to go on with on-demand use, up to a budget you set, or **Ask an admin** where your organization has turned it off.
+- *"This model is no longer available to your organization."* Choose another in the menu.
+- *Effort is missing.* The model does not offer it, or the preview is not on for your organization.
