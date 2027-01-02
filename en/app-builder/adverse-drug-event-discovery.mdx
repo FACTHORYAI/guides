@@ -46,7 +46,7 @@ Each row is a drug and an event that at least one text ties together. A pair is 
 <Shot figure="pairs" alt="The table of drug and event pairs with the columns reports, ROR, 95 % from, 95 % to, zero cell, enough reports and above expected; lisinopril and dry cough is first and selected" />
 
 - **Reports** is the number of texts that tie this drug to this event.
-- **ROR**, the reporting odds ratio, says how much more often the event is among this drug's pairs than among those of all other drugs. 1 means no difference.
+- **ROR**, the reporting odds ratio, compares the odds of the event among this drug's pairs with the odds among the pairs of all other drugs. 1 means no difference. It is not "times as often": dry cough is in 34 % of lisinopril's pairs and in 1.2 % of all others, about 29 times as often, while the ratio is 43.52.
 - **95 % from** and **95 % to** are the limits of its confidence interval. With few reports the interval is wide: metoprolol and cold hands have a ratio of 96 from 4 reports, and an interval from 16.31 to 565.14.
 - **Above expected** means that the whole interval is above 1.
 
@@ -62,7 +62,7 @@ For lisinopril and dry cough they are 23 (this pair), 44 (lisinopril with anothe
 
 ## Read the texts behind it
 
-Under the counts are the texts themselves, with the drug and the event marked and how the event was reported. The heading of each text says how many are shown: "10/23" means 10 of 23. Up to 10 are shown for the pair, for the drug with other events and for the event with other drugs.
+Under the counts are the texts themselves, with the drug and the event marked and how the event was reported. The heading of each text says how many are shown: "10/23" means 10 of 23. Up to 10 are shown for the pair. A pair with a ratio also shows up to 10 of the drug with other events and up to 10 of the event with other drugs.
 
 ## Decide what counts
 

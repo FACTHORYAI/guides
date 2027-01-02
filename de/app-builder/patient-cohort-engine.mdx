@@ -9,7 +9,7 @@ status: preview
 related: [app-builder/solution-apps, app-builder/adverse-drug-event-discovery]
 ---
 
-Die Patientenkohorten-Engine ist eine [Lösungs-App](/de/documentation/app-builder/solution-apps/). Sie listet die Patienten auf, in deren klinischen Notizen ein Arzneimittel und auch ein damit wechselwirkendes vorkommt, und zeigt die Worte in der Notiz, die das belegen. Das Beispiel ist Warfarin, ein Blutverdünner, mit entzündungshemmenden Schmerzmitteln (NSAR) wie Ibuprofen und Naproxen.
+Die Patientenkohorten-Engine ist eine [Lösungs-App](/de/documentation/app-builder/solution-apps/). Sie listet die Patienten auf, in deren klinischen Notizen ein Arzneimittel und auch ein damit wechselwirkendes vorkommt, und zeigt zu jedem Patienten die Notizen, mit den dort gefundenen Wörtern markiert. Das Beispiel ist Warfarin, ein Blutverdünner, mit entzündungshemmenden Schmerzmitteln (NSAR) wie Ibuprofen und Naproxen.
 
 Die Schritte unten verwenden die Beispieldaten der Lösung: 139 erfundene Notizen zu 48 Patienten. Kein echter Patient kommt darin vor. Die Notizen sind auf Englisch.
 
@@ -47,7 +47,7 @@ Unter **Kriterien dieser Ausführung** stehen das Arzneimittel, nach dem Sie fra
 
 Zum Ändern geben Sie ein anderes Hauptarzneimittel ein, fügen ein wechselwirkendes Arzneimittel hinzu, indem Sie seinen Namen tippen und Enter drücken, oder entfernen eines mit seinem Kreuz. Drücken Sie dann **Mit diesen Kriterien ausführen**.
 
-Ein Arzneimittel passt, wenn sein Name das Getippte enthält, ohne Rücksicht auf Groß- und Kleinschreibung. `statin` findet also jedes Arzneimittel mit „statin“ im Namen. Die App weiß nicht, welche Arzneimittel zu einer Wirkstoffklasse gehören: Sie sucht die Namen, die Sie aufführen.
+Die App vergleicht das Getippte nur mit einem Namen, dem Wirkstoffnamen in der Arzneimittelzeile. Ein Arzneimittel passt, wenn dieser Name Ihren Text enthält, ohne Rücksicht auf Groß- und Kleinschreibung. Im Beispiel findet der Handelsname Coumadin deshalb nichts: Geben Sie warfarin ein. `statin` findet jeden Wirkstoffnamen mit „statin“ darin. Die App weiß nicht, welche Arzneimittel zu einer Wirkstoffklasse gehören: Sie sucht die Namen, die Sie aufführen.
 
 ## Lesen, wie sich die Kohorte verengt
 
@@ -61,21 +61,25 @@ Ein Patient gehört zur Kohorte, wenn beide Arzneimittel in seinen Notizen vorko
 
 ## Sehen, wer dazugehört
 
-Darunter teilen Diagramme die Kohorte nach wechselwirkendem Arzneimittel, nach Monat und nach Altersgruppe und Geschlecht auf, und ein Graph zeichnet, welcher Patient welches Arzneimittel nimmt. Dann listet eine Tabelle die Ereignisse: eine Zeile je Datum, an dem eine Notiz das Hauptarzneimittel bei einem Patienten der Kohorte zeigt. Im Beispiel sind es 9 Zeilen für die Patienten 10001 (Ibuprofen), 10002 (Naproxen) und 10007 (Ibuprofen).
+Darunter teilen Diagramme die Kohorte nach wechselwirkendem Arzneimittel, nach Monat und nach Altersgruppe und Geschlecht auf. Dann listet eine Tabelle die Ereignisse: eine Zeile je Patient, Datum und passendem Arzneimittel. Im Beispiel sind es 9 Zeilen für die Patienten 10001 (Ibuprofen), 10002 (Naproxen) und 10007 (Ibuprofen). Unter der Tabelle zeichnet ein Graph, welche Patienten mit welchen Arzneimitteln verbunden sind, und zuletzt kommen die Notizen.
 
 <Shot figure="matches" alt="Die Tabelle der Ereignisse, älteste zuerst, mit Patienten-ID, Datum, Hauptarzneimittel und wechselwirkenden Arzneimitteln; die vier Zeilen des Patienten 10002 sind ausgewählt" />
 
 ## Jeden Patienten in den Notizen prüfen
 
-Drücken Sie auf eine Zeile der Tabelle. Unter **Wo die Notizen die Kohorte belegen** erscheinen die Notizen, die diesen Patienten in die Kohorte bringen. Die Arzneimittel und ihre Stärken sind markiert und nummeriert.
+Drücken Sie auf eine Zeile der Tabelle. Unter **Wo die Notizen die Kohorte belegen** erscheinen die Notizen, die diesen Patienten in die Kohorte bringen. Die dort gefundenen Arzneimittel und Stärken sind markiert und nummeriert.
 
 <Shot figure="notes" alt="Zwei Notizen des Patienten 10002, in denen Coumadin, dessen Stärke, Naproxen und dessen Stärke markiert sind, mit einer nummerierten Liste, wofür jede Markierung steht" />
 
 Zum Patienten 10002 gibt es vier Notizen. In der ersten stehen „coumadin 5 mg“ und „naproxen 500 mg“. Coumadin ist ein Handelsname von Warfarin und wird gefunden, weil die Arzneimittelzeilen des Beispiels zu jedem Wort den Wirkstoff nennen.
 
+<Callout type="warn" title="Auch abgesetzte und abgelehnte Arzneimittel zählen">
+Ein abgesetztes, abgelehntes oder nur erwogenes Arzneimittel zählt wie eines, das genommen wird, und ein Befund kann nicht als verneint gekennzeichnet werden. Lesen Sie den Satz um jede Markierung, bevor Sie sich darauf stützen, dass ein Patient in die Liste gehört.
+</Callout>
+
 ## Was die Liste nicht sagt
 
 - Die App liest die Notizen nicht selbst, wenn sie die Kohorte bildet. Sie arbeitet mit Arzneimitteln und Befunden, die vorher aus den Notizen herausgelesen wurden. Was dieser Schritt übersehen oder falsch gelesen hat, fehlt oder ist auch hier falsch.
 - Ein ungewöhnlich geschriebenes Arzneimittel kann übersehen werden, und ein Handelsname zählt nur dann für sein Arzneimittel, wenn er als dieses gelesen wurde.
-- Das Beispiel ist klein, und seine Notizen sind sauberer als echte. Es zeigt, wie eine Antwort aussieht, nicht, wie viele Patienten eine echte Akte enthält.
+- Das Beispiel ist klein, und seine Notizen sind sauberer als echte. Es zeigt, wie eine Antwort aussieht, nicht, wie viele Patienten ein echter Datenbestand enthält.
 - Die Kohorte ist eine Liste von Patienten zum Ansehen. Ein Mensch liest die Notizen dahinter. Sie ist keine Diagnose.

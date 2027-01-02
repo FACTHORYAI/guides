@@ -9,7 +9,7 @@ status: preview
 related: [app-builder/solution-apps, app-builder/adverse-drug-event-discovery]
 ---
 
-The Patient Cohort Engine is a [solution app](/documentation/app-builder/solution-apps/). It lists the patients whose clinical notes show one drug and also another drug it interacts with, and it shows the words in the note that say so. The example is warfarin, a blood thinner, and anti-inflammatory painkillers (NSAIDs) such as ibuprofen and naproxen.
+The Patient Cohort Engine is a [solution app](/documentation/app-builder/solution-apps/). It lists the patients whose clinical notes show one drug and also another drug it interacts with, and it shows the notes behind each patient, with the words it finds there marked. The example is warfarin, a blood thinner, and anti-inflammatory painkillers (NSAIDs) such as ibuprofen and naproxen.
 
 The steps below use the sample data that comes with the solution: 139 invented notes for 48 patients. No real patient is in them.
 
@@ -47,7 +47,7 @@ Open the page. It fills within about a minute. The strip at the top says **Sampl
 
 To change them, type another primary drug, add an interacting drug by typing its name and pressing Enter, or remove one with its cross. Then press **Run with these criteria**.
 
-A drug matches when its name contains what you typed, ignoring case. `statin` therefore finds every drug with "statin" in its name. The app does not know which drugs belong to a class: it looks for the names you list.
+The app compares what you type with one name only, the generic name in the medicine row. A drug matches when that name contains your text, ignoring case. On the sample, the brand name Coumadin therefore finds nothing: type warfarin. `statin` finds every generic name with "statin" in it. The app does not know which drugs belong to a class: it looks for the names you list.
 
 ## Read how the cohort narrows
 
@@ -61,21 +61,25 @@ A patient is in the cohort when both drugs appear in their notes, on whatever da
 
 ## See who is in it
 
-Charts below split the cohort by interacting drug, by month and by age band and gender, and a graph draws which patient takes which drug. A table then lists the events: one row for each date a note shows the primary drug for a patient of the cohort. On the sample these are 9 rows for the patients 10001 (ibuprofen), 10002 (naproxen) and 10007 (ibuprofen).
+Charts below split the cohort by interacting drug, by month and by age band and gender. Under them a table lists the events: one row for each patient, date and matching drug. On the sample these are 9 rows for the patients 10001 (ibuprofen), 10002 (naproxen) and 10007 (ibuprofen). Below the table a graph draws which patients are linked to which drugs, and the notes come last.
 
 <Shot figure="matches" alt="The table of events, oldest first, with patient ID, date, primary drug and interacting drugs; the four rows of patient 10002 are selected" />
 
 ## Check each patient in the notes
 
-Press a row of the table. Under **Where the notes support the cohort**, the notes that put this patient in the cohort appear, with the drugs and their strengths marked and numbered.
+Press a row of the table. Under **Where the notes support the cohort**, the notes that put this patient in the cohort appear, with the drugs and strengths found there marked and numbered.
 
 <Shot figure="notes" alt="Two notes of patient 10002 with coumadin, its strength, naproxen and its strength marked, and a numbered list saying what each mark stands for" />
 
 Patient 10002 has four notes. The first says "coumadin 5 mg" and "naproxen 500 mg". Coumadin is a brand name of warfarin, and it is found because the medicine rows of the sample name the drug each word stands for.
 
+<Callout type="warn" title="Stopped and refused medicines count too">
+A medicine that was stopped, refused or only considered counts like one that is taken, and a finding cannot be marked as denied. Read the sentence around each mark before you rely on a patient belonging in the list.
+</Callout>
+
 ## What the list does not tell you
 
 - The app does not read the notes itself when it builds the cohort. It works on medicines and findings that were taken from the notes beforehand. What that step missed or misread is missed or misread here too.
 - A drug written in an unusual way can be missed, and a brand name counts for its drug only if it was read as that drug.
-- The sample is small, and its notes are cleaner than real ones. It shows how an answer looks, not how many patients a real record holds.
+- The sample is small, and its notes are cleaner than real ones. It shows how an answer looks, not how many patients real data holds.
 - The cohort is a list of patients to look at. A person reads the notes behind it. It is not a diagnosis.
