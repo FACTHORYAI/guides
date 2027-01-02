@@ -1,0 +1,97 @@
+---
+title: "Find drug and adverse event pairs"
+description: "See which drugs and adverse events are reported together more often than expected, and read the texts behind a pair, on the sample data."
+area: app-builder
+order: 92
+updated: 2027-01-02
+flag: apps
+status: preview
+related: [app-builder/solution-apps, app-builder/patient-cohort-engine]
+---
+
+Adverse Drug Event Discovery is a [solution app](/documentation/app-builder/solution-apps/). It reads short texts about medicines, such as forum posts and call notes, and shows which drugs and adverse events are reported together more often than expected.
+
+The steps below use the sample data that comes with the solution: 1,200 invented texts. The pairs that stand out in them were put there on purpose, so they say nothing about any medicine.
+
+<Callout type="warn">
+That a drug and an event are reported together is no proof that the drug caused the event. For research and analytics, not for clinical decisions.
+</Callout>
+
+Your organization needs the solution, and you need a seat that includes analytics. [Get a solution](/documentation/app-builder/solution-apps/#get-a-solution) says how.
+
+## Open it on the sample data
+
+<Steps>
+<Step>
+
+Open **Apps → Solutions** and press **Ask the agent to open it** on Adverse Drug Event Discovery. You can also ask in a new chat in your own words, for example: "Which drugs and side effects are reported together more often than expected? Open the app on the sample data."
+
+</Step>
+<Step>
+
+Read the card **Approval needed**. It says that a page and result tables are made, and that none of your own data is read. Press **Approve**.
+
+</Step>
+<Step>
+
+Open the page. It fills within about a minute. The strip at the top says **Sample data** and when it last ran.
+
+</Step>
+</Steps>
+
+## Read the table of pairs
+
+Each row is a drug and an event that at least one text ties together. A pair is counted once for each such text, and compared with all other counted pairs.
+
+<Shot figure="pairs" alt="The table of drug and event pairs with the columns reports, ROR, 95 % from, 95 % to, zero cell, enough reports and above expected; lisinopril and dry cough is first and selected" />
+
+- **Reports** is the number of texts that tie this drug to this event.
+- **ROR**, the reporting odds ratio, says how much more often the event is among this drug's pairs than among those of all other drugs. 1 means no difference.
+- **95 % from** and **95 % to** are the limits of its confidence interval. With few reports the interval is wide: metoprolol and cold hands have a ratio of 96 from 4 reports, and an interval from 16.31 to 565.14.
+- **Above expected** means that the whole interval is above 1.
+
+The pairs with the highest lower limit come first, so a large ratio from few reports does not jump to the top for being large. On the sample, 317 pairs are tied by some text, 75 of them have the 3 reports a ratio needs, and 52 of those are above expected.
+
+## Check the four counts of a pair
+
+Press a row. Below the table you see the four counts the ratio is computed from.
+
+<Shot figure="texts" alt="The 2×2 table of lisinopril and dry cough, 23, 44, 8 and 666 of 741 pairs, and two texts with the drug and the event marked" />
+
+For lisinopril and dry cough they are 23 (this pair), 44 (lisinopril with another event), 8 (dry cough with another drug) and 666 (all other pairs), 741 in all. The ratio is (23 × 666) ÷ (44 × 8) = 43.52.
+
+## Read the texts behind it
+
+Under the counts are the texts themselves, with the drug and the event marked and how the event was reported. The heading of each text says how many are shown: "10/23" means 10 of 23. Up to 10 are shown for the pair, for the drug with other events and for the event with other drugs.
+
+## Decide what counts
+
+Under **Criteria of this run** you choose which mentions go into the ratio.
+
+<Shot figure="criteria" alt="The criteria of the run: events with a suspected drug counted, unclear, feared and conditional events not counted, filters for drug and event names, at least 3 reports, and the button Run with these criteria" />
+
+- An experienced event always counts, whether the writer or someone else had it.
+- An event that happened while the drug is only suspected counts unless you leave it out.
+- Unclear, feared, asked-about and conditional events count only when you choose them.
+- A denied event never counts.
+
+You can also narrow the list to a drug or event name, change the fewest reports a ratio needs, or keep only the pairs above expected. Press **Run with these criteria**.
+
+## Experienced or only mentioned
+
+Further down, a chart shows every mention of an event by how it is reported. On the sample, 629 are experienced, 133 experienced with the drug only suspected, 50 unclear, 110 feared or asked about, 60 only under a condition and 146 denied.
+
+<Shot figure="kinds" alt="A bar chart of event mentions by kind: experienced, drug only suspected, unclear, feared or asked about, under a condition and denied" />
+
+These are mentions, not the reports of a pair. Choose a kind in the list at the chart to read its texts.
+
+## What a ratio does not show
+
+- It does not show that a drug causes an event.
+- It says nothing about how often an event happens among people who take a drug.
+- Many pairs are tested at once, so some stand above expected by chance.
+- The interval takes the counted pairs as independent. Where one text ties several pairs, it is somewhat too narrow.
+- Names are compared as written, ignoring case and extra spaces. A brand name and its generic name are counted apart, and so are two words for the same event.
+- The result depends on how well the drugs, events and ties were read from the texts. This app works on rows that were taken from the texts beforehand.
+
+The method is the reporting odds ratio as described by Rothman, Lanes and Sacks in *Pharmacoepidemiology and Drug Safety* 13 (2004), 519–523.

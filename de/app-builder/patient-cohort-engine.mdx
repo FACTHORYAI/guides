@@ -1,0 +1,81 @@
+---
+title: "Patienten mit der Patientenkohorten-Engine finden"
+description: "Fragen Sie, welche Patienten ein Arzneimittel und zugleich ein wechselwirkendes bekommen, und lesen Sie die Notizen dazu, mit Beispieldaten."
+area: app-builder
+order: 91
+updated: 2027-01-02
+flag: apps
+status: preview
+related: [app-builder/solution-apps, app-builder/adverse-drug-event-discovery]
+---
+
+Die Patientenkohorten-Engine ist eine [Lösungs-App](/de/documentation/app-builder/solution-apps/). Sie listet die Patienten auf, in deren klinischen Notizen ein Arzneimittel und auch ein damit wechselwirkendes vorkommt, und zeigt die Worte in der Notiz, die das belegen. Das Beispiel ist Warfarin, ein Blutverdünner, mit entzündungshemmenden Schmerzmitteln (NSAR) wie Ibuprofen und Naproxen.
+
+Die Schritte unten verwenden die Beispieldaten der Lösung: 139 erfundene Notizen zu 48 Patienten. Kein echter Patient kommt darin vor. Die Notizen sind auf Englisch.
+
+<Callout type="warn">
+Zu Forschungs- und Analysezwecken, nicht für klinische Entscheidungen.
+</Callout>
+
+Ihre Organisation braucht die Lösung, und Sie brauchen einen Platz mit Analysen. Wie Sie beides bekommen, steht unter [Lösungs-Apps](/de/documentation/app-builder/solution-apps/).
+
+## Mit den Beispieldaten öffnen
+
+<Steps>
+<Step>
+
+Öffnen Sie **Apps → Lösungen** und drücken Sie bei der Patientenkohorten-Engine **Den Agenten bitten, sie zu öffnen**. Sie können auch in einem neuen Chat mit eigenen Worten fragen, zum Beispiel: „Welche Patienten nehmen Warfarin zusammen mit einem NSAR? Öffne die Kohorten-App mit den Beispieldaten.“
+
+</Step>
+<Step>
+
+Lesen Sie die Karte **Freigabe erforderlich**. Sie sagt, dass eine Seite und Ergebnistabellen entstehen und dass Ihre eigenen Daten nicht gelesen werden. Drücken Sie **Erlauben**.
+
+</Step>
+<Step>
+
+Öffnen Sie die Seite. Sie füllt sich in etwa einer Minute. Die Leiste oben sagt **Beispieldaten** und wann zuletzt gerechnet wurde.
+
+</Step>
+</Steps>
+
+## Die Arzneimittel wählen
+
+Unter **Kriterien dieser Ausführung** stehen das Arzneimittel, nach dem Sie fragen, und die Arzneimittel, die mit ihm wechselwirken. Im Beispiel sind es Warfarin und neun Schmerzmittel.
+
+<Shot figure="criteria" alt="Die Kriterien der Ausführung: Hauptarzneimittel Warfarin, neun wechselwirkende Arzneimittel von Ibuprofen bis Meloxicam, Felder zum Ändern und die Schaltfläche Mit diesen Kriterien ausführen" />
+
+Zum Ändern geben Sie ein anderes Hauptarzneimittel ein, fügen ein wechselwirkendes Arzneimittel hinzu, indem Sie seinen Namen tippen und Enter drücken, oder entfernen eines mit seinem Kreuz. Drücken Sie dann **Mit diesen Kriterien ausführen**.
+
+Ein Arzneimittel passt, wenn sein Name das Getippte enthält, ohne Rücksicht auf Groß- und Kleinschreibung. `statin` findet also jedes Arzneimittel mit „statin“ im Namen. Die App weiß nicht, welche Arzneimittel zu einer Wirkstoffklasse gehören: Sie sucht die Namen, die Sie aufführen.
+
+## Lesen, wie sich die Kohorte verengt
+
+Das erste Diagramm zählt die Patienten, die nach jedem Schritt übrig sind: alle Patienten mit Notizen, die mit dem Hauptarzneimittel und die, die auch ein wechselwirkendes haben. Im Beispiel sind es 48, dann 8, dann 3.
+
+<Shot figure="narrows" alt="Ein Balkendiagramm der verbleibenden Patienten nach jedem Schritt bei Warfarin: 48 mit Notizen, 8 mit Warfarin, 3 mit einem wechselwirkenden Arzneimittel" />
+
+<Callout type="info" title="Die Daten werden nicht verglichen">
+Ein Patient gehört zur Kohorte, wenn beide Arzneimittel in seinen Notizen vorkommen, gleich an welchem Datum. Das eine 2023 und das andere ein Jahr später zählt. Prüfen Sie die Daten in den Notizen, bevor Sie sagen, dass ein Patient beides zur selben Zeit genommen hat.
+</Callout>
+
+## Sehen, wer dazugehört
+
+Darunter teilen Diagramme die Kohorte nach wechselwirkendem Arzneimittel, nach Monat und nach Altersgruppe und Geschlecht auf, und ein Graph zeichnet, welcher Patient welches Arzneimittel nimmt. Dann listet eine Tabelle die Ereignisse: eine Zeile je Datum, an dem eine Notiz das Hauptarzneimittel bei einem Patienten der Kohorte zeigt. Im Beispiel sind es 9 Zeilen für die Patienten 10001 (Ibuprofen), 10002 (Naproxen) und 10007 (Ibuprofen).
+
+<Shot figure="matches" alt="Die Tabelle der Ereignisse, älteste zuerst, mit Patienten-ID, Datum, Hauptarzneimittel und wechselwirkenden Arzneimitteln; die vier Zeilen des Patienten 10002 sind ausgewählt" />
+
+## Jeden Patienten in den Notizen prüfen
+
+Drücken Sie auf eine Zeile der Tabelle. Unter **Wo die Notizen die Kohorte belegen** erscheinen die Notizen, die diesen Patienten in die Kohorte bringen. Die Arzneimittel und ihre Stärken sind markiert und nummeriert.
+
+<Shot figure="notes" alt="Zwei Notizen des Patienten 10002, in denen Coumadin, dessen Stärke, Naproxen und dessen Stärke markiert sind, mit einer nummerierten Liste, wofür jede Markierung steht" />
+
+Zum Patienten 10002 gibt es vier Notizen. In der ersten stehen „coumadin 5 mg“ und „naproxen 500 mg“. Coumadin ist ein Handelsname von Warfarin und wird gefunden, weil die Arzneimittelzeilen des Beispiels zu jedem Wort den Wirkstoff nennen.
+
+## Was die Liste nicht sagt
+
+- Die App liest die Notizen nicht selbst, wenn sie die Kohorte bildet. Sie arbeitet mit Arzneimitteln und Befunden, die vorher aus den Notizen herausgelesen wurden. Was dieser Schritt übersehen oder falsch gelesen hat, fehlt oder ist auch hier falsch.
+- Ein ungewöhnlich geschriebenes Arzneimittel kann übersehen werden, und ein Handelsname zählt nur dann für sein Arzneimittel, wenn er als dieses gelesen wurde.
+- Das Beispiel ist klein, und seine Notizen sind sauberer als echte. Es zeigt, wie eine Antwort aussieht, nicht, wie viele Patienten eine echte Akte enthält.
+- Die Kohorte ist eine Liste von Patienten zum Ansehen. Ein Mensch liest die Notizen dahinter. Sie ist keine Diagnose.
