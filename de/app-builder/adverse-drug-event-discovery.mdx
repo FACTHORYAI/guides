@@ -1,0 +1,97 @@
+---
+title: "Paare aus Arzneimittel und Ereignis finden"
+description: "Sehen, welche Arzneimittel und unerwünschten Ereignisse häufiger als erwartet zusammen berichtet werden, und die Texte dazu lesen."
+area: app-builder
+order: 92
+updated: 2027-01-02
+flag: apps
+status: preview
+related: [app-builder/solution-apps, app-builder/patient-cohort-engine]
+---
+
+Unerwünschte Arzneimittelereignisse ist eine [Lösungs-App](/de/documentation/app-builder/solution-apps/). Sie liest kurze Texte über Arzneimittel, etwa Forenbeiträge und Anrufnotizen, und zeigt, welche Arzneimittel und unerwünschten Ereignisse häufiger als erwartet zusammen berichtet werden.
+
+Die Schritte unten verwenden die Beispieldaten der Lösung: 1.200 erfundene Texte auf Englisch. Die auffälligen Paare darin wurden absichtlich eingebaut und sagen nichts über ein Arzneimittel aus.
+
+<Callout type="warn">
+Dass ein Arzneimittel und ein Ereignis zusammen berichtet werden, beweist nicht, dass das Arzneimittel das Ereignis verursacht hat. Zu Forschungs- und Analysezwecken, nicht für klinische Entscheidungen.
+</Callout>
+
+Ihre Organisation braucht die Lösung, und Sie brauchen einen Platz mit Analysen. Wie Sie beides bekommen, steht unter [Lösungs-Apps](/de/documentation/app-builder/solution-apps/).
+
+## Mit den Beispieldaten öffnen
+
+<Steps>
+<Step>
+
+Öffnen Sie **Apps → Lösungen** und drücken Sie bei der Lösung „Unerwünschte Arzneimittelereignisse“ **Den Agenten bitten, sie zu öffnen**. Sie können auch in einem neuen Chat mit eigenen Worten fragen, zum Beispiel: „Welche Arzneimittel und Nebenwirkungen werden häufiger als erwartet zusammen berichtet? Öffne die App mit den Beispieldaten.“
+
+</Step>
+<Step>
+
+Lesen Sie die Karte **Freigabe erforderlich**. Sie sagt, dass eine Seite und Ergebnistabellen entstehen und dass Ihre eigenen Daten nicht gelesen werden. Drücken Sie **Erlauben**.
+
+</Step>
+<Step>
+
+Öffnen Sie die Seite. Sie füllt sich in etwa einer Minute. Die Leiste oben sagt **Beispieldaten** und wann zuletzt gerechnet wurde.
+
+</Step>
+</Steps>
+
+## Die Tabelle der Paare lesen
+
+Jede Zeile ist ein Arzneimittel und ein Ereignis, die mindestens ein Text verbindet. Ein Paar wird je solchem Text einmal gezählt und mit allen übrigen gezählten Paaren verglichen.
+
+<Shot figure="pairs" alt="Die Tabelle der Paare aus Arzneimittel und Ereignis mit den Spalten Meldungen, ROR, 95 % von, 95 % bis, Nullzelle, Genug und Über Erwartung; Lisinopril mit trockenem Husten steht oben und ist ausgewählt" />
+
+- **Meldungen** ist die Zahl der Texte, die dieses Arzneimittel mit diesem Ereignis verbinden.
+- **ROR**, die Reporting Odds Ratio, vergleicht die Chancen (Odds) für das Ereignis unter den Paaren dieses Arzneimittels mit denen unter den Paaren aller anderen. 1 bedeutet keinen Unterschied. Die ROR heißt nicht „so viel Mal häufiger“: Trockener Husten steckt in 34 % der Paare von Lisinopril und in 1,2 % der übrigen, also rund 29-mal so häufig, die ROR ist aber 43,52.
+- **95 % von** und **95 % bis** sind die Grenzen des Konfidenzintervalls. Bei wenigen Meldungen ist es breit: Metoprolol und kalte Hände haben eine ROR von 96 aus 4 Meldungen und ein Intervall von 16,31 bis 565,14.
+- **Über Erwartung** heißt, dass das ganze Intervall über 1 liegt.
+
+Oben stehen die Paare mit der höchsten unteren Grenze, damit eine große ROR aus wenigen Meldungen nicht allein durch ihre Größe nach oben rückt. Im Beispiel verbindet irgendein Text 317 Paare, 75 davon haben die 3 Meldungen, die eine ROR braucht, und 52 davon liegen über der Erwartung.
+
+## Die vier Zahlen eines Paars prüfen
+
+Drücken Sie auf eine Zeile. Unter der Tabelle sehen Sie die vier Zahlen, aus denen die ROR berechnet wird.
+
+<Shot figure="texts" alt="Die Vierfeldertafel von Lisinopril und trockenem Husten, 23, 44, 8 und 666 von 741 Paaren, und zwei Texte mit markiertem Arzneimittel und Ereignis" />
+
+Für Lisinopril und trockenen Husten sind es 23 (dieses Paar), 44 (Lisinopril mit einem anderen Ereignis), 8 (trockener Husten mit einem anderen Arzneimittel) und 666 (alle übrigen Paare), zusammen 741. Die ROR ist (23 × 666) ÷ (44 × 8) = 43,52.
+
+## Die Texte dahinter lesen
+
+Unter den Zahlen stehen die Texte selbst, mit markiertem Arzneimittel und Ereignis und der Art, wie das Ereignis berichtet wird. Die Überschrift jedes Textes sagt, wie viele gezeigt werden: „10/23“ heißt 10 von 23. Für das Paar erscheinen bis zu 10. Bei einem Paar mit ROR kommen bis zu 10 für das Arzneimittel mit anderen Ereignissen und bis zu 10 für das Ereignis mit anderen Arzneimitteln hinzu.
+
+## Entscheiden, was zählt
+
+Unter **Kriterien dieser Ausführung** wählen Sie, welche Nennungen in die ROR eingehen.
+
+<Shot figure="criteria" alt="Die Kriterien der Ausführung: Ereignisse mit nur vermutetem Arzneimittel werden gezählt, unklare, befürchtete und bedingte nicht, Filter für Arzneimittel- und Ereignisnamen, mindestens 3 Meldungen und die Schaltfläche Mit diesen Kriterien ausführen" />
+
+- Ein erlebtes Ereignis zählt immer, gleich ob die schreibende oder eine andere Person es erlebt hat.
+- Ein Ereignis, das eingetreten ist, während das Arzneimittel nur vermutet wird, zählt, solange Sie es nicht ausschließen.
+- Unklare, befürchtete, erfragte und bedingte Ereignisse zählen nur, wenn Sie sie wählen.
+- Ein verneintes Ereignis zählt nie.
+
+Sie können die Liste außerdem auf einen Arzneimittel- oder Ereignisnamen einschränken, die Mindestzahl an Meldungen ändern oder nur die Paare über der Erwartung behalten. Drücken Sie dann **Mit diesen Kriterien ausführen**.
+
+## Erlebt oder nur erwähnt
+
+Weiter unten zeigt ein Diagramm jede Nennung eines Ereignisses nach der Art, wie es berichtet wird. Im Beispiel sind 629 erlebt, 133 erlebt mit nur vermutetem Arzneimittel, 50 unklar, 110 befürchtet oder erfragt, 60 nur unter einer Bedingung und 146 verneint.
+
+<Shot figure="kinds" alt="Ein Balkendiagramm der Nennungen nach Art: erlebt, Arzneimittel nur vermutet, unklar, befürchtet oder erfragt, unter einer Bedingung und verneint" />
+
+Das sind Nennungen, nicht die Meldungen eines Paars. Wählen Sie in der Liste am Diagramm eine Art, um ihre Texte zu lesen.
+
+## Was eine ROR nicht zeigt
+
+- Sie zeigt nicht, dass ein Arzneimittel ein Ereignis verursacht.
+- Sie sagt nichts darüber, wie oft ein Ereignis bei Menschen auftritt, die ein Arzneimittel nehmen.
+- Viele Paare werden zugleich geprüft, einige liegen daher zufällig über der Erwartung.
+- Das Intervall nimmt die gezählten Paare als unabhängig an. Wo ein Text mehrere Paare verbindet, ist es etwas zu eng.
+- Namen werden so verglichen, wie sie geschrieben sind, ohne Rücksicht auf Groß- und Kleinschreibung und zusätzliche Leerzeichen. Ein Handelsname und der Wirkstoffname zählen getrennt, ebenso zwei Wörter für dasselbe Ereignis.
+- Das Ergebnis hängt davon ab, wie gut Arzneimittel, Ereignisse und Verbindungen aus den Texten gelesen wurden. Die App arbeitet mit Zeilen, die vorher aus den Texten herausgelesen wurden.
+
+Das Verfahren ist die Reporting Odds Ratio, wie sie Rothman, Lanes und Sacks in *Pharmacoepidemiology and Drug Safety* 13 (2004), 519–523, beschreiben.

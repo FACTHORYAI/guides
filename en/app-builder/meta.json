@@ -9,6 +9,8 @@
     "share-an-app",
     "export-an-app",
     "reports",
-    "solution-apps"
+    "solution-apps",
+    "patient-cohort-engine",
+    "adverse-drug-event-discovery"
   ]
 }
